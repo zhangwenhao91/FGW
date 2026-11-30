@@ -1,21 +1,2 @@
-(zwh) root@ubuntu162:/home/z30086261/FGW-mHC# git add *-vllm.windows.csv
-(zwh) root@ubuntu162:/home/z30086261/FGW-mHC# GIT_AUTHOR_NAME="zhangwenhao91" GIT_AUTHOR_EMAIL="zhangwenhao91@h-partners.com" git commit -m "csv"
-[main 302b426] csv
- Author: zhangwenhao91 <zhangwenhao91@h-partners.com>
- 4 files changed, 7204 insertions(+)
- create mode 100644 tileops-manifest-card4-20261130-155617-1944548-round1-vllm.windows.csv
- create mode 100644 tileops-manifest-card4-20261130-155617-1944548-round2-vllm.windows.csv
- create mode 100644 tileops-manifest-card4-20261130-155617-1944548-round3-vllm.windows.csv
- create mode 100644 tileops-manifest-card4-20261130-155617-1944548-round4-vllm.windows.csv
-(zwh) root@ubuntu162:/home/z30086261/FGW-mHC# git push https://zhangwenhao91@github.com/zhangwenhao91/FGW-mHC.git
-Enumerating objects: 7, done.
-Counting objects: 100% (7/7), done.
-Delta compression using up to 256 threads
-Compressing objects: 100% (6/6), done.
-Writing objects: 100% (6/6), 172.38 KiB | 10.77 MiB/s, done.
-Total 6 (delta 1), reused 0 (delta 0)
-error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403
-fatal: the remote end hung up unexpectedly
-fatal: the remote end hung up unexpectedly
-Everything up-to-date
-(zwh) root@ubuntu162:/home/z30086261/FGW-mHC#
+git pull --ff-only &&
+bash run_tileops_spec_vllm.sh 4 vllm-sweep-windows 8
