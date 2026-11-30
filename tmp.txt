@@ -1,9 +1,478 @@
-git -C ../TileOPs-mhc-output-check pull --ff-only &&
-for eager in 0 1; do
-  FGW_MHC_TILEOPS_REPO=../TileOPs-mhc-output-check \
-  TILEOPS_MHC_NATIVE_STORAGE_CHECK=1 \
-  TILEOPS_MHC_POST_NATIVE_STORAGE_CHECK=1 \
-  TILEOPS_MHC_NATIVE_OBSERVER=1 \
-  TILEOPS_MHC_BOUND_EAGER="$eager" \
-    bash run_tileops_spec_vllm.sh 4 tileops-dispatch-manifest || break
-done
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tileops_public B=1 H=1280 1 pairs/event forward: 39.372 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event forward: 26.521 us/pair
+tileops_public B=1 H=1280 8 pairs/event forward: 28.469 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event forward: 17.890 us/pair
+tileops_public B=1 H=1280 32 pairs/event forward: 26.838 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event forward: 16.989 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event reverse: 16.898 us/pair
+tileops_public B=1 H=1280 32 pairs/event reverse: 26.660 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event reverse: 17.814 us/pair
+tileops_public B=1 H=1280 8 pairs/event reverse: 27.860 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event reverse: 25.853 us/pair
+tileops_public B=1 H=1280 1 pairs/event reverse: 36.455 us/pair
+Host profile: tileops-dispatch-20261130-114617-1614171-sweep-card4-host/b1-h1280-pre.txt
+Host self time per call for B=1 H=1280 pre (100 calls, profiled)
+    6.173 us self    6.173 us cumulative    500 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    3.877 us self   10.582 us cumulative    100 calls  mhc_pre.py:192(forward)
+    1.798 us self   26.600 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.795 us self   19.678 us cumulative    100 calls  op_base.py:1043(_execute)
+    1.438 us self    3.028 us cumulative    100 calls  <MHCPreFwdOp observer>:1(observe)
+    1.378 us self    2.135 us cumulative    100 calls  _signature_codegen.py:1381(_check_fresh_tuple)
+    1.205 us self   12.020 us cumulative    100 calls  kernel_base.py:639(__call__)
+    1.148 us self    1.148 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    0.968 us self   13.933 us cumulative    100 calls  mhc.py:70(forward)
+    0.920 us self    1.608 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.831 us self    0.831 us cumulative    600 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.532 us self    0.532 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.520 us self    2.794 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.519 us self    0.519 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.427 us self    0.427 us cumulative    600 calls  ~:0(<built-in method builtins.getattr>)
+Host profile: tileops-dispatch-20261130-114617-1614171-sweep-card4-host/b1-h1280-post.txt
+Host self time per call for B=1 H=1280 post (100 calls, profiled)
+    2.768 us self    5.322 us cumulative    100 calls  mhc_post.py:82(forward)
+    1.646 us self   11.922 us cumulative    100 calls  op_base.py:1043(_execute)
+    1.595 us self   16.995 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.245 us self    1.245 us cumulative    100 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    1.133 us self    1.133 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    0.874 us self    1.535 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.790 us self    0.790 us cumulative    100 calls  ~:0(<method 'view' of 'torch._C.TensorBase' objects>)
+    0.785 us self    7.863 us cumulative    100 calls  mhc.py:146(forward)
+    0.736 us self    6.267 us cumulative    100 calls  kernel_base.py:639(__call__)
+    0.729 us self    1.340 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.644 us self    0.644 us cumulative    600 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.519 us self    0.519 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.384 us self    0.464 us cumulative    100 calls  op_base.py:1135(_commit)
+    0.381 us self    0.381 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.372 us self    0.504 us cumulative    100 calls  op_base.py:780(_cached_single_kernel)
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tileops_public B=2 H=1920 1 pairs/event forward: 38.604 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event forward: 26.771 us/pair
+tileops_public B=2 H=1920 8 pairs/event forward: 28.229 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event forward: 18.116 us/pair
+tileops_public B=2 H=1920 32 pairs/event forward: 26.696 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event forward: 17.130 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event reverse: 17.005 us/pair
+tileops_public B=2 H=1920 32 pairs/event reverse: 26.639 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event reverse: 17.995 us/pair
+tileops_public B=2 H=1920 8 pairs/event reverse: 28.065 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event reverse: 25.373 us/pair
+tileops_public B=2 H=1920 1 pairs/event reverse: 37.057 us/pair
+Host profile: tileops-dispatch-20261130-114617-1614171-sweep-card4-host/b2-h1920-pre.txt
+Host self time per call for B=2 H=1920 pre (100 calls, profiled)
+    6.151 us self    6.151 us cumulative    500 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    3.999 us self   10.681 us cumulative    100 calls  mhc_pre.py:192(forward)
+    1.787 us self   26.485 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.785 us self   19.732 us cumulative    100 calls  op_base.py:1043(_execute)
+    1.389 us self    2.157 us cumulative    100 calls  _signature_codegen.py:1381(_check_fresh_tuple)
+    1.323 us self    2.912 us cumulative    100 calls  <MHCPreFwdOp observer>:1(observe)
+    1.158 us self    1.158 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    1.154 us self   12.053 us cumulative    100 calls  kernel_base.py:639(__call__)
+    0.998 us self   13.983 us cumulative    100 calls  mhc.py:70(forward)
+    0.907 us self    1.587 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.793 us self    0.793 us cumulative    600 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.531 us self    0.531 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.529 us self    0.529 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.509 us self    2.802 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.425 us self    0.577 us cumulative    100 calls  op_base.py:780(_cached_single_kernel)
+Host profile: tileops-dispatch-20261130-114617-1614171-sweep-card4-host/b2-h1920-post.txt
+Host self time per call for B=2 H=1920 post (100 calls, profiled)
+    3.021 us self    5.590 us cumulative    100 calls  mhc_post.py:82(forward)
+    1.713 us self   12.570 us cumulative    100 calls  op_base.py:1043(_execute)
+    1.633 us self   17.828 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.254 us self    1.254 us cumulative    100 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    1.163 us self    1.163 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    0.882 us self    1.647 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.826 us self    8.335 us cumulative    100 calls  mhc.py:146(forward)
+    0.804 us self    6.616 us cumulative    100 calls  kernel_base.py:639(__call__)
+    0.798 us self    0.798 us cumulative    100 calls  ~:0(<method 'view' of 'torch._C.TensorBase' objects>)
+    0.750 us self    1.381 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.691 us self    0.691 us cumulative    600 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.517 us self    0.517 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.466 us self    0.575 us cumulative    200 calls  __init__.py:477(is_compiling)
+    0.413 us self    0.495 us cumulative    100 calls  op_base.py:1135(_commit)
+    0.412 us self    0.555 us cumulative    100 calls  op_base.py:780(_cached_single_kernel)
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tileops_public B=4 H=2560 1 pairs/event forward: 38.797 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event forward: 25.190 us/pair
+tileops_public B=4 H=2560 8 pairs/event forward: 28.904 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event forward: 18.176 us/pair
+tileops_public B=4 H=2560 32 pairs/event forward: 27.124 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event forward: 17.239 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event reverse: 17.095 us/pair
+tileops_public B=4 H=2560 32 pairs/event reverse: 27.031 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event reverse: 18.089 us/pair
+tileops_public B=4 H=2560 8 pairs/event reverse: 28.325 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event reverse: 25.650 us/pair
+tileops_public B=4 H=2560 1 pairs/event reverse: 37.688 us/pair
+Host profile: tileops-dispatch-20261130-114617-1614171-sweep-card4-host/b4-h2560-pre.txt
+Host self time per call for B=4 H=2560 pre (100 calls, profiled)
+    6.340 us self    6.340 us cumulative    500 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    3.964 us self   10.864 us cumulative    100 calls  mhc_pre.py:192(forward)
+    1.779 us self   19.795 us cumulative    100 calls  op_base.py:1043(_execute)
+    1.713 us self   26.494 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.369 us self    2.136 us cumulative    100 calls  _signature_codegen.py:1381(_check_fresh_tuple)
+    1.329 us self    2.911 us cumulative    100 calls  <MHCPreFwdOp observer>:1(observe)
+    1.160 us self   12.249 us cumulative    100 calls  kernel_base.py:639(__call__)
+    1.144 us self    1.144 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    0.949 us self   14.095 us cumulative    100 calls  mhc.py:70(forward)
+    0.923 us self    1.611 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.787 us self    0.787 us cumulative    600 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.559 us self    0.559 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.514 us self    0.514 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.506 us self    2.782 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.427 us self    0.427 us cumulative    600 calls  ~:0(<built-in method builtins.getattr>)
+Host profile: tileops-dispatch-20261130-114617-1614171-sweep-card4-host/b4-h2560-post.txt
+Host self time per call for B=4 H=2560 post (100 calls, profiled)
+    2.933 us self    5.480 us cumulative    100 calls  mhc_post.py:82(forward)
+    1.689 us self   12.298 us cumulative    100 calls  op_base.py:1043(_execute)
+    1.634 us self   17.490 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.237 us self    1.237 us cumulative    100 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    1.162 us self    1.162 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    0.918 us self    1.585 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.796 us self    0.796 us cumulative    100 calls  ~:0(<method 'view' of 'torch._C.TensorBase' objects>)
+    0.795 us self    8.087 us cumulative    100 calls  mhc.py:146(forward)
+    0.768 us self    6.459 us cumulative    100 calls  kernel_base.py:639(__call__)
+    0.730 us self    1.373 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.660 us self    0.660 us cumulative    600 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.514 us self    0.514 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.459 us self    0.541 us cumulative    100 calls  op_base.py:1135(_commit)
+    0.394 us self    0.394 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.388 us self    0.525 us cumulative    100 calls  op_base.py:780(_cached_single_kernel)
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 11:46:45 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 11:46:45 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 11:46:45 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 11:46:45 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 11:46:45 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 32.185 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 24.489 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 23.183 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 23.135 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 23.991 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 31.235 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 31.380 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 24.688 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 24.229 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 23.149 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 24.261 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 31.854 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 31.144 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 23.780 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 22.797 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 22.835 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 23.724 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 31.404 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,tileops_public,1,forward,39.371999
+tilelang,1,1280,1,tileops_kernel,1,forward,26.521000
+tilelang,1,1280,1,tileops_public,8,forward,28.468813
+tilelang,1,1280,1,tileops_kernel,8,forward,17.890249
+tilelang,1,1280,1,tileops_public,32,forward,26.837703
+tilelang,1,1280,1,tileops_kernel,32,forward,16.989203
+tilelang,1,1280,1,tileops_kernel,32,reverse,16.898016
+tilelang,1,1280,1,tileops_public,32,reverse,26.660203
+tilelang,1,1280,1,tileops_kernel,8,reverse,17.813626
+tilelang,1,1280,1,tileops_public,8,reverse,27.860438
+tilelang,1,1280,1,tileops_kernel,1,reverse,25.853001
+tilelang,1,1280,1,tileops_public,1,reverse,36.454501
+tilelang,2,1920,1,tileops_public,1,forward,38.603501
+tilelang,2,1920,1,tileops_kernel,1,forward,26.770500
+tilelang,2,1920,1,tileops_public,8,forward,28.228750
+tilelang,2,1920,1,tileops_kernel,8,forward,18.115874
+tilelang,2,1920,1,tileops_public,32,forward,26.695921
+tilelang,2,1920,1,tileops_kernel,32,forward,17.130281
+tilelang,2,1920,1,tileops_kernel,32,reverse,17.005437
+tilelang,2,1920,1,tileops_public,32,reverse,26.639313
+tilelang,2,1920,1,tileops_kernel,8,reverse,17.995438
+tilelang,2,1920,1,tileops_public,8,reverse,28.065125
+tilelang,2,1920,1,tileops_kernel,1,reverse,25.373000
+tilelang,2,1920,1,tileops_public,1,reverse,37.056500
+tilelang,4,2560,1,tileops_public,1,forward,38.797500
+tilelang,4,2560,1,tileops_kernel,1,forward,25.189999
+tilelang,4,2560,1,tileops_public,8,forward,28.904437
+tilelang,4,2560,1,tileops_kernel,8,forward,18.176249
+tilelang,4,2560,1,tileops_public,32,forward,27.123688
+tilelang,4,2560,1,tileops_kernel,32,forward,17.238734
+tilelang,4,2560,1,tileops_kernel,32,reverse,17.095500
+tilelang,4,2560,1,tileops_public,32,reverse,27.031375
+tilelang,4,2560,1,tileops_kernel,8,reverse,18.089375
+tilelang,4,2560,1,tileops_public,8,reverse,28.324688
+tilelang,4,2560,1,tileops_kernel,1,reverse,25.650000
+tilelang,4,2560,1,tileops_public,1,reverse,37.687998
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,32.184500
+vllm,1,1280,1,,8,forward,24.489000
+vllm,1,1280,1,,32,forward,23.182548
+vllm,1,1280,1,,32,reverse,23.134953
+vllm,1,1280,1,,8,reverse,23.990626
+vllm,1,1280,1,,1,reverse,31.235499
+vllm,2,1920,1,,1,forward,31.380000
+vllm,2,1920,1,,8,forward,24.687875
+vllm,2,1920,1,,32,forward,24.229422
+vllm,2,1920,1,,32,reverse,23.148515
+vllm,2,1920,1,,8,reverse,24.261188
+vllm,2,1920,1,,1,reverse,31.853501
+vllm,4,2560,1,,1,forward,31.143500
+vllm,4,2560,1,,8,forward,23.779876
+vllm,4,2560,1,,32,forward,22.796734
+vllm,4,2560,1,,32,reverse,22.835109
+vllm,4,2560,1,,8,reverse,23.723938
+vllm,4,2560,1,,1,reverse,31.404499
+B=1 H=1280, 1 pairs/event: public 37.913 us, kernel 26.187 us, gap 11.726 us, vLLM 31.710 us, public speedup 0.836x
+B=1 H=1280, 8 pairs/event: public 28.165 us, kernel 17.852 us, gap 10.313 us, vLLM 24.240 us, public speedup 0.861x
+B=1 H=1280, 32 pairs/event: public 26.749 us, kernel 16.944 us, gap 9.805 us, vLLM 23.159 us, public speedup 0.866x
+B=2 H=1920, 1 pairs/event: public 37.830 us, kernel 26.072 us, gap 11.758 us, vLLM 31.617 us, public speedup 0.836x
+B=2 H=1920, 8 pairs/event: public 28.147 us, kernel 18.056 us, gap 10.091 us, vLLM 24.475 us, public speedup 0.870x
+B=2 H=1920, 32 pairs/event: public 26.668 us, kernel 17.068 us, gap 9.600 us, vLLM 23.689 us, public speedup 0.888x
+B=4 H=2560, 1 pairs/event: public 38.243 us, kernel 25.420 us, gap 12.823 us, vLLM 31.274 us, public speedup 0.818x
+B=4 H=2560, 8 pairs/event: public 28.615 us, kernel 18.133 us, gap 10.482 us, vLLM 23.752 us, public speedup 0.830x
+B=4 H=2560, 32 pairs/event: public 27.078 us, kernel 17.167 us, gap 9.910 us, vLLM 22.816 us, public speedup 0.843x
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tileops_public B=1 H=1280 1 pairs/event forward: 37.537 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event forward: 26.450 us/pair
+tileops_public B=1 H=1280 8 pairs/event forward: 27.696 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event forward: 18.194 us/pair
+tileops_public B=1 H=1280 32 pairs/event forward: 26.280 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event forward: 17.204 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event reverse: 17.183 us/pair
+tileops_public B=1 H=1280 32 pairs/event reverse: 26.377 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event reverse: 18.154 us/pair
+tileops_public B=1 H=1280 8 pairs/event reverse: 27.524 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event reverse: 26.233 us/pair
+tileops_public B=1 H=1280 1 pairs/event reverse: 36.655 us/pair
+Host profile: tileops-dispatch-20261130-114703-1615769-sweep-card4-host/b1-h1280-pre.txt
+Host self time per call for B=1 H=1280 pre (100 calls, profiled)
+    6.408 us self    6.408 us cumulative    500 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    3.920 us self   10.870 us cumulative    100 calls  mhc_pre.py:192(forward)
+    1.988 us self   25.469 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.509 us self   18.571 us cumulative    100 calls  op_base.py:1019(_try_bound_eager)
+    1.382 us self    2.130 us cumulative    100 calls  _signature_codegen.py:1381(_check_fresh_tuple)
+    1.312 us self    2.900 us cumulative    100 calls  <MHCPreFwdOp observer>:1(observe)
+    1.221 us self   12.312 us cumulative    100 calls  kernel_base.py:639(__call__)
+    1.175 us self    1.175 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    0.890 us self    1.548 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.718 us self   13.377 us cumulative    100 calls  mhc.py:63(_bound_eager_runner)
+    0.706 us self    0.706 us cumulative    500 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.542 us self    0.542 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.518 us self    0.518 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.489 us self    2.763 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.434 us self    0.512 us cumulative    100 calls  op_base.py:1135(_commit)
+Host profile: tileops-dispatch-20261130-114703-1615769-sweep-card4-host/b1-h1280-post.txt
+Host self time per call for B=1 H=1280 post (100 calls, profiled)
+    2.771 us self    5.455 us cumulative    100 calls  mhc_post.py:82(forward)
+    1.543 us self   15.917 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.428 us self   10.924 us cumulative    100 calls  op_base.py:1019(_try_bound_eager)
+    1.353 us self    1.353 us cumulative    100 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    1.158 us self    1.158 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    0.860 us self    1.490 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.804 us self    0.804 us cumulative    100 calls  ~:0(<method 'view' of 'torch._C.TensorBase' objects>)
+    0.757 us self    6.421 us cumulative    100 calls  kernel_base.py:639(__call__)
+    0.729 us self    1.347 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.587 us self    0.587 us cumulative    500 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.572 us self    7.298 us cumulative    100 calls  mhc.py:142(_bound_eager_runner)
+    0.526 us self    0.526 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.404 us self    0.480 us cumulative    100 calls  op_base.py:1135(_commit)
+    0.389 us self    0.389 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.351 us self    1.593 us cumulative    100 calls  <MHCPostFwdOp observer>:1(observe)
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tileops_public B=2 H=1920 1 pairs/event forward: 38.872 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event forward: 27.980 us/pair
+tileops_public B=2 H=1920 8 pairs/event forward: 28.224 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event forward: 18.419 us/pair
+tileops_public B=2 H=1920 32 pairs/event forward: 26.602 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event forward: 17.333 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event reverse: 17.159 us/pair
+tileops_public B=2 H=1920 32 pairs/event reverse: 26.523 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event reverse: 18.295 us/pair
+tileops_public B=2 H=1920 8 pairs/event reverse: 27.935 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event reverse: 27.376 us/pair
+tileops_public B=2 H=1920 1 pairs/event reverse: 37.880 us/pair
+Host profile: tileops-dispatch-20261130-114703-1615769-sweep-card4-host/b2-h1920-pre.txt
+Host self time per call for B=2 H=1920 pre (100 calls, profiled)
+    6.250 us self    6.250 us cumulative    500 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    3.970 us self   10.760 us cumulative    100 calls  mhc_pre.py:192(forward)
+    1.647 us self   24.966 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.500 us self   18.371 us cumulative    100 calls  op_base.py:1019(_try_bound_eager)
+    1.397 us self    2.150 us cumulative    100 calls  _signature_codegen.py:1381(_check_fresh_tuple)
+    1.296 us self    2.944 us cumulative    100 calls  <MHCPreFwdOp observer>:1(observe)
+    1.225 us self    1.225 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    1.159 us self   12.134 us cumulative    100 calls  kernel_base.py:639(__call__)
+    0.890 us self    1.553 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.691 us self    0.691 us cumulative    500 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.683 us self   13.160 us cumulative    100 calls  mhc.py:63(_bound_eager_runner)
+    0.540 us self    0.540 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.520 us self    0.520 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.504 us self    2.791 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.442 us self    0.518 us cumulative    100 calls  op_base.py:1135(_commit)
+Host profile: tileops-dispatch-20261130-114703-1615769-sweep-card4-host/b2-h1920-post.txt
+Host self time per call for B=2 H=1920 post (100 calls, profiled)
+    2.920 us self    5.510 us cumulative    100 calls  mhc_post.py:82(forward)
+    1.556 us self   16.110 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.472 us self   11.087 us cumulative    100 calls  op_base.py:1019(_try_bound_eager)
+    1.268 us self    1.268 us cumulative    100 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    1.156 us self    1.156 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    0.856 us self    1.487 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.800 us self    0.800 us cumulative    100 calls  ~:0(<method 'view' of 'torch._C.TensorBase' objects>)
+    0.784 us self    6.506 us cumulative    100 calls  kernel_base.py:639(__call__)
+    0.762 us self    1.372 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.616 us self    0.616 us cumulative    500 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.549 us self    7.393 us cumulative    100 calls  mhc.py:142(_bound_eager_runner)
+    0.523 us self    0.523 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.403 us self    0.482 us cumulative    100 calls  op_base.py:1135(_commit)
+    0.380 us self    0.380 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.357 us self    1.595 us cumulative    100 calls  <MHCPostFwdOp observer>:1(observe)
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tileops_public B=4 H=2560 1 pairs/event forward: 37.418 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event forward: 26.789 us/pair
+tileops_public B=4 H=2560 8 pairs/event forward: 27.766 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event forward: 18.408 us/pair
+tileops_public B=4 H=2560 32 pairs/event forward: 26.344 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event forward: 17.367 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event reverse: 17.311 us/pair
+tileops_public B=4 H=2560 32 pairs/event reverse: 26.504 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event reverse: 18.365 us/pair
+tileops_public B=4 H=2560 8 pairs/event reverse: 27.728 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event reverse: 26.828 us/pair
+tileops_public B=4 H=2560 1 pairs/event reverse: 36.357 us/pair
+Host profile: tileops-dispatch-20261130-114703-1615769-sweep-card4-host/b4-h2560-pre.txt
+Host self time per call for B=4 H=2560 pre (100 calls, profiled)
+    6.340 us self    6.340 us cumulative    500 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    3.910 us self   10.783 us cumulative    100 calls  mhc_pre.py:192(forward)
+    1.635 us self   25.015 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.509 us self   18.438 us cumulative    100 calls  op_base.py:1019(_try_bound_eager)
+    1.401 us self    2.165 us cumulative    100 calls  _signature_codegen.py:1381(_check_fresh_tuple)
+    1.282 us self    2.891 us cumulative    100 calls  <MHCPreFwdOp observer>:1(observe)
+    1.194 us self    1.194 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    1.158 us self   12.159 us cumulative    100 calls  kernel_base.py:639(__call__)
+    0.897 us self    1.564 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.729 us self    0.729 us cumulative    500 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.704 us self   13.196 us cumulative    100 calls  mhc.py:63(_bound_eager_runner)
+    0.533 us self    0.533 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.526 us self    0.526 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.496 us self    2.800 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.444 us self    0.527 us cumulative    100 calls  op_base.py:1135(_commit)
+Host profile: tileops-dispatch-20261130-114703-1615769-sweep-card4-host/b4-h2560-post.txt
+Host self time per call for B=4 H=2560 post (100 calls, profiled)
+    2.919 us self    5.507 us cumulative    100 calls  mhc_post.py:82(forward)
+    1.533 us self   16.051 us cumulative    100 calls  _signature_codegen.py:1770(call)
+    1.426 us self   11.028 us cumulative    100 calls  op_base.py:1019(_try_bound_eager)
+    1.262 us self    1.262 us cumulative    100 calls  ~:0(<method 'new_empty' of 'torch._C.TensorBase' objects>)
+    1.144 us self    1.144 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.input_keys>)
+    0.874 us self    1.524 us cumulative    100 calls  _signature_codegen.py:1946(_eager_state_plain)
+    0.806 us self    0.806 us cumulative    100 calls  ~:0(<method 'view' of 'torch._C.TensorBase' objects>)
+    0.798 us self    6.515 us cumulative    100 calls  kernel_base.py:639(__call__)
+    0.732 us self    1.318 us cumulative    100 calls  _signature_codegen.py:1345(__call__)
+    0.617 us self    0.617 us cumulative    500 calls  ~:0(<method 'get' of 'dict' objects>)
+    0.573 us self    7.421 us cumulative    100 calls  mhc.py:142(_bound_eager_runner)
+    0.520 us self    0.520 us cumulative    100 calls  ~:0(<method 'view_as' of 'torch._C.TensorBase' objects>)
+    0.417 us self    0.497 us cumulative    100 calls  op_base.py:1135(_commit)
+    0.364 us self    0.364 us cumulative    100 calls  ~:0(<built-in method tileops_mhc_storage_check.independent_storage>)
+    0.351 us self    1.577 us cumulative    100 calls  <MHCPostFwdOp observer>:1(observe)
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 11:47:30 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 11:47:30 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 11:47:30 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 11:47:30 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 11:47:31 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 32.706 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 26.153 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 24.693 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 24.524 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 26.407 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 32.018 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 32.613 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 26.724 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 25.115 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 25.157 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 25.803 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 30.680 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 30.632 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 25.155 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 24.212 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 24.359 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 25.727 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 31.051 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,tileops_public,1,forward,37.537001
+tilelang,1,1280,1,tileops_kernel,1,forward,26.450001
+tilelang,1,1280,1,tileops_public,8,forward,27.695812
+tilelang,1,1280,1,tileops_kernel,8,forward,18.194312
+tilelang,1,1280,1,tileops_public,32,forward,26.279594
+tilelang,1,1280,1,tileops_kernel,32,forward,17.203875
+tilelang,1,1280,1,tileops_kernel,32,reverse,17.182969
+tilelang,1,1280,1,tileops_public,32,reverse,26.377187
+tilelang,1,1280,1,tileops_kernel,8,reverse,18.154187
+tilelang,1,1280,1,tileops_public,8,reverse,27.523562
+tilelang,1,1280,1,tileops_kernel,1,reverse,26.233500
+tilelang,1,1280,1,tileops_public,1,reverse,36.654999
+tilelang,2,1920,1,tileops_public,1,forward,38.872002
+tilelang,2,1920,1,tileops_kernel,1,forward,27.979501
+tilelang,2,1920,1,tileops_public,8,forward,28.224001
+tilelang,2,1920,1,tileops_kernel,8,forward,18.418563
+tilelang,2,1920,1,tileops_public,32,forward,26.601532
+tilelang,2,1920,1,tileops_kernel,32,forward,17.332578
+tilelang,2,1920,1,tileops_kernel,32,reverse,17.158672
+tilelang,2,1920,1,tileops_public,32,reverse,26.522578
+tilelang,2,1920,1,tileops_kernel,8,reverse,18.294750
+tilelang,2,1920,1,tileops_public,8,reverse,27.935125
+tilelang,2,1920,1,tileops_kernel,1,reverse,27.375501
+tilelang,2,1920,1,tileops_public,1,reverse,37.880000
+tilelang,4,2560,1,tileops_public,1,forward,37.418500
+tilelang,4,2560,1,tileops_kernel,1,forward,26.789000
+tilelang,4,2560,1,tileops_public,8,forward,27.766124
+tilelang,4,2560,1,tileops_kernel,8,forward,18.407876
+tilelang,4,2560,1,tileops_public,32,forward,26.343985
+tilelang,4,2560,1,tileops_kernel,32,forward,17.367406
+tilelang,4,2560,1,tileops_kernel,32,reverse,17.310906
+tilelang,4,2560,1,tileops_public,32,reverse,26.504203
+tilelang,4,2560,1,tileops_kernel,8,reverse,18.365125
+tilelang,4,2560,1,tileops_public,8,reverse,27.728250
+tilelang,4,2560,1,tileops_kernel,1,reverse,26.828000
+tilelang,4,2560,1,tileops_public,1,reverse,36.357500
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,32.706000
+vllm,1,1280,1,,8,forward,26.153125
+vllm,1,1280,1,,32,forward,24.692984
+vllm,1,1280,1,,32,reverse,24.523859
+vllm,1,1280,1,,8,reverse,26.406500
+vllm,1,1280,1,,1,reverse,32.018000
+vllm,2,1920,1,,1,forward,32.613000
+vllm,2,1920,1,,8,forward,26.723625
+vllm,2,1920,1,,32,forward,25.115203
+vllm,2,1920,1,,32,reverse,25.157015
+vllm,2,1920,1,,8,reverse,25.803437
+vllm,2,1920,1,,1,reverse,30.680000
+vllm,4,2560,1,,1,forward,30.631999
+vllm,4,2560,1,,8,forward,25.154812
+vllm,4,2560,1,,32,forward,24.212329
+vllm,4,2560,1,,32,reverse,24.358875
+vllm,4,2560,1,,8,reverse,25.726938
+vllm,4,2560,1,,1,reverse,31.051000
+B=1 H=1280, 1 pairs/event: public 37.096 us, kernel 26.342 us, gap 10.754 us, vLLM 32.362 us, public speedup 0.872x
+B=1 H=1280, 8 pairs/event: public 27.610 us, kernel 18.174 us, gap 9.435 us, vLLM 26.280 us, public speedup 0.952x
+B=1 H=1280, 32 pairs/event: public 26.328 us, kernel 17.193 us, gap 9.135 us, vLLM 24.608 us, public speedup 0.935x
+B=2 H=1920, 1 pairs/event: public 38.376 us, kernel 27.678 us, gap 10.699 us, vLLM 31.646 us, public speedup 0.825x
+B=2 H=1920, 8 pairs/event: public 28.080 us, kernel 18.357 us, gap 9.723 us, vLLM 26.264 us, public speedup 0.935x
+B=2 H=1920, 32 pairs/event: public 26.562 us, kernel 17.246 us, gap 9.316 us, vLLM 25.136 us, public speedup 0.946x
+B=4 H=2560, 1 pairs/event: public 36.888 us, kernel 26.809 us, gap 10.080 us, vLLM 30.841 us, public speedup 0.836x
+B=4 H=2560, 8 pairs/event: public 27.747 us, kernel 18.387 us, gap 9.361 us, vLLM 25.441 us, public speedup 0.917x
+B=4 H=2560, 32 pairs/event: public 26.424 us, kernel 17.339 us, gap 9.085 us, vLLM 24.286 us, public speedup 0.919x
