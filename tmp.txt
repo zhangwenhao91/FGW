@@ -1,2 +1,2 @@
-find tileops-manifest-card4-20261130-152753-1842498-round{3,4}-vllm.timeline \
-  -type f \( -name trace_view.json -o -name kernel_details.csv \) -print
+git pull --ff-only &&
+bash run_tileops_spec_vllm.sh 4 vllm-scheduler-b4
