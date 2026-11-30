@@ -1,5 +1,828 @@
-git -C ../TileOPs-mhc-output-check pull --ff-only &&
-for enabled in 0 1; do
-  TILEOPS_MHC_NATIVE_RESULT_CHECK="$enabled" \
-    bash run_tileops_spec_vllm.sh 4 validate-allocator-manifest || break
-done
+TileOPs eager validation: ../TileOPs-mhc-output-check at 5ad8694dad534c5cda7f60e7a8429ca404e330ee, C++ Pre allocator=1
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 35.944 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 25.396 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 24.110 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 24.130 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 25.402 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 34.625 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 41.259 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 28.286 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 26.007 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 23.894 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 25.346 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 35.141 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 34.905 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 25.822 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 24.259 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 24.183 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 25.543 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 33.934 us/pair
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 16:40:12 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 16:40:12 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 16:40:12 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 16:40:12 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 16:40:12 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 32.082 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 24.593 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 23.269 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 23.310 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 24.210 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 31.969 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 32.206 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 24.384 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 23.543 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 24.256 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 25.410 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 32.879 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 32.663 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 25.243 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 24.220 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 24.250 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 25.153 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 32.885 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,cube_full,1,forward,35.944000
+tilelang,1,1280,1,cube_full,8,forward,25.396000
+tilelang,1,1280,1,cube_full,32,forward,24.110484
+tilelang,1,1280,1,cube_full,32,reverse,24.129625
+tilelang,1,1280,1,cube_full,8,reverse,25.401999
+tilelang,1,1280,1,cube_full,1,reverse,34.624500
+tilelang,2,1920,1,cube_full,1,forward,41.258501
+tilelang,2,1920,1,cube_full,8,forward,28.285562
+tilelang,2,1920,1,cube_full,32,forward,26.006985
+tilelang,2,1920,1,cube_full,32,reverse,23.893906
+tilelang,2,1920,1,cube_full,8,reverse,25.345749
+tilelang,2,1920,1,cube_full,1,reverse,35.140999
+tilelang,4,2560,1,cube_full,1,forward,34.905499
+tilelang,4,2560,1,cube_full,8,forward,25.822250
+tilelang,4,2560,1,cube_full,32,forward,24.258766
+tilelang,4,2560,1,cube_full,32,reverse,24.183360
+tilelang,4,2560,1,cube_full,8,reverse,25.543500
+tilelang,4,2560,1,cube_full,1,reverse,33.934001
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,32.081502
+vllm,1,1280,1,,8,forward,24.593125
+vllm,1,1280,1,,32,forward,23.268953
+vllm,1,1280,1,,32,reverse,23.310047
+vllm,1,1280,1,,8,reverse,24.209750
+vllm,1,1280,1,,1,reverse,31.968500
+vllm,2,1920,1,,1,forward,32.206500
+vllm,2,1920,1,,8,forward,24.383750
+vllm,2,1920,1,,32,forward,23.543297
+vllm,2,1920,1,,32,reverse,24.256187
+vllm,2,1920,1,,8,reverse,25.409563
+vllm,2,1920,1,,1,reverse,32.878999
+vllm,4,2560,1,,1,forward,32.663500
+vllm,4,2560,1,,8,forward,25.242625
+vllm,4,2560,1,,32,forward,24.220171
+vllm,4,2560,1,,32,reverse,24.249749
+vllm,4,2560,1,,8,reverse,25.153313
+vllm,4,2560,1,,1,reverse,32.884501
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 16:40:33 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 16:40:33 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 16:40:33 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 16:40:33 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 16:40:33 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 31.845 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 24.462 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 23.393 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 23.453 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 24.354 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 32.243 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 32.446 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 23.689 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 22.608 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 22.810 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 23.784 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 31.558 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 31.720 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 24.434 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 23.277 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 23.339 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 24.623 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 32.027 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 35.314 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 25.265 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 23.969 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 24.053 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 25.288 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 34.917 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 36.445 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 26.062 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 24.364 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 24.512 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 26.051 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 35.596 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 36.817 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 25.941 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 24.149 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 24.130 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 25.461 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 34.557 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,cube_full,1,forward,35.313999
+tilelang,1,1280,1,cube_full,8,forward,25.264625
+tilelang,1,1280,1,cube_full,32,forward,23.969047
+tilelang,1,1280,1,cube_full,32,reverse,24.052938
+tilelang,1,1280,1,cube_full,8,reverse,25.288437
+tilelang,1,1280,1,cube_full,1,reverse,34.917500
+tilelang,2,1920,1,cube_full,1,forward,36.444999
+tilelang,2,1920,1,cube_full,8,forward,26.062188
+tilelang,2,1920,1,cube_full,32,forward,24.363890
+tilelang,2,1920,1,cube_full,32,reverse,24.511609
+tilelang,2,1920,1,cube_full,8,reverse,26.050813
+tilelang,2,1920,1,cube_full,1,reverse,35.595501
+tilelang,4,2560,1,cube_full,1,forward,36.816999
+tilelang,4,2560,1,cube_full,8,forward,25.940750
+tilelang,4,2560,1,cube_full,32,forward,24.149016
+tilelang,4,2560,1,cube_full,32,reverse,24.130156
+tilelang,4,2560,1,cube_full,8,reverse,25.460625
+tilelang,4,2560,1,cube_full,1,reverse,34.557000
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,31.845000
+vllm,1,1280,1,,8,forward,24.461937
+vllm,1,1280,1,,32,forward,23.393469
+vllm,1,1280,1,,32,reverse,23.452578
+vllm,1,1280,1,,8,reverse,24.353688
+vllm,1,1280,1,,1,reverse,32.243000
+vllm,2,1920,1,,1,forward,32.446500
+vllm,2,1920,1,,8,forward,23.688626
+vllm,2,1920,1,,32,forward,22.607578
+vllm,2,1920,1,,32,reverse,22.810000
+vllm,2,1920,1,,8,reverse,23.783688
+vllm,2,1920,1,,1,reverse,31.558000
+vllm,4,2560,1,,1,forward,31.719999
+vllm,4,2560,1,,8,forward,24.433688
+vllm,4,2560,1,,32,forward,23.276891
+vllm,4,2560,1,,32,reverse,23.338844
+vllm,4,2560,1,,8,reverse,24.623062
+vllm,4,2560,1,,1,reverse,32.027001
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 39.314 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 25.563 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 23.779 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 23.825 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 25.368 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 38.440 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 44.320 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 26.478 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 24.064 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 24.128 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 25.061 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 34.258 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 34.886 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 25.234 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 23.872 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 23.903 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 25.040 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 33.498 us/pair
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 16:41:20 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 16:41:20 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 16:41:20 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 16:41:20 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 16:41:20 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 34.834 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 25.695 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 25.224 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 25.119 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 24.581 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 30.999 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 29.780 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 24.538 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 23.590 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 25.757 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 27.547 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 31.507 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 31.244 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 24.718 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 24.001 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 25.253 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 25.094 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 31.105 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,cube_full,1,forward,39.314000
+tilelang,1,1280,1,cube_full,8,forward,25.563375
+tilelang,1,1280,1,cube_full,32,forward,23.779469
+tilelang,1,1280,1,cube_full,32,reverse,23.824968
+tilelang,1,1280,1,cube_full,8,reverse,25.368188
+tilelang,1,1280,1,cube_full,1,reverse,38.439998
+tilelang,2,1920,1,cube_full,1,forward,44.319501
+tilelang,2,1920,1,cube_full,8,forward,26.478250
+tilelang,2,1920,1,cube_full,32,forward,24.063906
+tilelang,2,1920,1,cube_full,32,reverse,24.128234
+tilelang,2,1920,1,cube_full,8,reverse,25.061438
+tilelang,2,1920,1,cube_full,1,reverse,34.258001
+tilelang,4,2560,1,cube_full,1,forward,34.886500
+tilelang,4,2560,1,cube_full,8,forward,25.233562
+tilelang,4,2560,1,cube_full,32,forward,23.872187
+tilelang,4,2560,1,cube_full,32,reverse,23.902813
+tilelang,4,2560,1,cube_full,8,reverse,25.040188
+tilelang,4,2560,1,cube_full,1,reverse,33.498500
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,34.833999
+vllm,1,1280,1,,8,forward,25.694625
+vllm,1,1280,1,,32,forward,25.223735
+vllm,1,1280,1,,32,reverse,25.118968
+vllm,1,1280,1,,8,reverse,24.580999
+vllm,1,1280,1,,1,reverse,30.998500
+vllm,2,1920,1,,1,forward,29.780000
+vllm,2,1920,1,,8,forward,24.537687
+vllm,2,1920,1,,32,forward,23.589969
+vllm,2,1920,1,,32,reverse,25.757485
+vllm,2,1920,1,,8,reverse,27.547062
+vllm,2,1920,1,,1,reverse,31.507500
+vllm,4,2560,1,,1,forward,31.244000
+vllm,4,2560,1,,8,forward,24.717688
+vllm,4,2560,1,,32,forward,24.001140
+vllm,4,2560,1,,32,reverse,25.253016
+vllm,4,2560,1,,8,reverse,25.093688
+vllm,4,2560,1,,1,reverse,31.105000
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 16:41:41 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 16:41:41 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 16:41:41 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 16:41:41 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 16:41:41 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 31.405 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 23.816 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 22.564 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 22.449 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 23.341 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 31.180 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 31.556 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 23.634 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 22.793 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 22.942 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 24.173 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 32.449 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 31.636 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 23.860 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 22.855 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 22.748 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 23.767 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 31.808 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 34.773 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 24.890 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 23.621 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 23.574 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 24.676 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 33.027 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 45.552 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 26.763 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 24.279 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 24.260 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 26.581 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 44.828 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 40.295 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 26.195 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 24.094 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 23.902 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 25.823 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 41.168 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,cube_full,1,forward,34.773000
+tilelang,1,1280,1,cube_full,8,forward,24.890251
+tilelang,1,1280,1,cube_full,32,forward,23.621031
+tilelang,1,1280,1,cube_full,32,reverse,23.574438
+tilelang,1,1280,1,cube_full,8,reverse,24.676188
+tilelang,1,1280,1,cube_full,1,reverse,33.027500
+tilelang,2,1920,1,cube_full,1,forward,45.552500
+tilelang,2,1920,1,cube_full,8,forward,26.762563
+tilelang,2,1920,1,cube_full,32,forward,24.279375
+tilelang,2,1920,1,cube_full,32,reverse,24.259718
+tilelang,2,1920,1,cube_full,8,reverse,26.581250
+tilelang,2,1920,1,cube_full,1,reverse,44.828000
+tilelang,4,2560,1,cube_full,1,forward,40.294500
+tilelang,4,2560,1,cube_full,8,forward,26.195375
+tilelang,4,2560,1,cube_full,32,forward,24.093812
+tilelang,4,2560,1,cube_full,32,reverse,23.901797
+tilelang,4,2560,1,cube_full,8,reverse,25.823125
+tilelang,4,2560,1,cube_full,1,reverse,41.168500
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,31.405499
+vllm,1,1280,1,,8,forward,23.816125
+vllm,1,1280,1,,32,forward,22.564172
+vllm,1,1280,1,,32,reverse,22.448610
+vllm,1,1280,1,,8,reverse,23.340750
+vllm,1,1280,1,,1,reverse,31.180000
+vllm,2,1920,1,,1,forward,31.556001
+vllm,2,1920,1,,8,forward,23.634313
+vllm,2,1920,1,,32,forward,22.793485
+vllm,2,1920,1,,32,reverse,22.942000
+vllm,2,1920,1,,8,reverse,24.173125
+vllm,2,1920,1,,1,reverse,32.449001
+vllm,4,2560,1,,1,forward,31.636000
+vllm,4,2560,1,,8,forward,23.860062
+vllm,4,2560,1,,32,forward,22.855313
+vllm,4,2560,1,,32,reverse,22.747828
+vllm,4,2560,1,,8,reverse,23.767438
+vllm,4,2560,1,,1,reverse,31.808499
+Round 1, B=1 H=1280, 1 pairs/event: candidate 35.284 us, vLLM 32.025 us, 0.908x
+Round 1, B=1 H=1280, 8 pairs/event: candidate 25.399 us, vLLM 24.401 us, 0.961x
+Round 1, B=1 H=1280, 32 pairs/event: candidate 24.120 us, vLLM 23.290 us, 0.966x
+Round 1, B=2 H=1920, 1 pairs/event: candidate 38.200 us, vLLM 32.543 us, 0.852x
+Round 1, B=2 H=1920, 8 pairs/event: candidate 26.816 us, vLLM 24.897 us, 0.928x
+Round 1, B=2 H=1920, 32 pairs/event: candidate 24.950 us, vLLM 23.900 us, 0.958x
+Round 1, B=4 H=2560, 1 pairs/event: candidate 34.420 us, vLLM 32.774 us, 0.952x
+Round 1, B=4 H=2560, 8 pairs/event: candidate 25.683 us, vLLM 25.198 us, 0.981x
+Round 1, B=4 H=2560, 32 pairs/event: candidate 24.221 us, vLLM 24.235 us, 1.001x
+Round 2, B=1 H=1280, 1 pairs/event: candidate 35.116 us, vLLM 32.044 us, 0.913x
+Round 2, B=1 H=1280, 8 pairs/event: candidate 25.277 us, vLLM 24.408 us, 0.966x
+Round 2, B=1 H=1280, 32 pairs/event: candidate 24.011 us, vLLM 23.423 us, 0.976x
+Round 2, B=2 H=1920, 1 pairs/event: candidate 36.020 us, vLLM 32.002 us, 0.888x
+Round 2, B=2 H=1920, 8 pairs/event: candidate 26.057 us, vLLM 23.736 us, 0.911x
+Round 2, B=2 H=1920, 32 pairs/event: candidate 24.438 us, vLLM 22.709 us, 0.929x
+Round 2, B=4 H=2560, 1 pairs/event: candidate 35.687 us, vLLM 31.873 us, 0.893x
+Round 2, B=4 H=2560, 8 pairs/event: candidate 25.701 us, vLLM 24.528 us, 0.954x
+Round 2, B=4 H=2560, 32 pairs/event: candidate 24.140 us, vLLM 23.308 us, 0.966x
+Round 3, B=1 H=1280, 1 pairs/event: candidate 38.877 us, vLLM 32.916 us, 0.847x
+Round 3, B=1 H=1280, 8 pairs/event: candidate 25.466 us, vLLM 25.138 us, 0.987x
+Round 3, B=1 H=1280, 32 pairs/event: candidate 23.802 us, vLLM 25.171 us, 1.058x
+Round 3, B=2 H=1920, 1 pairs/event: candidate 39.289 us, vLLM 30.644 us, 0.780x
+Round 3, B=2 H=1920, 8 pairs/event: candidate 25.770 us, vLLM 26.042 us, 1.011x
+Round 3, B=2 H=1920, 32 pairs/event: candidate 24.096 us, vLLM 24.674 us, 1.024x
+Round 3, B=4 H=2560, 1 pairs/event: candidate 34.192 us, vLLM 31.175 us, 0.912x
+Round 3, B=4 H=2560, 8 pairs/event: candidate 25.137 us, vLLM 24.906 us, 0.991x
+Round 3, B=4 H=2560, 32 pairs/event: candidate 23.887 us, vLLM 24.627 us, 1.031x
+Round 4, B=1 H=1280, 1 pairs/event: candidate 33.900 us, vLLM 31.293 us, 0.923x
+Round 4, B=1 H=1280, 8 pairs/event: candidate 24.783 us, vLLM 23.578 us, 0.951x
+Round 4, B=1 H=1280, 32 pairs/event: candidate 23.598 us, vLLM 22.506 us, 0.954x
+Round 4, B=2 H=1920, 1 pairs/event: candidate 45.190 us, vLLM 32.003 us, 0.708x
+Round 4, B=2 H=1920, 8 pairs/event: candidate 26.672 us, vLLM 23.904 us, 0.896x
+Round 4, B=2 H=1920, 32 pairs/event: candidate 24.270 us, vLLM 22.868 us, 0.942x
+Round 4, B=4 H=2560, 1 pairs/event: candidate 40.731 us, vLLM 31.722 us, 0.779x
+Round 4, B=4 H=2560, 8 pairs/event: candidate 26.009 us, vLLM 23.814 us, 0.916x
+Round 4, B=4 H=2560, 32 pairs/event: candidate 23.998 us, vLLM 22.802 us, 0.950x
+B=1 H=1280, 1 pairs/event: median 0.910x, range 0.847 to 0.923x, wins 0/4
+B=1 H=1280, 8 pairs/event: median 0.963x, range 0.951 to 0.987x, wins 0/4
+B=1 H=1280, 32 pairs/event: median 0.971x, range 0.954 to 1.058x, wins 1/4
+B=2 H=1920, 1 pairs/event: median 0.816x, range 0.708 to 0.888x, wins 0/4
+B=2 H=1920, 8 pairs/event: median 0.920x, range 0.896 to 1.011x, wins 1/4
+B=2 H=1920, 32 pairs/event: median 0.950x, range 0.929 to 1.024x, wins 1/4
+B=4 H=2560, 1 pairs/event: median 0.902x, range 0.779 to 0.952x, wins 0/4
+B=4 H=2560, 8 pairs/event: median 0.968x, range 0.916 to 0.991x, wins 0/4
+B=4 H=2560, 32 pairs/event: median 0.983x, range 0.950 to 1.031x, wins 2/4
+TileOPs eager validation: ../TileOPs-mhc-output-check at 5ad8694dad534c5cda7f60e7a8429ca404e330ee, C++ Pre allocator=1
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 29.933 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 23.272 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 22.251 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 22.165 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 23.184 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 29.703 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 34.646 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 24.155 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 22.490 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 22.470 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 23.965 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 33.759 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 32.939 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 23.626 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 22.357 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 22.309 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 23.441 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 32.345 us/pair
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 16:51:47 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 16:51:47 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 16:51:47 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 16:51:47 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 16:51:47 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 30.999 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 24.548 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 23.358 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 23.361 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 24.173 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 31.455 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 31.762 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 24.247 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 23.478 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 24.605 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 25.003 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 33.049 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 32.856 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 25.038 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 30.916 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 31.142 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 31.828 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 41.525 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,cube_full,1,forward,29.933000
+tilelang,1,1280,1,cube_full,8,forward,23.271562
+tilelang,1,1280,1,cube_full,32,forward,22.250719
+tilelang,1,1280,1,cube_full,32,reverse,22.164703
+tilelang,1,1280,1,cube_full,8,reverse,23.184187
+tilelang,1,1280,1,cube_full,1,reverse,29.703000
+tilelang,2,1920,1,cube_full,1,forward,34.645999
+tilelang,2,1920,1,cube_full,8,forward,24.154500
+tilelang,2,1920,1,cube_full,32,forward,22.489938
+tilelang,2,1920,1,cube_full,32,reverse,22.469750
+tilelang,2,1920,1,cube_full,8,reverse,23.965438
+tilelang,2,1920,1,cube_full,1,reverse,33.759000
+tilelang,4,2560,1,cube_full,1,forward,32.939499
+tilelang,4,2560,1,cube_full,8,forward,23.625875
+tilelang,4,2560,1,cube_full,32,forward,22.356532
+tilelang,4,2560,1,cube_full,32,reverse,22.308797
+tilelang,4,2560,1,cube_full,8,reverse,23.440938
+tilelang,4,2560,1,cube_full,1,reverse,32.344999
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,30.999499
+vllm,1,1280,1,,8,forward,24.548437
+vllm,1,1280,1,,32,forward,23.358484
+vllm,1,1280,1,,32,reverse,23.360781
+vllm,1,1280,1,,8,reverse,24.173063
+vllm,1,1280,1,,1,reverse,31.455001
+vllm,2,1920,1,,1,forward,31.762000
+vllm,2,1920,1,,8,forward,24.247187
+vllm,2,1920,1,,32,forward,23.477672
+vllm,2,1920,1,,32,reverse,24.604609
+vllm,2,1920,1,,8,reverse,25.003437
+vllm,2,1920,1,,1,reverse,33.048501
+vllm,4,2560,1,,1,forward,32.856500
+vllm,4,2560,1,,8,forward,25.037500
+vllm,4,2560,1,,32,forward,30.915719
+vllm,4,2560,1,,32,reverse,31.142454
+vllm,4,2560,1,,8,reverse,31.828374
+vllm,4,2560,1,,1,reverse,41.525001
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 16:52:07 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 16:52:07 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 16:52:07 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 16:52:08 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 16:52:08 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 22.820 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 15.689 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 14.912 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 14.842 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 15.213 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 23.298 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 23.651 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 15.286 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 14.691 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 15.238 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 15.839 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 23.947 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 24.604 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 15.388 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 15.200 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 14.759 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 15.663 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 24.636 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 33.550 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 24.011 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 22.545 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 22.469 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 23.704 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 32.337 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 34.008 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 24.348 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 22.637 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 22.643 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 23.792 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 32.772 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 32.715 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 23.768 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 22.531 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 22.447 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 23.505 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 32.215 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,cube_full,1,forward,33.550002
+tilelang,1,1280,1,cube_full,8,forward,24.010562
+tilelang,1,1280,1,cube_full,32,forward,22.545218
+tilelang,1,1280,1,cube_full,32,reverse,22.468812
+tilelang,1,1280,1,cube_full,8,reverse,23.703813
+tilelang,1,1280,1,cube_full,1,reverse,32.337001
+tilelang,2,1920,1,cube_full,1,forward,34.008499
+tilelang,2,1920,1,cube_full,8,forward,24.347687
+tilelang,2,1920,1,cube_full,32,forward,22.636751
+tilelang,2,1920,1,cube_full,32,reverse,22.642656
+tilelang,2,1920,1,cube_full,8,reverse,23.792062
+tilelang,2,1920,1,cube_full,1,reverse,32.771999
+tilelang,4,2560,1,cube_full,1,forward,32.715000
+tilelang,4,2560,1,cube_full,8,forward,23.768188
+tilelang,4,2560,1,cube_full,32,forward,22.530844
+tilelang,4,2560,1,cube_full,32,reverse,22.446657
+tilelang,4,2560,1,cube_full,8,reverse,23.505437
+tilelang,4,2560,1,cube_full,1,reverse,32.214500
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,22.820000
+vllm,1,1280,1,,8,forward,15.688625
+vllm,1,1280,1,,32,forward,14.912328
+vllm,1,1280,1,,32,reverse,14.841812
+vllm,1,1280,1,,8,reverse,15.212875
+vllm,1,1280,1,,1,reverse,23.297501
+vllm,2,1920,1,,1,forward,23.651000
+vllm,2,1920,1,,8,forward,15.286312
+vllm,2,1920,1,,32,forward,14.690953
+vllm,2,1920,1,,32,reverse,15.237906
+vllm,2,1920,1,,8,reverse,15.839187
+vllm,2,1920,1,,1,reverse,23.947000
+vllm,4,2560,1,,1,forward,24.604000
+vllm,4,2560,1,,8,forward,15.388500
+vllm,4,2560,1,,32,forward,15.200062
+vllm,4,2560,1,,32,reverse,14.759094
+vllm,4,2560,1,,8,reverse,15.663125
+vllm,4,2560,1,,1,reverse,24.635500
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 33.287 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 23.524 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 22.334 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 22.379 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 23.485 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 32.695 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 33.576 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 24.021 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 22.382 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 22.342 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 23.903 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 33.379 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 32.743 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 23.482 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 22.271 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 22.313 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 23.423 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 32.143 us/pair
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 16:52:53 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 16:52:53 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 16:52:53 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 16:52:53 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 16:52:53 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 32.434 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 24.887 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 23.473 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 23.542 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 24.309 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 30.860 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 31.709 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 23.908 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 23.227 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 24.203 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 24.418 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 31.852 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 31.606 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 24.140 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 23.327 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 23.356 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 24.233 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 31.694 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,cube_full,1,forward,33.286501
+tilelang,1,1280,1,cube_full,8,forward,23.524437
+tilelang,1,1280,1,cube_full,32,forward,22.333765
+tilelang,1,1280,1,cube_full,32,reverse,22.379422
+tilelang,1,1280,1,cube_full,8,reverse,23.484750
+tilelang,1,1280,1,cube_full,1,reverse,32.695001
+tilelang,2,1920,1,cube_full,1,forward,33.576000
+tilelang,2,1920,1,cube_full,8,forward,24.020624
+tilelang,2,1920,1,cube_full,32,forward,22.381812
+tilelang,2,1920,1,cube_full,32,reverse,22.342000
+tilelang,2,1920,1,cube_full,8,reverse,23.903312
+tilelang,2,1920,1,cube_full,1,reverse,33.379002
+tilelang,4,2560,1,cube_full,1,forward,32.742500
+tilelang,4,2560,1,cube_full,8,forward,23.481813
+tilelang,4,2560,1,cube_full,32,forward,22.271423
+tilelang,4,2560,1,cube_full,32,reverse,22.312843
+tilelang,4,2560,1,cube_full,8,reverse,23.422938
+tilelang,4,2560,1,cube_full,1,reverse,32.143500
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,32.433501
+vllm,1,1280,1,,8,forward,24.886500
+vllm,1,1280,1,,32,forward,23.473234
+vllm,1,1280,1,,32,reverse,23.541734
+vllm,1,1280,1,,8,reverse,24.308875
+vllm,1,1280,1,,1,reverse,30.859500
+vllm,2,1920,1,,1,forward,31.709500
+vllm,2,1920,1,,8,forward,23.908438
+vllm,2,1920,1,,32,forward,23.226687
+vllm,2,1920,1,,32,reverse,24.202766
+vllm,2,1920,1,,8,reverse,24.418000
+vllm,2,1920,1,,1,reverse,31.852499
+vllm,4,2560,1,,1,forward,31.606000
+vllm,4,2560,1,,8,forward,24.139938
+vllm,4,2560,1,,32,forward,23.326906
+vllm,4,2560,1,,32,reverse,23.356171
+vllm,4,2560,1,,8,reverse,24.232875
+vllm,4,2560,1,,1,reverse,31.693999
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 16:53:15 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 16:53:15 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 16:53:15 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 16:53:15 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 16:53:15 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=1 H=1280 1 pairs/event forward: 32.913 us/pair
+vllm B=1 H=1280 8 pairs/event forward: 25.595 us/pair
+vllm B=1 H=1280 32 pairs/event forward: 24.114 us/pair
+vllm B=1 H=1280 32 pairs/event reverse: 23.731 us/pair
+vllm B=1 H=1280 8 pairs/event reverse: 24.635 us/pair
+vllm B=1 H=1280 1 pairs/event reverse: 31.852 us/pair
+vllm B=2 H=1920 1 pairs/event forward: 33.099 us/pair
+vllm B=2 H=1920 8 pairs/event forward: 25.204 us/pair
+vllm B=2 H=1920 32 pairs/event forward: 24.308 us/pair
+vllm B=2 H=1920 32 pairs/event reverse: 24.617 us/pair
+vllm B=2 H=1920 8 pairs/event reverse: 25.712 us/pair
+vllm B=2 H=1920 1 pairs/event reverse: 33.092 us/pair
+vllm B=4 H=2560 1 pairs/event forward: 33.096 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 25.560 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 24.790 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 24.687 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 25.664 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 33.128 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 30.662 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 23.557 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 22.571 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 22.469 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 23.448 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 29.655 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 29.373 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 23.625 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 22.581 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 22.755 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 23.656 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 29.642 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 29.103 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 23.316 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 22.459 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 22.389 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 23.162 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 28.635 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,1,1280,1,cube_full,1,forward,30.661500
+tilelang,1,1280,1,cube_full,8,forward,23.556625
+tilelang,1,1280,1,cube_full,32,forward,22.571469
+tilelang,1,1280,1,cube_full,32,reverse,22.468516
+tilelang,1,1280,1,cube_full,8,reverse,23.448312
+tilelang,1,1280,1,cube_full,1,reverse,29.654500
+tilelang,2,1920,1,cube_full,1,forward,29.373000
+tilelang,2,1920,1,cube_full,8,forward,23.624500
+tilelang,2,1920,1,cube_full,32,forward,22.581047
+tilelang,2,1920,1,cube_full,32,reverse,22.754859
+tilelang,2,1920,1,cube_full,8,reverse,23.656438
+tilelang,2,1920,1,cube_full,1,reverse,29.642500
+tilelang,4,2560,1,cube_full,1,forward,29.103500
+tilelang,4,2560,1,cube_full,8,forward,23.316250
+tilelang,4,2560,1,cube_full,32,forward,22.458562
+tilelang,4,2560,1,cube_full,32,reverse,22.389297
+tilelang,4,2560,1,cube_full,8,reverse,23.161625
+tilelang,4,2560,1,cube_full,1,reverse,28.635000
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,1,1280,1,,1,forward,32.913001
+vllm,1,1280,1,,8,forward,25.595438
+vllm,1,1280,1,,32,forward,24.114344
+vllm,1,1280,1,,32,reverse,23.731313
+vllm,1,1280,1,,8,reverse,24.635125
+vllm,1,1280,1,,1,reverse,31.851999
+vllm,2,1920,1,,1,forward,33.098999
+vllm,2,1920,1,,8,forward,25.203562
+vllm,2,1920,1,,32,forward,24.308391
+vllm,2,1920,1,,32,reverse,24.616531
+vllm,2,1920,1,,8,reverse,25.711751
+vllm,2,1920,1,,1,reverse,33.092000
+vllm,4,2560,1,,1,forward,33.095501
+vllm,4,2560,1,,8,forward,25.560313
+vllm,4,2560,1,,32,forward,24.790109
+vllm,4,2560,1,,32,reverse,24.687469
+vllm,4,2560,1,,8,reverse,25.664438
+vllm,4,2560,1,,1,reverse,33.128500
+Round 1, B=1 H=1280, 1 pairs/event: candidate 29.818 us, vLLM 31.227 us, 1.047x
+Round 1, B=1 H=1280, 8 pairs/event: candidate 23.228 us, vLLM 24.361 us, 1.049x
+Round 1, B=1 H=1280, 32 pairs/event: candidate 22.208 us, vLLM 23.360 us, 1.052x
+Round 1, B=2 H=1920, 1 pairs/event: candidate 34.202 us, vLLM 32.405 us, 0.947x
+Round 1, B=2 H=1920, 8 pairs/event: candidate 24.060 us, vLLM 24.625 us, 1.023x
+Round 1, B=2 H=1920, 32 pairs/event: candidate 22.480 us, vLLM 24.041 us, 1.069x
+Round 1, B=4 H=2560, 1 pairs/event: candidate 32.642 us, vLLM 37.191 us, 1.139x
+Round 1, B=4 H=2560, 8 pairs/event: candidate 23.533 us, vLLM 28.433 us, 1.208x
+Round 1, B=4 H=2560, 32 pairs/event: candidate 22.333 us, vLLM 31.029 us, 1.389x
+Round 2, B=1 H=1280, 1 pairs/event: candidate 32.944 us, vLLM 23.059 us, 0.700x
+Round 2, B=1 H=1280, 8 pairs/event: candidate 23.857 us, vLLM 15.451 us, 0.648x
+Round 2, B=1 H=1280, 32 pairs/event: candidate 22.507 us, vLLM 14.877 us, 0.661x
+Round 2, B=2 H=1920, 1 pairs/event: candidate 33.390 us, vLLM 23.799 us, 0.713x
+Round 2, B=2 H=1920, 8 pairs/event: candidate 24.070 us, vLLM 15.563 us, 0.647x
+Round 2, B=2 H=1920, 32 pairs/event: candidate 22.640 us, vLLM 14.964 us, 0.661x
+Round 2, B=4 H=2560, 1 pairs/event: candidate 32.465 us, vLLM 24.620 us, 0.758x
+Round 2, B=4 H=2560, 8 pairs/event: candidate 23.637 us, vLLM 15.526 us, 0.657x
+Round 2, B=4 H=2560, 32 pairs/event: candidate 22.489 us, vLLM 14.980 us, 0.666x
+Round 3, B=1 H=1280, 1 pairs/event: candidate 32.991 us, vLLM 31.647 us, 0.959x
+Round 3, B=1 H=1280, 8 pairs/event: candidate 23.505 us, vLLM 24.598 us, 1.047x
+Round 3, B=1 H=1280, 32 pairs/event: candidate 22.357 us, vLLM 23.507 us, 1.051x
+Round 3, B=2 H=1920, 1 pairs/event: candidate 33.478 us, vLLM 31.781 us, 0.949x
+Round 3, B=2 H=1920, 8 pairs/event: candidate 23.962 us, vLLM 24.163 us, 1.008x
+Round 3, B=2 H=1920, 32 pairs/event: candidate 22.362 us, vLLM 23.715 us, 1.060x
+Round 3, B=4 H=2560, 1 pairs/event: candidate 32.443 us, vLLM 31.650 us, 0.976x
+Round 3, B=4 H=2560, 8 pairs/event: candidate 23.452 us, vLLM 24.186 us, 1.031x
+Round 3, B=4 H=2560, 32 pairs/event: candidate 22.292 us, vLLM 23.342 us, 1.047x
+Round 4, B=1 H=1280, 1 pairs/event: candidate 30.158 us, vLLM 32.383 us, 1.074x
+Round 4, B=1 H=1280, 8 pairs/event: candidate 23.502 us, vLLM 25.115 us, 1.069x
+Round 4, B=1 H=1280, 32 pairs/event: candidate 22.520 us, vLLM 23.923 us, 1.062x
+Round 4, B=2 H=1920, 1 pairs/event: candidate 29.508 us, vLLM 33.095 us, 1.122x
+Round 4, B=2 H=1920, 8 pairs/event: candidate 23.640 us, vLLM 25.458 us, 1.077x
+Round 4, B=2 H=1920, 32 pairs/event: candidate 22.668 us, vLLM 24.462 us, 1.079x
+Round 4, B=4 H=2560, 1 pairs/event: candidate 28.869 us, vLLM 33.112 us, 1.147x
+Round 4, B=4 H=2560, 8 pairs/event: candidate 23.239 us, vLLM 25.612 us, 1.102x
+Round 4, B=4 H=2560, 32 pairs/event: candidate 22.424 us, vLLM 24.739 us, 1.103x
+B=1 H=1280, 1 pairs/event: median 1.003x, range 0.700 to 1.074x, wins 2/4
+B=1 H=1280, 8 pairs/event: median 1.048x, range 0.648 to 1.069x, wins 3/4
+B=1 H=1280, 32 pairs/event: median 1.052x, range 0.661 to 1.062x, wins 3/4
+B=2 H=1920, 1 pairs/event: median 0.948x, range 0.713 to 1.122x, wins 1/4
+B=2 H=1920, 8 pairs/event: median 1.016x, range 0.647 to 1.077x, wins 3/4
+B=2 H=1920, 32 pairs/event: median 1.065x, range 0.661 to 1.079x, wins 3/4
+B=4 H=2560, 1 pairs/event: median 1.057x, range 0.758 to 1.147x, wins 2/4
+B=4 H=2560, 8 pairs/event: median 1.067x, range 0.657 to 1.208x, wins 3/4
+B=4 H=2560, 32 pairs/event: median 1.075x, range 0.666 to 1.389x, wins 3/4
