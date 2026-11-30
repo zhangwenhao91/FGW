@@ -1,4 +1,212 @@
-git pull --ff-only &&
-git -C ../TileOPs-mhc-output-check pull --ff-only &&
-bash run_mhc_entrypoints.sh 4 \
-  ../TileOPs-mhc-output-check ../TileOPs-mhc-baseline native
+TileOPs checkout ../TileOPs-mhc-output-check at ca8e85c21066681a6ae97a72d40a9c3eed191757
+TileOPs checkout ../TileOPs-mhc-baseline at 8a6fa75f084a9196b79e2236e8e20c4eeb1e6b21
+Round 1, TileOPs candidate
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 31.661 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 23.379 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 22.194 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 22.190 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 23.186 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 31.140 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 33.994 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 23.615 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 22.371 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 22.427 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 23.806 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 33.155 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 37.499 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 25.007 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 23.244 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 22.339 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 23.742 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 35.102 us/pair
+Round 1, TileOPs baseline
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 69.736 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 55.433 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 52.341 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 52.243 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 55.471 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 69.947 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 73.364 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 65.501 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 64.497 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 64.510 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 65.468 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 73.134 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 121.245 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 113.399 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 112.467 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 112.440 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 113.362 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 120.683 us/pair
+Round 2, TileOPs baseline
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 66.971 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 53.222 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 49.922 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 50.020 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 53.023 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 67.157 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 73.548 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 65.435 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 64.550 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 64.559 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 65.443 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 72.645 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 120.547 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 113.376 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 112.459 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 112.460 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 113.390 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 120.617 us/pair
+Round 2, TileOPs candidate
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 30.690 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 22.457 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 21.258 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 21.256 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 22.325 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 30.342 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 32.908 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 22.726 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 20.977 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 20.817 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 22.036 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 30.762 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 30.848 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 22.175 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 21.009 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 21.056 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 22.048 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 29.899 us/pair
+Round 3, TileOPs candidate
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 31.220 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 22.245 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 20.869 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 20.940 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 21.892 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 29.962 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 28.347 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 22.070 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 21.148 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 21.136 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 22.010 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 27.368 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 27.566 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 21.959 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 21.122 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 21.178 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 21.824 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 27.034 us/pair
+Round 3, TileOPs baseline
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 66.286 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 54.590 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 51.841 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 51.735 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 54.607 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 64.634 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 73.940 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 65.586 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 64.544 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 64.567 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 65.599 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 74.491 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 122.668 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 113.660 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 112.697 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 112.724 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 113.729 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 123.006 us/pair
+Round 4, TileOPs baseline
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 68.186 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 54.021 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 50.906 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 50.915 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 53.950 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 68.336 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 73.886 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 65.578 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 64.561 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 64.584 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 65.578 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 73.678 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-baseline/src, fused=[False, False], native runners=[False, False]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 120.022 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 113.342 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 112.623 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 112.613 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 113.384 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 120.298 us/pair
+Round 4, TileOPs candidate
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tilelang B=1 H=1280 1 pairs/event forward: 31.134 us/pair
+tilelang B=1 H=1280 8 pairs/event forward: 22.311 us/pair
+tilelang B=1 H=1280 32 pairs/event forward: 21.382 us/pair
+tilelang B=1 H=1280 32 pairs/event reverse: 21.345 us/pair
+tilelang B=1 H=1280 8 pairs/event reverse: 22.309 us/pair
+tilelang B=1 H=1280 1 pairs/event reverse: 31.160 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tilelang B=2 H=1920 1 pairs/event forward: 33.525 us/pair
+tilelang B=2 H=1920 8 pairs/event forward: 22.973 us/pair
+tilelang B=2 H=1920 32 pairs/event forward: 21.327 us/pair
+tilelang B=2 H=1920 32 pairs/event reverse: 21.369 us/pair
+tilelang B=2 H=1920 8 pairs/event reverse: 22.822 us/pair
+tilelang B=2 H=1920 1 pairs/event reverse: 32.399 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True], native runners=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tilelang B=4 H=2560 1 pairs/event forward: 32.296 us/pair
+tilelang B=4 H=2560 8 pairs/event forward: 23.244 us/pair
+tilelang B=4 H=2560 32 pairs/event forward: 22.242 us/pair
+tilelang B=4 H=2560 32 pairs/event reverse: 22.203 us/pair
+tilelang B=4 H=2560 8 pairs/event reverse: 23.289 us/pair
+tilelang B=4 H=2560 1 pairs/event reverse: 31.761 us/pair
+comparison,batch,hidden,pairs_per_event,candidate_us,baseline_us,speedup_median,speedup_min,speedup_max,wins,rounds
+tileops_candidate_vs_original,1,1280,1,30.869,67.663,2.195,2.140,2.224,4,4
+tileops_candidate_vs_original,1,1280,8,22.351,54.292,2.401,2.372,2.474,4,4
+tileops_candidate_vs_original,1,1280,32,21.310,51.349,2.370,2.351,2.477,4,4
+tileops_candidate_vs_original,2,1920,1,32.399,73.516,2.267,2.182,2.664,4,4
+tileops_candidate_vs_original,2,1920,8,22.639,65.531,2.894,2.762,2.976,4,4
+tileops_candidate_vs_original,2,1920,32,21.245,64.555,3.039,2.880,3.089,4,4
+tileops_candidate_vs_original,4,2560,1,31.201,120.773,3.861,3.332,4.499,4,4
+tileops_candidate_vs_original,4,2560,8,22.689,113.382,5.000,4.652,5.193,4,4
+tileops_candidate_vs_original,4,2560,32,21.686,112.538,5.198,4.934,5.347,4,4
