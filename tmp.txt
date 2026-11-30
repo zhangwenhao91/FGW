@@ -1,9 +1,3 @@
-TileOPs revision c196982dbb167793c1b51656782ca481462559f6, output tileops-pre-runner-ab-card4-20261130-174423-2255472.csv
-2026-11-30 17:44:38  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'project_cube_fused' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
-2026-11-30 17:44:38  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'project_cube_fused' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
-B=2 H=1920 pair python: event=33.318, submit=42.804, wall=67.517, submit_cpu=42.558 us
-B=2 H=1920 pair native: event=32.721, submit=42.328, wall=66.770, submit_cpu=42.073 us
-B=2 H=1920 pre python: event=23.142, submit=32.819, wall=58.197, submit_cpu=32.579 us
-B=2 H=1920 pre native: event=23.027, submit=32.503, wall=57.806, submit_cpu=32.254 us
-B=2 H=1920 post python: event=21.825, submit=31.032, wall=54.932, submit_cpu=28.928 us
-B=2 H=1920 post native: event=21.694, submit=31.252, wall=55.689, submit_cpu=29.043 us
+git pull --ff-only &&
+git -C ../TileOPs-mhc-output-check pull --ff-only &&
+bash run_tileops_spec_vllm.sh 4 validate-native-manifest
