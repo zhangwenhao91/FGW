@@ -1,2 +1,5 @@
-git pull --ff-only &&
-bash run_tileops_spec_vllm.sh 4 vllm-sweep-windows 8
+git -C ../TileOPs-mhc-output-check pull --ff-only &&
+for enabled in 0 1; do
+  TILEOPS_MHC_NATIVE_RESULT_CHECK="$enabled" \
+    bash run_tileops_spec_vllm.sh 4 validate-allocator-manifest || break
+done
