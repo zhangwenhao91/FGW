@@ -1,3 +1,8 @@
-git pull --ff-only &&
-git -C ../TileOPs-mhc-output-check pull --ff-only &&
-bash run_tileops_spec_vllm.sh 4 simd-pre-ab-b2
+TileOPs revision dc0fd6f423c4c775042619c6153d70499d181875, output tileops-simd-pre-ab-card4-20261130-193006-2553982.csv
+2026-11-30 19:30:15  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'project_cube_fused' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+B=2 H=1920 pair simt: event=33.304, submit=43.055, wall=71.798, submit_cpu=42.809 us
+B=2 H=1920 pair simd: event=32.945, submit=43.010, wall=71.307, submit_cpu=42.749 us
+B=2 H=1920 pre simt: event=22.657, submit=32.318, wall=60.796, submit_cpu=32.103 us
+B=2 H=1920 pre simd: event=22.507, submit=32.319, wall=59.829, submit_cpu=32.103 us
+B=2 H=1920 post simt: event=22.242, submit=32.058, wall=59.829, submit_cpu=29.514 us
+B=2 H=1920 post simd: event=22.404, submit=32.148, wall=60.005, submit_cpu=29.633 us
