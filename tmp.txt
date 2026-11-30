@@ -1,2 +1,255 @@
-git -C ../TileOPs-mhc-output-check pull --ff-only &&
-bash run_tileops_spec_vllm.sh 4 validate-valid-row-stores-b4
+(zwh) root@ubuntu162:/home/z30086261/FGW-mHC# git -C ../TileOPs-mhc-output-check pull --ff-only &&
+> bash run_tileops_spec_vllm.sh 4 validate-valid-row-stores-b4
+remote: Enumerating objects: 15, done.
+remote: Counting objects: 100% (15/15), done.
+remote: Compressing objects: 100% (1/1), done.
+remote: Total 8 (delta 6), reused 8 (delta 6), pack-reused 0 (from 0)
+Unpacking objects: 100% (8/8), 791 bytes | 395.00 KiB/s, done.
+From https://github.com/zhangwenhao91/TileOPs
+   e02b197..554b92b  ascend-mhc-output-check -> origin/ascend-mhc-output-check
+Updating e02b197..554b92b
+Fast-forward
+ src/tileops/_kernels/ascend/sequence_modeling/_mhc_fused.py | 26 +++++++-------------------
+ 1 file changed, 7 insertions(+), 19 deletions(-)
+TileOPs native validation with Pre runner, Post runner and result checker enabled
+TileOPs eager validation: ../TileOPs-mhc-output-check at 554b92b8a724bd116c63aa2d732f0cd2dff49cb7, C++ Pre allocator=0
+2026-11-30 20:02:03  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'project_cube_fused' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-11-30 20:02:03  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `project_cube_fused` with `out_idx=None`
+2026-11-30 20:02:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `project_cube_fused`
+B=4 H=2560 baseline, valid_row_stores passed non-default stream and fresh outputs
+baseline B=4 H=2560 1 pairs/event forward: 31.964 us/pair
+valid_row_stores B=4 H=2560 1 pairs/event forward: 31.653 us/pair
+baseline B=4 H=2560 8 pairs/event forward: 22.507 us/pair
+valid_row_stores B=4 H=2560 8 pairs/event forward: 22.468 us/pair
+baseline B=4 H=2560 32 pairs/event forward: 21.253 us/pair
+valid_row_stores B=4 H=2560 32 pairs/event forward: 21.194 us/pair
+valid_row_stores B=4 H=2560 32 pairs/event reverse: 21.188 us/pair
+baseline B=4 H=2560 32 pairs/event reverse: 21.128 us/pair
+valid_row_stores B=4 H=2560 8 pairs/event reverse: 22.237 us/pair
+baseline B=4 H=2560 8 pairs/event reverse: 22.231 us/pair
+valid_row_stores B=4 H=2560 1 pairs/event reverse: 30.833 us/pair
+baseline B=4 H=2560 1 pairs/event reverse: 30.882 us/pair
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 20:02:12 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 20:02:12 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 20:02:12 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 20:02:12 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 20:02:12 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=4 H=2560 1 pairs/event forward: 32.397 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 26.818 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 25.423 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 25.771 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 26.613 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 30.943 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,4,2560,1,baseline,1,forward,31.964500
+tilelang,4,2560,1,valid_row_stores,1,forward,31.652501
+tilelang,4,2560,1,baseline,8,forward,22.506750
+tilelang,4,2560,1,valid_row_stores,8,forward,22.467624
+tilelang,4,2560,1,baseline,32,forward,21.253484
+tilelang,4,2560,1,valid_row_stores,32,forward,21.193969
+tilelang,4,2560,1,valid_row_stores,32,reverse,21.187751
+tilelang,4,2560,1,baseline,32,reverse,21.128047
+tilelang,4,2560,1,valid_row_stores,8,reverse,22.237437
+tilelang,4,2560,1,baseline,8,reverse,22.230688
+tilelang,4,2560,1,valid_row_stores,1,reverse,30.832500
+tilelang,4,2560,1,baseline,1,reverse,30.882000
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,4,2560,1,,1,forward,32.397499
+vllm,4,2560,1,,8,forward,26.818063
+vllm,4,2560,1,,32,forward,25.422531
+vllm,4,2560,1,,32,reverse,25.771063
+vllm,4,2560,1,,8,reverse,26.612813
+vllm,4,2560,1,,1,reverse,30.943500
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 20:02:33 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 20:02:33 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 20:02:33 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 20:02:33 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 20:02:33 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=4 H=2560 1 pairs/event forward: 30.119 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 24.939 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 23.936 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 24.022 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 25.009 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 30.384 us/pair
+2026-11-30 20:02:59  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'project_cube_fused' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+B=4 H=2560 baseline, valid_row_stores passed non-default stream and fresh outputs
+baseline B=4 H=2560 1 pairs/event forward: 30.577 us/pair
+valid_row_stores B=4 H=2560 1 pairs/event forward: 30.628 us/pair
+baseline B=4 H=2560 8 pairs/event forward: 22.470 us/pair
+valid_row_stores B=4 H=2560 8 pairs/event forward: 22.152 us/pair
+baseline B=4 H=2560 32 pairs/event forward: 21.059 us/pair
+valid_row_stores B=4 H=2560 32 pairs/event forward: 21.033 us/pair
+valid_row_stores B=4 H=2560 32 pairs/event reverse: 21.007 us/pair
+baseline B=4 H=2560 32 pairs/event reverse: 20.974 us/pair
+valid_row_stores B=4 H=2560 8 pairs/event reverse: 22.068 us/pair
+baseline B=4 H=2560 8 pairs/event reverse: 22.068 us/pair
+valid_row_stores B=4 H=2560 1 pairs/event reverse: 30.448 us/pair
+baseline B=4 H=2560 1 pairs/event reverse: 30.367 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,4,2560,1,baseline,1,forward,30.576999
+tilelang,4,2560,1,valid_row_stores,1,forward,30.628500
+tilelang,4,2560,1,baseline,8,forward,22.469562
+tilelang,4,2560,1,valid_row_stores,8,forward,22.152374
+tilelang,4,2560,1,baseline,32,forward,21.059375
+tilelang,4,2560,1,valid_row_stores,32,forward,21.032780
+tilelang,4,2560,1,valid_row_stores,32,reverse,21.007156
+tilelang,4,2560,1,baseline,32,reverse,20.974219
+tilelang,4,2560,1,valid_row_stores,8,reverse,22.068375
+tilelang,4,2560,1,baseline,8,reverse,22.068125
+tilelang,4,2560,1,valid_row_stores,1,reverse,30.447501
+tilelang,4,2560,1,baseline,1,reverse,30.367000
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,4,2560,1,,1,forward,30.119000
+vllm,4,2560,1,,8,forward,24.938875
+vllm,4,2560,1,,32,forward,23.935875
+vllm,4,2560,1,,32,reverse,24.022453
+vllm,4,2560,1,,8,reverse,25.008937
+vllm,4,2560,1,,1,reverse,30.383500
+2026-11-30 20:03:11  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'project_cube_fused' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+B=4 H=2560 baseline, valid_row_stores passed non-default stream and fresh outputs
+baseline B=4 H=2560 1 pairs/event forward: 31.689 us/pair
+valid_row_stores B=4 H=2560 1 pairs/event forward: 31.739 us/pair
+baseline B=4 H=2560 8 pairs/event forward: 22.467 us/pair
+valid_row_stores B=4 H=2560 8 pairs/event forward: 22.475 us/pair
+baseline B=4 H=2560 32 pairs/event forward: 21.145 us/pair
+valid_row_stores B=4 H=2560 32 pairs/event forward: 21.132 us/pair
+valid_row_stores B=4 H=2560 32 pairs/event reverse: 21.120 us/pair
+baseline B=4 H=2560 32 pairs/event reverse: 21.279 us/pair
+valid_row_stores B=4 H=2560 8 pairs/event reverse: 22.413 us/pair
+baseline B=4 H=2560 8 pairs/event reverse: 22.440 us/pair
+valid_row_stores B=4 H=2560 1 pairs/event reverse: 30.958 us/pair
+baseline B=4 H=2560 1 pairs/event reverse: 31.028 us/pair
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 20:03:17 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 20:03:17 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 20:03:17 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 20:03:17 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 20:03:17 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=4 H=2560 1 pairs/event forward: 30.864 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 24.228 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 23.312 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 23.401 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 24.180 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 31.377 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,4,2560,1,baseline,1,forward,31.689499
+tilelang,4,2560,1,valid_row_stores,1,forward,31.738501
+tilelang,4,2560,1,baseline,8,forward,22.466563
+tilelang,4,2560,1,valid_row_stores,8,forward,22.475376
+tilelang,4,2560,1,baseline,32,forward,21.145250
+tilelang,4,2560,1,valid_row_stores,32,forward,21.131734
+tilelang,4,2560,1,valid_row_stores,32,reverse,21.119719
+tilelang,4,2560,1,baseline,32,reverse,21.279156
+tilelang,4,2560,1,valid_row_stores,8,reverse,22.413000
+tilelang,4,2560,1,baseline,8,reverse,22.439750
+tilelang,4,2560,1,valid_row_stores,1,reverse,30.958500
+tilelang,4,2560,1,baseline,1,reverse,31.028000
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,4,2560,1,,1,forward,30.863999
+vllm,4,2560,1,,8,forward,24.228188
+vllm,4,2560,1,,32,forward,23.311812
+vllm,4,2560,1,,32,reverse,23.401453
+vllm,4,2560,1,,8,reverse,24.179875
+vllm,4,2560,1,,1,reverse,31.377001
+grep: write error: Broken pipe
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.16/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 11-30 20:03:37 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 11-30 20:03:37 [__init__.py:54] - ascend -> vllm_ascend:register
+INFO 11-30 20:03:37 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 11-30 20:03:37 [__init__.py:272] Platform plugin ascend is activated
+INFO 11-30 20:03:37 [platform.py:74] Breakable CUDAGraph on Ascend is opt-in; using VLLM_USE_BREAKABLE_CUDAGRAPH=0.
+vllm B=4 H=2560 1 pairs/event forward: 31.639 us/pair
+vllm B=4 H=2560 8 pairs/event forward: 23.773 us/pair
+vllm B=4 H=2560 32 pairs/event forward: 22.782 us/pair
+vllm B=4 H=2560 32 pairs/event reverse: 22.898 us/pair
+vllm B=4 H=2560 8 pairs/event reverse: 23.660 us/pair
+vllm B=4 H=2560 1 pairs/event reverse: 30.168 us/pair
+2026-11-30 20:04:04  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'project_cube_fused' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+B=4 H=2560 baseline, valid_row_stores passed non-default stream and fresh outputs
+baseline B=4 H=2560 1 pairs/event forward: 31.993 us/pair
+valid_row_stores B=4 H=2560 1 pairs/event forward: 31.721 us/pair
+baseline B=4 H=2560 8 pairs/event forward: 22.584 us/pair
+valid_row_stores B=4 H=2560 8 pairs/event forward: 22.356 us/pair
+baseline B=4 H=2560 32 pairs/event forward: 21.097 us/pair
+valid_row_stores B=4 H=2560 32 pairs/event forward: 21.054 us/pair
+valid_row_stores B=4 H=2560 32 pairs/event reverse: 21.047 us/pair
+baseline B=4 H=2560 32 pairs/event reverse: 21.060 us/pair
+valid_row_stores B=4 H=2560 8 pairs/event reverse: 22.306 us/pair
+baseline B=4 H=2560 8 pairs/event reverse: 22.290 us/pair
+valid_row_stores B=4 H=2560 1 pairs/event reverse: 30.979 us/pair
+baseline B=4 H=2560 1 pairs/event reverse: 31.121 us/pair
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+tilelang,4,2560,1,baseline,1,forward,31.993000
+tilelang,4,2560,1,valid_row_stores,1,forward,31.721000
+tilelang,4,2560,1,baseline,8,forward,22.584437
+tilelang,4,2560,1,valid_row_stores,8,forward,22.355813
+tilelang,4,2560,1,baseline,32,forward,21.096860
+tilelang,4,2560,1,valid_row_stores,32,forward,21.054219
+tilelang,4,2560,1,valid_row_stores,32,reverse,21.046531
+tilelang,4,2560,1,baseline,32,reverse,21.059999
+tilelang,4,2560,1,valid_row_stores,8,reverse,22.306125
+tilelang,4,2560,1,baseline,8,reverse,22.289625
+tilelang,4,2560,1,valid_row_stores,1,reverse,30.979499
+tilelang,4,2560,1,baseline,1,reverse,31.120501
+backend,batch,hidden,sinkhorn_iters,projection,pairs_per_event,order,pair_us
+vllm,4,2560,1,,1,forward,31.638501
+vllm,4,2560,1,,8,forward,23.773438
+vllm,4,2560,1,,32,forward,22.781546
+vllm,4,2560,1,,32,reverse,22.897578
+vllm,4,2560,1,,8,reverse,23.659750
+vllm,4,2560,1,,1,reverse,30.168001
+Round 1, B=4 H=2560, 1 pairs/event: baseline candidate 31.423 us, vLLM 31.670 us, 1.008x
+Round 1, B=4 H=2560, 8 pairs/event: baseline candidate 22.369 us, vLLM 26.715 us, 1.194x
+Round 1, B=4 H=2560, 32 pairs/event: baseline candidate 21.191 us, vLLM 25.597 us, 1.208x
+Round 1, B=4 H=2560, 1 pairs/event: valid_row_stores candidate 31.243 us, vLLM 31.670 us, 1.014x
+Round 1, B=4 H=2560, 8 pairs/event: valid_row_stores candidate 22.353 us, vLLM 26.715 us, 1.195x
+Round 1, B=4 H=2560, 32 pairs/event: valid_row_stores candidate 21.191 us, vLLM 25.597 us, 1.208x
+Round 2, B=4 H=2560, 1 pairs/event: baseline candidate 30.472 us, vLLM 30.251 us, 0.993x
+Round 2, B=4 H=2560, 8 pairs/event: baseline candidate 22.269 us, vLLM 24.974 us, 1.121x
+Round 2, B=4 H=2560, 32 pairs/event: baseline candidate 21.017 us, vLLM 23.979 us, 1.141x
+Round 2, B=4 H=2560, 1 pairs/event: valid_row_stores candidate 30.538 us, vLLM 30.251 us, 0.991x
+Round 2, B=4 H=2560, 8 pairs/event: valid_row_stores candidate 22.110 us, vLLM 24.974 us, 1.130x
+Round 2, B=4 H=2560, 32 pairs/event: valid_row_stores candidate 21.020 us, vLLM 23.979 us, 1.141x
+Round 3, B=4 H=2560, 1 pairs/event: baseline candidate 31.359 us, vLLM 31.120 us, 0.992x
+Round 3, B=4 H=2560, 8 pairs/event: baseline candidate 22.453 us, vLLM 24.204 us, 1.078x
+Round 3, B=4 H=2560, 32 pairs/event: baseline candidate 21.212 us, vLLM 23.357 us, 1.101x
+Round 3, B=4 H=2560, 1 pairs/event: valid_row_stores candidate 31.349 us, vLLM 31.120 us, 0.993x
+Round 3, B=4 H=2560, 8 pairs/event: valid_row_stores candidate 22.444 us, vLLM 24.204 us, 1.078x
+Round 3, B=4 H=2560, 32 pairs/event: valid_row_stores candidate 21.126 us, vLLM 23.357 us, 1.106x
+Round 4, B=4 H=2560, 1 pairs/event: baseline candidate 31.557 us, vLLM 30.903 us, 0.979x
+Round 4, B=4 H=2560, 8 pairs/event: baseline candidate 22.437 us, vLLM 23.717 us, 1.057x
+Round 4, B=4 H=2560, 32 pairs/event: baseline candidate 21.078 us, vLLM 22.840 us, 1.084x
+Round 4, B=4 H=2560, 1 pairs/event: valid_row_stores candidate 31.350 us, vLLM 30.903 us, 0.986x
+Round 4, B=4 H=2560, 8 pairs/event: valid_row_stores candidate 22.331 us, vLLM 23.717 us, 1.062x
+Round 4, B=4 H=2560, 32 pairs/event: valid_row_stores candidate 21.050 us, vLLM 22.840 us, 1.085x
+B=4 H=2560, 1 pairs/event: baseline median 0.993x, range 0.979 to 1.008x, wins 1/4
+B=4 H=2560, 8 pairs/event: baseline median 1.100x, range 1.057 to 1.194x, wins 4/4
+B=4 H=2560, 32 pairs/event: baseline median 1.121x, range 1.084 to 1.208x, wins 4/4
+B=4 H=2560, 1 pairs/event: valid_row_stores median 0.992x, range 0.986 to 1.014x, wins 1/4
+B=4 H=2560, 8 pairs/event: valid_row_stores median 1.104x, range 1.062 to 1.195x, wins 4/4
+B=4 H=2560, 32 pairs/event: valid_row_stores median 1.123x, range 1.085 to 1.208x, wins 4/4
