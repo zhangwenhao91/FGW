@@ -1,3 +1,178 @@
-git pull --ff-only &&
-git -C ../TileOPs-mhc-output-check pull --ff-only &&
-bash run_mhc_eager_abba.sh 4 ../TileOPs-mhc-output-check allocator
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tileops_public B=1 H=1280 1 pairs/event forward: 37.578 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event forward: 26.255 us/pair
+tileops_public B=1 H=1280 8 pairs/event forward: 27.704 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event forward: 18.213 us/pair
+tileops_public B=1 H=1280 32 pairs/event forward: 26.062 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event forward: 17.195 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event reverse: 17.166 us/pair
+tileops_public B=1 H=1280 32 pairs/event reverse: 26.042 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event reverse: 18.151 us/pair
+tileops_public B=1 H=1280 8 pairs/event reverse: 27.467 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event reverse: 26.202 us/pair
+tileops_public B=1 H=1280 1 pairs/event reverse: 35.977 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tileops_public B=2 H=1920 1 pairs/event forward: 37.777 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event forward: 27.681 us/pair
+tileops_public B=2 H=1920 8 pairs/event forward: 27.480 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event forward: 18.441 us/pair
+tileops_public B=2 H=1920 32 pairs/event forward: 25.863 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event forward: 17.075 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event reverse: 17.000 us/pair
+tileops_public B=2 H=1920 32 pairs/event reverse: 25.786 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event reverse: 18.221 us/pair
+tileops_public B=2 H=1920 8 pairs/event reverse: 27.030 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event reverse: 26.569 us/pair
+tileops_public B=2 H=1920 1 pairs/event reverse: 37.342 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tileops_public B=4 H=2560 1 pairs/event forward: 36.653 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event forward: 26.410 us/pair
+tileops_public B=4 H=2560 8 pairs/event forward: 27.259 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event forward: 18.267 us/pair
+tileops_public B=4 H=2560 32 pairs/event forward: 26.014 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event forward: 17.112 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event reverse: 16.912 us/pair
+tileops_public B=4 H=2560 32 pairs/event reverse: 25.861 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event reverse: 17.990 us/pair
+tileops_public B=4 H=2560 8 pairs/event reverse: 26.950 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event reverse: 26.208 us/pair
+tileops_public B=4 H=2560 1 pairs/event reverse: 35.613 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tileops_public B=1 H=1280 1 pairs/event forward: 36.616 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event forward: 30.071 us/pair
+tileops_public B=1 H=1280 8 pairs/event forward: 25.294 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event forward: 16.460 us/pair
+tileops_public B=1 H=1280 32 pairs/event forward: 23.772 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event forward: 14.799 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event reverse: 14.827 us/pair
+tileops_public B=1 H=1280 32 pairs/event reverse: 23.732 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event reverse: 16.450 us/pair
+tileops_public B=1 H=1280 8 pairs/event reverse: 24.947 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event reverse: 30.111 us/pair
+tileops_public B=1 H=1280 1 pairs/event reverse: 34.485 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tileops_public B=2 H=1920 1 pairs/event forward: 35.897 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event forward: 29.864 us/pair
+tileops_public B=2 H=1920 8 pairs/event forward: 25.456 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event forward: 16.453 us/pair
+tileops_public B=2 H=1920 32 pairs/event forward: 23.825 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event forward: 14.746 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event reverse: 14.744 us/pair
+tileops_public B=2 H=1920 32 pairs/event reverse: 23.722 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event reverse: 16.398 us/pair
+tileops_public B=2 H=1920 8 pairs/event reverse: 25.384 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event reverse: 29.423 us/pair
+tileops_public B=2 H=1920 1 pairs/event reverse: 35.590 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tileops_public B=4 H=2560 1 pairs/event forward: 34.416 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event forward: 29.010 us/pair
+tileops_public B=4 H=2560 8 pairs/event forward: 25.154 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event forward: 16.341 us/pair
+tileops_public B=4 H=2560 32 pairs/event forward: 23.777 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event forward: 14.807 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event reverse: 14.806 us/pair
+tileops_public B=4 H=2560 32 pairs/event reverse: 23.726 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event reverse: 16.195 us/pair
+tileops_public B=4 H=2560 8 pairs/event reverse: 24.970 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event reverse: 28.893 us/pair
+tileops_public B=4 H=2560 1 pairs/event reverse: 33.309 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tileops_public B=1 H=1280 1 pairs/event forward: 35.712 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event forward: 30.281 us/pair
+tileops_public B=1 H=1280 8 pairs/event forward: 25.480 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event forward: 16.514 us/pair
+tileops_public B=1 H=1280 32 pairs/event forward: 23.687 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event forward: 14.765 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event reverse: 14.757 us/pair
+tileops_public B=1 H=1280 32 pairs/event reverse: 23.593 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event reverse: 16.093 us/pair
+tileops_public B=1 H=1280 8 pairs/event reverse: 24.788 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event reverse: 28.944 us/pair
+tileops_public B=1 H=1280 1 pairs/event reverse: 33.421 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tileops_public B=2 H=1920 1 pairs/event forward: 35.437 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event forward: 28.995 us/pair
+tileops_public B=2 H=1920 8 pairs/event forward: 25.391 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event forward: 16.437 us/pair
+tileops_public B=2 H=1920 32 pairs/event forward: 23.552 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event forward: 14.696 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event reverse: 14.698 us/pair
+tileops_public B=2 H=1920 32 pairs/event reverse: 23.556 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event reverse: 16.403 us/pair
+tileops_public B=2 H=1920 8 pairs/event reverse: 24.870 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event reverse: 29.176 us/pair
+tileops_public B=2 H=1920 1 pairs/event reverse: 34.854 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tileops_public B=4 H=2560 1 pairs/event forward: 34.090 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event forward: 28.469 us/pair
+tileops_public B=4 H=2560 8 pairs/event forward: 24.878 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event forward: 16.221 us/pair
+tileops_public B=4 H=2560 32 pairs/event forward: 23.594 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event forward: 14.799 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event reverse: 14.783 us/pair
+tileops_public B=4 H=2560 32 pairs/event reverse: 23.566 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event reverse: 16.323 us/pair
+tileops_public B=4 H=2560 8 pairs/event reverse: 24.880 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event reverse: 28.600 us/pair
+tileops_public B=4 H=2560 1 pairs/event reverse: 34.078 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=1 H=1280 non-default stream and fresh outputs passed
+tileops_public B=1 H=1280 1 pairs/event forward: 34.341 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event forward: 23.236 us/pair
+tileops_public B=1 H=1280 8 pairs/event forward: 27.255 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event forward: 17.787 us/pair
+tileops_public B=1 H=1280 32 pairs/event forward: 25.989 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event forward: 17.085 us/pair
+tileops_kernel B=1 H=1280 32 pairs/event reverse: 17.119 us/pair
+tileops_public B=1 H=1280 32 pairs/event reverse: 26.027 us/pair
+tileops_kernel B=1 H=1280 8 pairs/event reverse: 17.850 us/pair
+tileops_public B=1 H=1280 8 pairs/event reverse: 26.924 us/pair
+tileops_kernel B=1 H=1280 1 pairs/event reverse: 23.010 us/pair
+tileops_public B=1 H=1280 1 pairs/event reverse: 32.792 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=2 H=1920 non-default stream and fresh outputs passed
+tileops_public B=2 H=1920 1 pairs/event forward: 33.653 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event forward: 23.174 us/pair
+tileops_public B=2 H=1920 8 pairs/event forward: 26.932 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event forward: 17.701 us/pair
+tileops_public B=2 H=1920 32 pairs/event forward: 25.833 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event forward: 16.921 us/pair
+tileops_kernel B=2 H=1920 32 pairs/event reverse: 16.916 us/pair
+tileops_public B=2 H=1920 32 pairs/event reverse: 25.952 us/pair
+tileops_kernel B=2 H=1920 8 pairs/event reverse: 17.652 us/pair
+tileops_public B=2 H=1920 8 pairs/event reverse: 26.757 us/pair
+tileops_kernel B=2 H=1920 1 pairs/event reverse: 23.248 us/pair
+tileops_public B=2 H=1920 1 pairs/event reverse: 33.701 us/pair
+TileOPs public entries from /home/z30086261/TileOPs-mhc-output-check/src, fused=[True, True]
+B=4 H=2560 non-default stream and fresh outputs passed
+tileops_public B=4 H=2560 1 pairs/event forward: 35.776 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event forward: 25.614 us/pair
+tileops_public B=4 H=2560 8 pairs/event forward: 27.493 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event forward: 17.964 us/pair
+tileops_public B=4 H=2560 32 pairs/event forward: 26.013 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event forward: 17.022 us/pair
+tileops_kernel B=4 H=2560 32 pairs/event reverse: 17.123 us/pair
+tileops_public B=4 H=2560 32 pairs/event reverse: 26.157 us/pair
+tileops_kernel B=4 H=2560 8 pairs/event reverse: 18.087 us/pair
+tileops_public B=4 H=2560 8 pairs/event reverse: 27.185 us/pair
+tileops_kernel B=4 H=2560 1 pairs/event reverse: 25.469 us/pair
+tileops_public B=4 H=2560 1 pairs/event reverse: 35.973 us/pair
+batch,hidden,pairs_per_event,public_off_us,public_on_us,public_saved_ab_us,public_saved_ba_us,public_saved_mean_us,kernel_off_us,kernel_on_us,gap_saved_mean_us
+1,1280,1,35.172,35.058,1.227,-1.000,0.113,24.676,29.852,5.290
+1,1280,8,27.337,25.127,2.465,1.955,2.210,18.000,16.379,0.589
+1,1280,32,26.030,23.696,2.300,2.367,2.334,17.141,14.787,-0.021
+2,1920,1,35.618,35.445,1.816,-1.468,0.174,25.168,29.365,4.371
+2,1920,8,27.050,25.275,1.835,1.714,1.775,18.004,16.423,0.194
+2,1920,32,25.858,23.664,2.051,2.338,2.195,16.978,14.721,-0.062
+4,2560,1,36.004,33.973,2.270,1.790,2.030,25.925,28.743,4.848
+4,2560,8,27.222,24.970,2.043,2.460,2.251,18.077,16.270,0.444
+4,2560,32,26.011,23.666,2.186,2.505,2.345,17.042,14.799,0.102
