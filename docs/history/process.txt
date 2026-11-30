@@ -20,5 +20,5 @@ git pull
 
 # 6.推送修改
 git add .
-git commit -m "FGW"
-git push
+GIT_AUTHOR_NAME="zhangwenhao91" GIT_AUTHOR_EMAIL="zhangwenhao91@h-partners.com" git commit -m "FGW"
+git push https://zhangwenhao91@github.com/zhangwenhao91/FGW-mHC.git
