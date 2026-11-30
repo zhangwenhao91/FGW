@@ -1,2 +1,3 @@
 git pull --ff-only &&
-bash run_tileops_spec_vllm.sh 4 vllm-scheduler-b4
+FGW_MHC_VLLM_SWEEP_WINDOWS=1 \
+  bash run_tileops_spec_vllm.sh 4 validate-allocator-manifest
