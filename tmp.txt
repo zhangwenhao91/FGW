@@ -1,38 +1,134 @@
-correctness collected= 15 failed/error/skipped= 0
-baseline collected= 8 failed/error/skipped= 0
-metadata=cached; TL output=FP32; AC output=BF16
-[perf][tilelang] mha_static_q4096-k4096 q_len=4096 kv_len=4096: 0.054 ms | 158.8 TFLOPS
-[perf][torch]    mha_static_q4096-k4096 q_len=4096 kv_len=4096: 0.050 ms | 170.9 TFLOPS
-[perf][compare] mha_static_q4096-k4096 q_len=4096 kv_len=4096: tilelang 0.054 ms vs torch 0.050 ms, torch is 1.08x faster
-[perf][torch]    mha_static_q7168-k7168_nb28 q_len=7168 kv_len=7168: 0.082 ms | 319.1 TFLOPS
-[perf][compare] mha_static_q7168-k7168_nb28 q_len=7168 kv_len=7168: tilelang 0.087 ms vs torch 0.082 ms, torch is 1.06x faster
-[perf][torch]    mha_dyn_q32768-k32768_q65536-k65536 q_len=32768 kv_len=32768: 1.955 ms | 281.2 TFLOPS
-[perf][compare] mha_dyn_q32768-k32768_q65536-k65536 q_len=32768 kv_len=32768: tilelang 2.099 ms vs torch 1.955 ms, torch is 1.07x faster
-[perf][tilelang] mha_dyn_q32768-k32768_q65536-k65536 q_len=65536 kv_len=65536: 8.774 ms | 250.6 TFLOPS
-[perf][torch]    mha_dyn_q32768-k32768_q65536-k65536 q_len=65536 kv_len=65536: 8.192 ms | 268.4 TFLOPS
-[perf][compare] mha_dyn_q32768-k32768_q65536-k65536 q_len=65536 kv_len=65536: tilelang 8.774 ms vs torch 8.192 ms, torch is 1.07x faster
-[perf][tilelang]   mha_fa_sta_q128-k128: 0.004 ms
-[perf][flash_attn] mha_fa_sta_q128-k128: 0.007 ms
-[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.57x (tilelang faster)
-[perf][tilelang]   mha_fa_sta_q1024-k1024: 0.010 ms
-[perf][flash_attn] mha_fa_sta_q1024-k1024: 0.014 ms
-[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.42x (tilelang faster)
-[perf][tilelang]   mha_fa_sta_q4096-k4096: 0.054 ms
-[perf][flash_attn] mha_fa_sta_q4096-k4096: 0.043 ms
-[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 0.79x (flash_attn faster)
-[perf][tilelang]   mha_fa_sta_q7168-k7168: 0.090 ms
-[perf][flash_attn] mha_fa_sta_q7168-k7168: 0.083 ms
-[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.93x (flash_attn faster)
-[perf][tilelang]   mha_fa_dyn_q4097-k4096: 0.054 ms
-[perf][flash_attn] mha_fa_dyn_q4097-k4096: 0.043 ms
-[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 0.80x (flash_attn faster)
-[perf][tilelang]   mha_fa_sta_q8192-k16384: 0.290 ms
-[perf][flash_attn] mha_fa_sta_q8192-k16384: 0.210 ms
-[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.72x (flash_attn faster)
-[perf][tilelang]   mha_fa_sta_q32768-k32768: 1.877 ms
-[perf][flash_attn] mha_fa_sta_q32768-k32768: 1.548 ms
-[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.82x (flash_attn faster)
-[perf][tilelang]   mha_fa_sta_q65536-k65536: 7.070 ms
-[perf][flash_attn] mha_fa_sta_q65536-k65536: 6.123 ms
-[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.87x (flash_attn faster)
-Timings and ratios: see [perf] lines in runner.log; not the earlier BF16/Event method.
+(zwh) root@ubuntu162:/home/z30086261/Q4_test# bash run_optimized.sh smoke
+Pinned FA Python/C++ bridge: /home/z30086261/Q4_test/third_party/ac-bridge-ba516241
+MHA environment ready; physical devices=4, logical target=0
+Results: /home/z30086261/Q4_test/results/mha-split-kv/20261201-110135-smoke-1926704
+[compile] mha_static_q4096-k4096 编译 shape: q_len=4096, kv_len=4096, num_blocks=None ...
+2026-12-01 11:01:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=[-2, -1]`
+2026-12-01 11:01:43  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-01 11:01:43  [TileLang:tilelang.language.eager.builder:CRITICAL] (builder.py:1787): Failed to build prim_func from merge
+args={'Parts': Parts, 'LSE': LSE, 'O': O}
+source=def make_closure(S, T, q_len, q_pad, rows, splits):
+
+    def merge(__tb):
+        __tb_fl = '/home/z30086261/Q4_test/operators/mha/peer_method/split_kv.py'
+        __tb_fn = 'merge'
+        __tb.set_fileline(__tb_fl, 72, __tb_fn)
+
+        def merge(Parts, LSE, O, **__kwargs):
+            __tb.set_fileline(__tb_fl, 73, __tb_fn)
+            Parts = __tb.arg('Parts', Parts)
+            __tb.set_fileline(__tb_fl, 74, __tb_fn)
+            LSE = __tb.arg('LSE', LSE)
+            __tb.set_fileline(__tb_fl, 75, __tb_fn)
+            O = __tb.arg('O', O)
+            __tb.set_fileline(__tb_fl, 77, __tb_fn)
+            if __tb.skip_kernel_ctx():
+                __tb.set_fileline(__tb_fl, 77, __tb_fn)
+                return
+            __tb.set_fileline(__tb_fl, 77, __tb_fn)
+            with __tb.ctx_with(__tb.resolve_call(__tb.rval('T', T).Kernel)(__tb.resolve_call(__tb.rval('T', T).ceildiv)(__tb.rval('q_len', q_len), __tb.rval('rows', rows)))) as bx:
+                __tb.set_fileline(__tb_fl, 78, __tb_fn)
+                part_ub = __tb.bind('part_ub', __tb.resolve_call(__tb.rval('T', T).alloc_shared)((__tb.rval('splits', splits), __tb.rval('rows', rows), 128), 'float32'))
+                __tb.set_fileline(__tb_fl, 79, __tb_fn)
+                lse_ub = __tb.bind('lse_ub', __tb.resolve_call(__tb.rval('T', T).alloc_shared)((__tb.rval('splits', splits), __tb.rval('rows', rows)), 'float32'))
+                __tb.set_fileline(__tb_fl, 80, __tb_fn)
+                out_ub = __tb.bind('out_ub', __tb.resolve_call(__tb.rval('T', T).alloc_shared)((__tb.rval('rows', rows), 128), 'float32'))
+                __tb.set_fileline(__tb_fl, 81, __tb_fn)
+                for __0 in __tb.ctx_for(__tb.iter_call(__tb.resolve_call(__tb.rval('T', T).serial), __tb.rval('splits', splits))):
+                    __tb.set_fileline(__tb_fl, 81, __tb_fn)
+                    s = __tb.bind('s', __0, loop_target=True)
+                    __tb.set_fileline(__tb_fl, 82, __tb_fn)
+                    __tb.eval(__tb.resolve_call(__tb.rval('T', T).copy)(__tb.rval('Parts', Parts)[__tb.rval('s', s) * __tb.rval('q_pad', q_pad) + __tb.rval('bx', bx) * __tb.rval('rows', rows):__tb.rval('s', s) * __tb.rval('q_pad', q_pad) + (__tb.rval('bx', bx) + 1) * __tb.rval('rows', rows), 0:128], __tb.rval('part_ub', part_ub)[__tb.rval('s', s), 0:__tb.rval('rows', rows), 0:128]))
+                    __tb.set_fileline(__tb_fl, 84, __tb_fn)
+                    __tb.eval(__tb.resolve_call(__tb.rval('T', T).copy)(__tb.rval('LSE', LSE)[__tb.rval('s', s) * __tb.rval('q_pad', q_pad) + __tb.rval('bx', bx) * __tb.rval('rows', rows):__tb.rval('s', s) * __tb.rval('q_pad', q_pad) + (__tb.rval('bx', bx) + 1) * __tb.rval('rows', rows)], __tb.rval('lse_ub', lse_ub)[__tb.rval('s', s), 0:__tb.rval('rows', rows)]))
+                __tb.set_fileline(__tb_fl, 85, __tb_fn)
+                with __tb.ctx_with(__tb.resolve_call(__tb.rval('T', T).SimdVF)()):
+                    __tb.set_fileline(__tb_fl, 86, __tb_fn)
+                    mask = __tb.bind('mask', __tb.resolve_call(__tb.rval('S', S).pset)(32, 'PAT_ALL'))
+                    __tb.set_fileline(__tb_fl, 87, __tb_fn)
+                    for __3 in __tb.ctx_for(__tb.iter_call(__tb.resolve_call(__tb.rval('range', range)), __tb.rval('rows', rows))):
+                        __tb.set_fileline(__tb_fl, 87, __tb_fn)
+                        r = __tb.bind('r', __3, loop_target=True)
+                        __tb.set_fileline(__tb_fl, 88, __tb_fn)
+                        maximum = __tb.bind('maximum', __tb.resolve_call(__tb.rval('S', S).vld)(__tb.rval('lse_ub', lse_ub)[0, __tb.rval('r', r)], 'BRC_B32'))
+                        __tb.set_fileline(__tb_fl, 89, __tb_fn)
+                        for __1 in __tb.ctx_for(__tb.iter_call(__tb.resolve_call(__tb.rval('range', range)), 1, __tb.rval('splits', splits))):
+                            __tb.set_fileline(__tb_fl, 89, __tb_fn)
+                            s = __tb.bind('s', __1, loop_target=True)
+                            __tb.set_fileline(__tb_fl, 90, __tb_fn)
+                            maximum = __tb.bind('maximum', __tb.resolve_call(__tb.rval('S', S).vmax)(__tb.rval('maximum', maximum), __tb.resolve_call(__tb.rval('S', S).vld)(__tb.rval('lse_ub', lse_ub)[__tb.rval('s', s), __tb.rval('r', r)], 'BRC_B32'), __tb.rval('mask', mask)))
+                        __tb.set_fileline(__tb_fl, 91, __tb_fn)
+                        denom = __tb.bind('denom', __tb.resolve_call(__tb.rval('S', S).vdup)(__tb.resolve_call(__tb.rval('T', T).float32)(0), 'float32', __tb.rval('mask', mask)))
+                        __tb.set_fileline(__tb_fl, 92, __tb_fn)
+                        acc0 = __tb.bind('acc0', __tb.resolve_call(__tb.rval('S', S).vdup)(__tb.resolve_call(__tb.rval('T', T).float32)(0), 'float32', __tb.rval('mask', mask)))
+                        __tb.set_fileline(__tb_fl, 93, __tb_fn)
+                        acc1 = __tb.bind('acc1', __tb.resolve_call(__tb.rval('S', S).vdup)(__tb.resolve_call(__tb.rval('T', T).float32)(0), 'float32', __tb.rval('mask', mask)))
+                        __tb.set_fileline(__tb_fl, 94, __tb_fn)
+                        for __2 in __tb.ctx_for(__tb.iter_call(__tb.resolve_call(__tb.rval('range', range)), __tb.rval('splits', splits))):
+                            __tb.set_fileline(__tb_fl, 94, __tb_fn)
+                            s = __tb.bind('s', __2, loop_target=True)
+                            __tb.set_fileline(__tb_fl, 95, __tb_fn)
+                            weight = __tb.bind('weight', __tb.resolve_call(__tb.rval('S', S).vexpdif)(__tb.resolve_call(__tb.rval('S', S).vld)(__tb.rval('lse_ub', lse_ub)[__tb.rval('s', s), __tb.rval('r', r)], 'BRC_B32'), __tb.rval('maximum', maximum), __tb.rval('mask', mask)))
+                            __tb.set_fileline(__tb_fl, 96, __tb_fn)
+                            denom = __tb.bind('denom', __tb.resolve_call(__tb.rval('S', S).vadd)(__tb.rval('denom', denom), __tb.rval('weight', weight), __tb.rval('mask', mask)))
+                            __tb.set_fileline(__tb_fl, 97, __tb_fn)
+                            acc0 = __tb.bind('acc0', __tb.resolve_call(__tb.rval('S', S).vadd)(__tb.rval('acc0', acc0), __tb.resolve_call(__tb.rval('S', S).vmul)(__tb.resolve_call(__tb.rval('S', S).vld)(__tb.rval('part_ub', part_ub)[__tb.rval('s', s), __tb.rval('r', r), 0], 'NORM'), __tb.rval('weight', weight), __tb.rval('mask', mask)), __tb.rval('mask', mask)))
+                            __tb.set_fileline(__tb_fl, 98, __tb_fn)
+                            acc1 = __tb.bind('acc1', __tb.resolve_call(__tb.rval('S', S).vadd)(__tb.rval('acc1', acc1), __tb.resolve_call(__tb.rval('S', S).vmul)(__tb.resolve_call(__tb.rval('S', S).vld)(__tb.rval('part_ub', part_ub)[__tb.rval('s', s), __tb.rval('r', r), 64], 'NORM'), __tb.rval('weight', weight), __tb.rval('mask', mask)), __tb.rval('mask', mask)))
+                        __tb.set_fileline(__tb_fl, 99, __tb_fn)
+                        __tb.eval(__tb.resolve_call(__tb.rval('S', S).vsts)(__tb.rval('out_ub', out_ub)[__tb.rval('r', r), 0], __tb.resolve_call(__tb.rval('S', S).vdiv)(__tb.rval('acc0', acc0), __tb.rval('denom', denom), __tb.rval('mask', mask)), __tb.rval('mask', mask), 'NORM_B32'))
+                        __tb.set_fileline(__tb_fl, 100, __tb_fn)
+                        __tb.eval(__tb.resolve_call(__tb.rval('S', S).vsts)(__tb.rval('out_ub', out_ub)[__tb.rval('r', r), 64], __tb.resolve_call(__tb.rval('S', S).vdiv)(__tb.rval('acc1', acc1), __tb.rval('denom', denom), __tb.rval('mask', mask)), __tb.rval('mask', mask), 'NORM_B32'))
+                __tb.set_fileline(__tb_fl, 101, __tb_fn)
+                __tb.eval(__tb.resolve_call(__tb.rval('T', T).copy)(__tb.rval('out_ub', out_ub), __tb.rval('O', O)[__tb.rval('bx', bx) * __tb.rval('rows', rows):(__tb.rval('bx', bx) + 1) * __tb.rval('rows', rows), 0:128]))
+        return merge
+    return merge
+Traceback (most recent call last):
+  File "/home/z30086261/Q4_test/operators/mha/peer_method/bench_split.py", line 113, in <module>
+    main()
+  File "/home/z30086261/Q4_test/operators/mha/peer_method/bench_split.py", line 53, in main
+    candidates[f'split{splits}'] = build(qn, kn, splits, output)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z30086261/Q4_test/operators/mha/peer_method/split_kv.py", line 124, in build
+    merge = tilelang.compile(merge_program(q_len, splits), out_idx=-1, pass_configs=flags)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z30086261/Q4_test/operators/mha/peer_method/split_kv.py", line 71, in merge_program
+    @T.prim_func
+     ^^^^^^^^^^^
+  File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/language/eager/builder.py", line 1790, in prim_func
+    return impl(func) if func is not None else impl
+           ^^^^^^^^^^
+  File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/language/eager/builder.py", line 1788, in impl
+    raise e
+  File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/language/eager/builder.py", line 1781, in impl
+    ir_gen.gen(builder)(**annot)
+  File "/home/z30086261/Q4_test/operators/mha/peer_method/split_kv.py", line 95, in merge
+    weight = S.vexpdif(S.vld(lse_ub[s, r], 'BRC_B32'), maximum, mask)
+                                                   
+  File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/language/eager/builder.py", line 910, in rval
+    raise RuntimeError(
+RuntimeError: Immutable variable `maximum` is used outside its defining region!
+variable `maximum` is defined in frame: script.ir_builder.tirx.ForFrame(stmts=(maximum = T.float32x64()
+lse_ub = T.Buffer((2, 16), scope="shared.dyn")
+s = T.int32()
+r = T.int32()
+mask = T.boolx256()
+maximum_1: T.float32x64 = T.tl.simd.vmax(maximum, T.tl.simd.vld(T.access_ptr(lse_ub[s, r], 1, 1), "BRC_B32"), mask, "MODE_ZEROING"),), vars=(s,), doms=(I.Range(1, 2),)), current frames: [script.ir_builder.tirx.PrimFuncFrame(stmts=(), name="merge", args=(Parts_handle, LSE_handle, O_handle), is_private=False, ret_type=None, buffer_map={Parts_handle: Parts, LSE_handle: LSE, O_handle: O}, attrs={}, env_threads={}, root_alloc_buffers=()), tl.KernelLaunchFrame(stmts=(), frames=(script.ir_builder.tirx.ForFrame(stmts=(), vars=(bx,), doms=(I.Range(0, 256),)), script.ir_builder.tirx.ForFrame(stmts=(), vars=(tx, ty, tz), doms=(I.Range(0, 1), I.Range(0, 1), I.Range(0, 1))), script.ir_builder.tirx.SSBlockFrame(stmts=(for s in range(2):
+    Parts = T.Buffer((8192, 128))
+    bx = T.int32()
+    part_ub = T.Buffer((2, 16, 128), scope="shared.dyn")
+    T.ascend_copy(T.region(Parts[s * 4096 + bx * 16, 0], 1, 16, 128), T.region(part_ub[s, 0, 0], 2, 1, 16, 128))
+    LSE = T.Buffer((8192,))
+    lse_ub = T.Buffer((2, 16), scope="shared.dyn")
+    T.ascend_copy(T.region(LSE[s * 4096 + bx * 16], 1, 16), T.region(lse_ub[s, 0], 2, 1, 16)),), name="tilelang_root", iter_vars=(), reads=(), writes=(), init=None, alloc_buffers=(part_ub, lse_ub, out_ub), match_buffers=(), annotations={}, iter_values=(), predicate=None, no_realize=False)), grid_vars=(bx,), grid_extents=(256,), thread_vars=(tx, ty, tz), thread_extents=None), tl.SimdVFFrame(stmts=(mask: T.boolx256 = T.tl.simd.pset(32, "PAT_ALL"),)), script.ir_builder.tirx.ForFrame(stmts=(lse_ub = T.Buffer((2, 16), scope="shared.dyn")
+r = T.int32()
+maximum: T.float32x64 = T.tl.simd.vld(T.access_ptr(lse_ub[0, r], 1, 1), "BRC_B32"), for s in range(1, 2):
+    maximum = T.float32x64()
+    lse_ub = T.Buffer((2, 16), scope="shared.dyn")
+    r = T.int32()
+    mask = T.boolx256()
+    maximum_1: T.float32x64 = T.tl.simd.vmax(maximum, T.tl.simd.vld(T.access_ptr(lse_ub[s, r], 1, 1), "BRC_B32"), mask, "MODE_ZEROING"), mask = T.boolx256()
+denom: T.float32x64 = T.tl.simd.vdup(T.float32(0.0), mask, "MODE_ZEROING"), mask = T.boolx256()
+acc0: T.float32x64 = T.tl.simd.vdup(T.float32(0.0), mask, "MODE_ZEROING"), mask = T.boolx256()
+acc1: T.float32x64 = T.tl.simd.vdup(T.float32(0.0), mask, "MODE_ZEROING")), vars=(r,), doms=(I.Range(0, 16),)), script.ir_builder.tirx.ForFrame(stmts=(), vars=(s,), doms=(I.Range(0, 2),))].
+[ERROR] 2026-12-01-11:01:49 (PID:1926760, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
