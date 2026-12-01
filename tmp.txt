@@ -1,48 +1,174 @@
-(zwh) root@ubuntu162:/home/z30086261/Q4_test# bash run_matrix.sh smoke
-Matrix results: /home/z30086261/Q4_test/results/mha-matrix/20261201-102615-smoke-1814195
-=== Original method / per_call / aligned ===
-MHA environment ready; physical devices=4, logical target=0
-core.py 0c1af6f07f2c727ca6ef6d09d4ce3c21ce16286d5931e75e8a9c6f2248ed23b0
-example_mha.py c103fb72c83e96e84c407e69738304c7f37631b93f2bb091e3bd254d4f3b7233
-test_mha.py 2fc51899243ef830cd5723ebb0e50ce097425f4d0de17a36dd35b24a3ad2d16e
-README.md 5b9b3a18b303322f968fbf7b7cfa0c5f9ef083e154105f5235c1794943dcbab2
-LICENSE f70e5cdc24c3797af741930440086f9a0ad36930b05a3dfc25b420936dc2cfa1
-THIRDPARTYNOTICES 0e52d10a051779861d7cb71452c888f1610ff47b974a7d125f931a4bf03577d4
-Offline source ready: /home/z30086261/Q4_test/third_party/tilelang-mha-spec-v1 ; installed TileLang was not changed.
-Results: /home/z30086261/Q4_test/results/mha-matrix/20261201-102615-smoke-1814195/original-per_call-aligned
-/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
-  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
-/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
-  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
-/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
-  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
-[1/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-g++ -MMD -MF block_sparse_attention_grad.o.d -DTORCH_EXTENSION_NAME=block_sparse_attention_grad -DTORCH_API_INCLUDE_EXTENSION_H -I/home/z30086261/Q4_test/third_party/q4fa-opp/vendors/q4fa_transformer/op_api/include -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/include -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/include/aclnnop -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/hccl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/acl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/op-plugin -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/common -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/miniconda3/envs/zwh/include/python3.12 -fPIC -std=c++20 -O3 -w -fPIC -fstack-protector-all -Wl,-z,relro,-z,now,-z,noexecstack -pie -s -fvisibility=hidden -D_FORTIFY_SOURCE=2 -D_GLIBCXX_USE_CXX11_ABI=1 -c /home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/csrc/attention/block_sparse_attention_grad.cpp -o block_sparse_attention_grad.o 
-[2/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-g++ block_sparse_attention_grad.o -shared -L/home/z30086261/Q4_test/third_party/q4fa-opp/vendors/q4fa_transformer/op_api/lib -L/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/lib64 -lascendcl -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/lib -ltorch_npu -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/lib -lc10 -ltorch_cpu -ltorch -ltorch_python -o block_sparse_attention_grad.so
-[1/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-g++ -MMD -MF inplace_partial_rotary_mul.o.d -DTORCH_EXTENSION_NAME=inplace_partial_rotary_mul -DTORCH_API_INCLUDE_EXTENSION_H -I/home/z30086261/Q4_test/third_party/q4fa-opp/vendors/q4fa_transformer/op_api/include -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/include -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/include/aclnnop -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/hccl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/acl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/op-plugin -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/common -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/miniconda3/envs/zwh/include/python3.12 -fPIC -std=c++20 -O3 -w -fPIC -fstack-protector-all -Wl,-z,relro,-z,now,-z,noexecstack -pie -s -fvisibility=hidden -D_FORTIFY_SOURCE=2 -D_GLIBCXX_USE_CXX11_ABI=1 -c /home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/csrc/posembedding/inplace_partial_rotary_mul.cpp -o inplace_partial_rotary_mul.o 
-[2/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-g++ inplace_partial_rotary_mul.o -shared -L/home/z30086261/Q4_test/third_party/q4fa-opp/vendors/q4fa_transformer/op_api/lib -L/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/lib64 -lascendcl -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/lib -ltorch_npu -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/lib -lc10 -ltorch_cpu -ltorch -ltorch_python -o inplace_partial_rotary_mul.so
-[1/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-g++ -MMD -MF partial_rotary_mul_quant.o.d -DTORCH_EXTENSION_NAME=partial_rotary_mul_quant -DTORCH_API_INCLUDE_EXTENSION_H -I/home/z30086261/Q4_test/third_party/q4fa-opp/vendors/q4fa_transformer/op_api/include -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/include -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/include/aclnnop -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/hccl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/acl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/op-plugin -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/common -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/miniconda3/envs/zwh/include/python3.12 -fPIC -std=c++20 -O3 -w -fPIC -fstack-protector-all -Wl,-z,relro,-z,now,-z,noexecstack -pie -s -fvisibility=hidden -D_FORTIFY_SOURCE=2 -D_GLIBCXX_USE_CXX11_ABI=1 -c /home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/csrc/posembedding/partial_rotary_mul_quant.cpp -o partial_rotary_mul_quant.o 
-[2/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-g++ partial_rotary_mul_quant.o -shared -L/home/z30086261/Q4_test/third_party/q4fa-opp/vendors/q4fa_transformer/op_api/lib -L/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/lib64 -lascendcl -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/lib -ltorch_npu -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/lib -lc10 -ltorch_cpu -ltorch -ltorch_python -o partial_rotary_mul_quant.so
-[1/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-g++ -MMD -MF flash_attn.o.d -DTORCH_EXTENSION_NAME=flash_attn -DTORCH_API_INCLUDE_EXTENSION_H -I/home/z30086261/Q4_test/third_party/q4fa-opp/vendors/q4fa_transformer/op_api/include -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/include -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/include/aclnnop -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/hccl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/acl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/op-plugin -I/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/common -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/miniconda3/envs/zwh/include/python3.12 -fPIC -std=c++20 -O3 -w -fPIC -fstack-protector-all -Wl,-z,relro,-z,now,-z,noexecstack -pie -s -fvisibility=hidden -D_FORTIFY_SOURCE=2 -D_GLIBCXX_USE_CXX11_ABI=1 -c /home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/csrc/attention/flash_attn.cpp -o flash_attn.o 
-[2/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-g++ flash_attn.o -shared -L/home/z30086261/Q4_test/third_party/q4fa-opp/vendors/q4fa_transformer/op_api/lib -L/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/lib64 -lascendcl -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/lib -ltorch_npu -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/lib -lc10 -ltorch_cpu -ltorch -ltorch_python -o flash_attn.so
-2026-12-01 10:27:41  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
-Traceback (most recent call last):
-  File "/home/z30086261/Q4_test/operators/mha/pr3896/bench_pr.py", line 132, in <module>
-    bench.main()
-  File "/home/z30086261/Q4_test/operators/spec_v1/bench.py", line 77, in main
-    outputs = tuple(fn())
-                    ^^^^
-  File "/home/z30086261/Q4_test/operators/spec_v1/mha_bf16.py", line 95, in run
-    out,_=op.flash_attn(q,k,v,metadata=current,softmax_scale=1/math.sqrt(128),
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/_ops.py", line 1279, in __call__
-    return self._op(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/ops/attention/flash_attn/flash_attn.py", line 407, in flash_attn
-    return op_module.flash_attn(
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/CANN/cann-9.3.0-cmc-20261125/cann-9.3.0/python/site-packages/cann_ops_transformer/utils/arg_check.py", line 524, in wrapper
-    return fn(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^
-RuntimeError: call aclnnFlashAttn failed, detail:[PID: 1814329] 2026-12-01-10:27:41.649.864 AclNN_Parameter_Error(EZ1001): When returnSoftmaxLse is enabled, softmaxLse must be provided, but got nullptr.
+=== original-per_call-aligned ===
+Accuracy: 140 checks passed
+S= 3584 metadata= per_call median_event_us= {"tilelang_q128": 24.641045331954956, "pr_static": 24.61825966835022, "pr_dynamic": 31.60059928894043, "ascendc": 65.99923133850098}
+tilelang_q128 AC/TL= 2.6784266028240276 paired_ratios= [2.6926035665913153, 2.6849545379177875, 2.6572275040351165]
+old_TL/current= 1.0
+pr_static AC/TL= 2.680905645956406 paired_ratios= [2.695493990370302, 2.687702308890644, 2.6596869261406537]
+old_TL/current= 1.0009255594794961
+pr_dynamic AC/TL= 2.0885436613095933 paired_ratios= [2.1005241185998274, 2.0864954587845284, 2.073708623450754]
+old_TL/current= 0.7797651274474033
+S= 4096 metadata= per_call median_event_us= {"tilelang_q128": 52.54465103149414, "pr_static": 52.488110065460205, "pr_dynamic": 68.22962999343872, "ascendc": 83.03263187408447}
+tilelang_q128 AC/TL= 1.5802299614534787 paired_ratios= [1.5828089364674083, 1.5706078326915118, 1.5802299614534787]
+old_TL/current= 1.0
+pr_static AC/TL= 1.5819322084664673 paired_ratios= [1.5840583174050424, 1.5715794847438722, 1.5819322084664673]
+old_TL/current= 1.0010772147437472
+pr_dynamic AC/TL= 1.2169585542537644 paired_ratios= [1.2193306625042837, 1.2032925998674875, 1.2176098306029792]
+old_TL/current= 0.7701148465343733
 
-[ERROR] 2026-12-01-10:27:42 (PID:1814329, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+
+=== original-per_call-tails ===
+Accuracy: 252 checks passed
+S= 1 metadata= per_call median_event_us= {"pr_dynamic": 4.491530060768127, "ascendc": 44.190471172332764}
+pr_dynamic AC/TL= 9.838623047036993 paired_ratios= [8.467618496563466, 8.991160434010363, 9.838623047036993]
+S= 63 metadata= per_call median_event_us= {"pr_dynamic": 4.9991850554943085, "ascendc": 45.655574798583984}
+pr_dynamic AC/TL= 9.132603472721348 paired_ratios= [10.204985090537024, 9.132603472721348, 10.279438567965272]
+S= 64 metadata= per_call median_event_us= {"pr_dynamic": 4.983769953250885, "ascendc": 44.97445583343506}
+pr_dynamic AC/TL= 9.024183751518963 paired_ratios= [7.869595870161603, 9.024183751518963, 11.432471216602046]
+S= 65 metadata= per_call median_event_us= {"pr_dynamic": 5.158655047416687, "ascendc": 52.274205684661865}
+pr_dynamic AC/TL= 10.133301258598276 paired_ratios= [10.173483876610712, 8.920505973449574, 11.231511550401517]
+S= 127 metadata= per_call median_event_us= {"pr_dynamic": 4.96473491191864, "ascendc": 45.605010986328125}
+pr_dynamic AC/TL= 9.185789734079458 paired_ratios= [8.006948303043371, 9.185789734079458, 11.54824517639037]
+S= 129 metadata= per_call median_event_us= {"pr_dynamic": 4.991759955883026, "ascendc": 45.493550300598145}
+pr_dynamic AC/TL= 9.113729566859847 paired_ratios= [8.237578917711723, 9.062541386713294, 10.663257311716439]
+S= 193 metadata= per_call median_event_us= {"pr_dynamic": 5.049864947795868, "ascendc": 50.26643514633179}
+pr_dynamic AC/TL= 9.954015734276568 paired_ratios= [10.07773521768877, 9.214248723851082, 10.427736591874638]
+S= 255 metadata= per_call median_event_us= {"pr_dynamic": 4.89549994468689, "ascendc": 51.78302049636841}
+pr_dynamic AC/TL= 10.577677679798317 paired_ratios= [10.047229819669685, 9.364304128700741, 10.940678877057572]
+S= 3583 metadata= per_call median_event_us= {"pr_dynamic": 31.484650373458862, "ascendc": 65.31096458435059}
+pr_dynamic AC/TL= 2.074374776586589 paired_ratios= [2.0645419882336085, 2.0730184691771796, 2.107456602092768]
+S= 3585 metadata= per_call median_event_us= {"pr_dynamic": 62.76669502258301, "ascendc": 76.29385948181152}
+pr_dynamic AC/TL= 1.2155150028906498 paired_ratios= [1.2115763500018613, 1.2153491785673538, 1.2307975740016723]
+S= 4095 metadata= per_call median_event_us= {"pr_dynamic": 68.33454847335815, "ascendc": 82.03483581542969}
+pr_dynamic AC/TL= 1.2004884446907982 paired_ratios= [1.2008644796502321, 1.1992022087123533, 1.2316075170575864]
+S= 4097 metadata= per_call median_event_us= {"pr_dynamic": 70.59524059295654, "ascendc": 83.66257190704346}
+pr_dynamic AC/TL= 1.1851021570906108 paired_ratios= [1.1721017904960453, 1.1837246132875423, 1.1997735883976213]
+
+
+=== original-cached-aligned ===
+Accuracy: 140 checks passed
+S= 3584 metadata= cached median_event_us= {"tilelang_q128": 24.583619832992554, "pr_static": 24.573675394058228, "pr_dynamic": 31.544930934906006, "ascendc": 26.90703511238098}
+tilelang_q128 AC/TL= 1.0945107065262325 paired_ratios= [1.0924736539388586, 1.0955896550642887, 1.0952722146750824]
+old_TL/current= 1.0
+pr_static AC/TL= 1.0949536315144355 paired_ratios= [1.0926349762454959, 1.0956719291426629, 1.0957154478292868]
+old_TL/current= 1.0004046785340353
+pr_dynamic AC/TL= 0.8529749254453759 paired_ratios= [0.8516805468918862, 0.8529039838902703, 0.8535683845615073]
+old_TL/current= 0.779320768960365
+S= 4096 metadata= cached median_event_us= {"tilelang_q128": 52.45420455932617, "pr_static": 52.4254846572876, "pr_dynamic": 68.18381547927856, "ascendc": 40.42593002319336}
+tilelang_q128 AC/TL= 0.7706899830588656 paired_ratios= [0.7706899830588656, 0.7694911181301407, 0.7708261332986974]
+old_TL/current= 1.0
+pr_static AC/TL= 0.7711121849890958 paired_ratios= [0.7711121849890958, 0.7695948952385563, 0.7713373907491374]
+old_TL/current= 1.0005478233005631
+pr_dynamic AC/TL= 0.5928962722169606 paired_ratios= [0.5929798125055256, 0.5914270973183258, 0.593338124104942]
+old_TL/current= 0.7693057977265484
+
+
+=== original-cached-tails ===
+Accuracy: 252 checks passed
+S= 1 metadata= cached median_event_us= {"pr_dynamic": 5.024365186691284, "ascendc": 21.48941993713379}
+pr_dynamic AC/TL= 4.27704180302334 paired_ratios= [4.214214925725196, 4.404701781342302, 4.193162931466057]
+S= 63 metadata= cached median_event_us= {"pr_dynamic": 4.96409997344017, "ascendc": 16.296715140342712}
+pr_dynamic AC/TL= 3.2829143706888173 paired_ratios= [3.2169559120235323, 4.3488334808060305, 3.345259274453521]
+S= 64 metadata= cached median_event_us= {"pr_dynamic": 4.809889942407608, "ascendc": 20.643614530563354}
+pr_dynamic AC/TL= 4.291909955891864 paired_ratios= [4.291909955891864, 3.434339590829119, 4.295181455827424]
+S= 65 metadata= cached median_event_us= {"pr_dynamic": 4.924535006284714, "ascendc": 21.177650690078735}
+pr_dynamic AC/TL= 4.30043662255456 paired_ratios= [4.2431090902791535, 4.298315688019061, 4.342040787193611]
+S= 127 metadata= cached median_event_us= {"pr_dynamic": 4.721949994564056, "ascendc": 17.17283546924591}
+pr_dynamic AC/TL= 3.6368101079036004 paired_ratios= [4.408978281374898, 3.5422068612568873, 3.383106704663238]
+S= 129 metadata= cached median_event_us= {"pr_dynamic": 4.9038200080394745, "ascendc": 20.895254611968994}
+pr_dynamic AC/TL= 4.261015815774777 paired_ratios= [4.31412081428407, 4.313684967254681, 4.251582848508189]
+S= 193 metadata= cached median_event_us= {"pr_dynamic": 4.897250086069107, "ascendc": 19.888409972190857}
+pr_dynamic AC/TL= 4.061138316943654 paired_ratios= [3.8325805843777663, 3.41652416670169, 4.245505165101881]
+S= 255 metadata= cached median_event_us= {"pr_dynamic": 4.909034967422485, "ascendc": 20.922770500183105}
+pr_dynamic AC/TL= 4.2620944114335195 paired_ratios= [3.432356653041783, 4.311880023224884, 4.255917358351355]
+S= 3583 metadata= cached median_event_us= {"pr_dynamic": 31.493139266967773, "ascendc": 26.9666850566864}
+pr_dynamic AC/TL= 0.8562717367769991 paired_ratios= [0.8558163960494568, 0.8566040959032426, 0.8577684231723696]
+S= 3585 metadata= cached median_event_us= {"pr_dynamic": 62.32945680618286, "ascendc": 35.36000967025757}
+pr_dynamic AC/TL= 0.5673081634613247 paired_ratios= [0.5664675383038357, 0.5650334188566541, 0.5673081634613247]
+S= 4095 metadata= cached median_event_us= {"pr_dynamic": 68.23954105377197, "ascendc": 40.35486936569214}
+pr_dynamic AC/TL= 0.5913707616218135 paired_ratios= [0.5916188254369482, 0.5911734728742148, 0.5910378328527779]
+S= 4097 metadata= cached median_event_us= {"pr_dynamic": 70.57715177536011, "ascendc": 41.535489559173584}
+pr_dynamic AC/TL= 0.5885118415004451 paired_ratios= [0.5884981042731836, 0.5890686635364633, 0.5900411533560526]
+
+
+=== peer-per_call ===
+correctness collected= 15 failed/error/skipped= 0
+baseline collected= 8 failed/error/skipped= 0
+metadata=per_call; TL output=FP32; AC output=BF16
+[perf][tilelang] mha_static_q4096-k4096 q_len=4096 kv_len=4096: 0.054 ms | 158.8 TFLOPS
+[perf][torch]    mha_static_q4096-k4096 q_len=4096 kv_len=4096: 0.050 ms | 171.7 TFLOPS
+[perf][compare] mha_static_q4096-k4096 q_len=4096 kv_len=4096: tilelang 0.054 ms vs torch 0.050 ms, torch is 1.08x faster
+[perf][torch]    mha_static_q7168-k7168_nb28 q_len=7168 kv_len=7168: 0.083 ms | 317.9 TFLOPS
+[perf][compare] mha_static_q7168-k7168_nb28 q_len=7168 kv_len=7168: tilelang 0.087 ms vs torch 0.083 ms, torch is 1.06x faster
+[perf][torch]    mha_dyn_q32768-k32768_q65536-k65536 q_len=32768 kv_len=32768: 1.980 ms | 277.7 TFLOPS
+[perf][compare] mha_dyn_q32768-k32768_q65536-k65536 q_len=32768 kv_len=32768: tilelang 2.142 ms vs torch 1.980 ms, torch is 1.08x faster
+[perf][tilelang] mha_dyn_q32768-k32768_q65536-k65536 q_len=65536 kv_len=65536: 9.006 ms | 244.2 TFLOPS
+[perf][torch]    mha_dyn_q32768-k32768_q65536-k65536 q_len=65536 kv_len=65536: 8.328 ms | 264.0 TFLOPS
+[perf][compare] mha_dyn_q32768-k32768_q65536-k65536 q_len=65536 kv_len=65536: tilelang 9.006 ms vs torch 8.328 ms, torch is 1.08x faster
+[perf][tilelang]   mha_fa_sta_q128-k128: 0.004 ms
+[perf][flash_attn] mha_fa_sta_q128-k128: 0.007 ms
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.53x (tilelang faster)
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 0.010 ms
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 0.014 ms
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.40x (tilelang faster)
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 0.054 ms
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 0.043 ms
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 0.79x (flash_attn faster)
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 0.090 ms
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 0.083 ms
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.92x (flash_attn faster)
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 0.054 ms
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 0.043 ms
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 0.80x (flash_attn faster)
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 0.287 ms
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 0.209 ms
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.73x (flash_attn faster)
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1.877 ms
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1.542 ms
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.82x (flash_attn faster)
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 7.071 ms
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6.101 ms
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.86x (flash_attn faster)
+Timings and ratios: see [perf] lines in runner.log; not the earlier BF16/Event method.
+
+
+=== peer-cached ===
+correctness collected= 15 failed/error/skipped= 0
+baseline collected= 8 failed/error/skipped= 0
+metadata=cached; TL output=FP32; AC output=BF16
+[perf][tilelang] mha_static_q4096-k4096 q_len=4096 kv_len=4096: 0.054 ms | 158.8 TFLOPS
+[perf][torch]    mha_static_q4096-k4096 q_len=4096 kv_len=4096: 0.050 ms | 171.5 TFLOPS
+[perf][compare] mha_static_q4096-k4096 q_len=4096 kv_len=4096: tilelang 0.054 ms vs torch 0.050 ms, torch is 1.08x faster
+[perf][torch]    mha_static_q7168-k7168_nb28 q_len=7168 kv_len=7168: 0.083 ms | 318.0 TFLOPS
+[perf][compare] mha_static_q7168-k7168_nb28 q_len=7168 kv_len=7168: tilelang 0.087 ms vs torch 0.083 ms, torch is 1.05x faster
+[perf][torch]    mha_dyn_q32768-k32768_q65536-k65536 q_len=32768 kv_len=32768: 1.992 ms | 276.0 TFLOPS
+[perf][compare] mha_dyn_q32768-k32768_q65536-k65536 q_len=32768 kv_len=32768: tilelang 2.131 ms vs torch 1.992 ms, torch is 1.07x faster
+[perf][tilelang] mha_dyn_q32768-k32768_q65536-k65536 q_len=65536 kv_len=65536: 9.076 ms | 242.3 TFLOPS
+[perf][torch]    mha_dyn_q32768-k32768_q65536-k65536 q_len=65536 kv_len=65536: 8.336 ms | 263.8 TFLOPS
+[perf][compare] mha_dyn_q32768-k32768_q65536-k65536 q_len=65536 kv_len=65536: tilelang 9.076 ms vs torch 8.336 ms, torch is 1.09x faster
+[perf][tilelang]   mha_fa_sta_q128-k128: 0.004 ms
+[perf][flash_attn] mha_fa_sta_q128-k128: 0.007 ms
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.54x (tilelang faster)
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 0.010 ms
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 0.014 ms
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.39x (tilelang faster)
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 0.054 ms
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 0.043 ms
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 0.80x (flash_attn faster)
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 0.090 ms
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 0.082 ms
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.92x (flash_attn faster)
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 0.054 ms
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 0.043 ms
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 0.79x (flash_attn faster)
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 0.290 ms
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 0.209 ms
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.72x (flash_attn faster)
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1.877 ms
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1.542 ms
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.82x (flash_attn faster)
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 7.068 ms
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6.096 ms
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.86x (flash_attn faster)
+Timings and ratios: see [perf] lines in runner.log; not the earlier BF16/Event method.
+
+Completed. Paste /home/z30086261/Q4_test/results/mha-matrix/20261201-103524-all-1837640/summary.txt into error.txt.
