@@ -1,36 +1,3 @@
-platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh/bin/python
-cachedir: .pytest_cache
-rootdir: /tmp/tmp.WfXaVb0e1m
-configfile: pytest.ini
-plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
-collected 8 items / 6 deselected / 2 selected                                                                                                                                                                                                                                                                                                                           
-
-mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
-[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
-2026-12-02 17:01:08  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-02 17:01:08  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
-[W1202 17:01:09.779257556 feature_mgr.cpp:84] Warning: Do not support features: FTRACE, log is: It not support feature: FTRACE! (function operator())
-  round 1/3: tilelang 83.109 us | flash_attn 78.520 us | ratio 0.94x
-  round 2/3: tilelang 81.339 us | flash_attn 78.390 us | ratio 0.96x
-  round 3/3: tilelang 80.372 us | flash_attn 78.671 us | ratio 0.98x
-[perf][tilelang]   mha_fa_sta_q7168-k7168: 81.339 us
-[perf][flash_attn] mha_fa_sta_q7168-k7168: 78.520 us
-[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.97x (flash_attn faster)
-PASSED
-mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] 
-[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
-2026-12-02 17:01:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `partial` with `out_idx=None`
-[17:01:17] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
-[17:01:17] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
-[17:01:17] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
-[17:01:17] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
-[17:01:17] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
-[17:01:17] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
-[17:01:17] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
-2026-12-02 17:01:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `partial`
-  round 1/3: tilelang 36.709 us | flash_attn 48.245 us | ratio 1.31x
-  round 2/3: tilelang 36.034 us | flash_attn 48.068 us | ratio 1.33x
-  round 3/3: tilelang 35.850 us | flash_attn 48.609 us | ratio 1.36x
-[perf][tilelang]   mha_fa_dyn_q4097-k4096: 36.034 us
-[perf][flash_attn] mha_fa_dyn_q4097-k4096: 48.245 us
-[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 1.34x (tilelang faster)
+git pull --ff-only
+set -o pipefail
+PERF_ASSERT_FASTER=0 PERF_ROUNDS=3 bash bench_ascendc.sh 2>&1 | tee bench_all.log
