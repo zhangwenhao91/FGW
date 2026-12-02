@@ -1,3 +1,45 @@
-git pull --ff-only
-PROFILE_STAGES=1 KERNEL_SOURCE_DIR=kernel_sources_fixed \
-  bash bench_ascendc.sh -k 'q32768 or q65536'
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+2026-12-02 18:11:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `partial` with `out_idx=None`
+[18:12:01] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[18:12:01] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[18:12:01] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[18:12:01] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[18:12:01] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[18:12:01] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[18:12:01] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+2026-12-02 18:12:05  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `partial`
+[source][partial] /home/z30086261/Q4-MHA/kernel_sources_fixed/mha_fa_sta_q32768-k32768-partial.cpp
+[source][merge] /home/z30086261/Q4-MHA/kernel_sources_fixed/mha_fa_sta_q32768-k32768-merge.cpp
+[W1202 18:12:06.407703854 feature_mgr.cpp:84] Warning: Do not support features: FTRACE, log is: It not support feature: FTRACE! (function operator())
+  round 1/3: tilelang 1509.256 us | flash_attn 1479.880 us | ratio 0.98x
+  round 2/3: tilelang 1509.070 us | flash_attn 1480.391 us | ratio 0.98x
+  round 3/3: tilelang 1507.312 us | flash_attn 1480.415 us | ratio 0.98x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1509.070 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1480.391 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.98x (flash_attn faster)
+[stage][partial] test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768]: 1495.386 us
+[stage][merge] test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768]: 25.106 us
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+2026-12-02 18:12:11  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `partial` with `out_idx=None`
+[18:12:13] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[18:12:13] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[18:12:13] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[18:12:13] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[18:12:13] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[18:12:13] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[18:12:13] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+2026-12-02 18:12:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `partial`
+[source][partial] /home/z30086261/Q4-MHA/kernel_sources_fixed/mha_fa_sta_q65536-k65536-partial.cpp
+[source][merge] /home/z30086261/Q4-MHA/kernel_sources_fixed/mha_fa_sta_q65536-k65536-merge.cpp
+  round 1/3: tilelang 5978.228 us | flash_attn 5844.781 us | ratio 0.98x
+  round 2/3: tilelang 5980.372 us | flash_attn 5845.009 us | ratio 0.98x
+  round 3/3: tilelang 5972.131 us | flash_attn 5844.906 us | ratio 0.98x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 5978.228 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 5844.906 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.98x (flash_attn faster)
+[stage][partial] test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536]: 5948.132 us
+[stage][merge] test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536]: 48.111 us
+PASSED
