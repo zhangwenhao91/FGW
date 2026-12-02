@@ -1,96 +1,81 @@
-(zwh) root@ubuntu162:/home/z30086261# git clone https://github.com/zhangwenhao91/Q4-MHA.git
-Cloning into 'Q4-MHA'...
-remote: Enumerating objects: 8, done.
-remote: Counting objects: 100% (8/8), done.
-remote: Compressing objects: 100% (7/7), done.
-remote: Total 8 (delta 1), reused 8 (delta 1), pack-reused 0 (from 0)
-Unpacking objects: 100% (8/8), 7.85 KiB | 3.92 MiB/s, done.
-(zwh) root@ubuntu162:/home/z30086261# bash test_npu.sh
-bash: test_npu.sh: No such file or directory
-(zwh) root@ubuntu162:/home/z30086261# git init tilelang-pr3896
-Initialized empty Git repository in /home/z30086261/tilelang-pr3896/.git/
-(zwh) root@ubuntu162:/home/z30086261# cd Q4-MHA/
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# ll
-total 52
-drwxr-xr-x  3 root root  4096 Dec  2 16:17 ./
-drwxrwxrwx 25 root root  4096 Dec  2 16:19 ../
--rw-r--r--  1 root root 23963 Dec  2 16:17 core.py
--rw-r--r--  1 root root  4561 Dec  2 16:17 example_mha.py
-drwxr-xr-x  8 root root  4096 Dec  2 16:17 .git/
--rw-r--r--  1 root root  1283 Dec  2 16:17 LICENSE
--rwxr-xr-x  1 root root   827 Dec  2 16:17 test_npu.sh*
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# bash test_npu.sh
-remote: Enumerating objects: 2416, done.
-remote: Counting objects: 100% (2416/2416), done.
-remote: Compressing objects: 100% (2214/2214), done.
-remote: Total 2416 (delta 225), reused 1313 (delta 147), pack-reused 0 (from 0)
-Receiving objects: 100% (2416/2416), 12.98 MiB | 1.81 MiB/s, done.
-Resolving deltas: 100% (225/225), done.
-From https://github.com/tile-ai/tilelang
- * branch            49a51226eb4068d5c0bf205cee886d2a7dcf0b05 -> FETCH_HEAD
-
-=== PR #3896 baseline ===
-INTERNALERROR> Traceback (most recent call last):
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/_pytest/main.py", line 289, in wrap_session
-INTERNALERROR>     session.exitstatus = doit(config, session) or 0
-INTERNALERROR>                          ^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/_pytest/main.py", line 342, in _main
-INTERNALERROR>     config.hook.pytest_collection(session=session)
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
-INTERNALERROR>     return self._hookexec(
-INTERNALERROR>            ^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
-INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
-INTERNALERROR>     raise exception
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
-INTERNALERROR>     teardown.throw(exception)
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/_pytest/logging.py", line 788, in pytest_collection
-INTERNALERROR>     return (yield)
-INTERNALERROR>             ^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
-INTERNALERROR>     teardown.throw(exception)
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/_pytest/warnings.py", line 99, in pytest_collection
-INTERNALERROR>     return (yield)
-INTERNALERROR>             ^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
-INTERNALERROR>     teardown.throw(exception)
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1450, in pytest_collection
-INTERNALERROR>     return (yield)
-INTERNALERROR>             ^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
-INTERNALERROR>     res = hook_impl.function(*args)
-INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/_pytest/main.py", line 353, in pytest_collection
-INTERNALERROR>     session.perform_collect()
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/_pytest/main.py", line 816, in perform_collect
-INTERNALERROR>     hook.pytest_collection_modifyitems(
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
-INTERNALERROR>     return self._hookexec(
-INTERNALERROR>            ^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
-INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
-INTERNALERROR>     raise exception
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
-INTERNALERROR>     teardown.throw(exception)
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/_pytest/cacheprovider.py", line 443, in pytest_collection_modifyitems
-INTERNALERROR>     res = yield
-INTERNALERROR>           ^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
-INTERNALERROR>     teardown.throw(exception)
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/_pytest/cacheprovider.py", line 373, in pytest_collection_modifyitems
-INTERNALERROR>     res = yield
-INTERNALERROR>           ^^^^^
-INTERNALERROR>   File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
-INTERNALERROR>     res = hook_impl.function(*args)
-INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR>   File "/tmp/tmp.VhekG7GcbU/tilelang/examples/conftest.py", line 53, in pytest_collection_modifyitems
-INTERNALERROR>     if not tilelang.testing.default_target_is_cutedsl():
-INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-INTERNALERROR> AttributeError: module 'tilelang.testing' has no attribute 'default_target_is_cutedsl'
-
-no tests ran in 0.55s
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA#
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128] 
+[baseline] mha_fa_sta_q128-k128: q_len=128, kv_len=128, heads=1, D=128 (static compile)
+[compile] mha_static_q128-k128 编译 shape: q_len=128, kv_len=128, num_blocks=None ...
+[W1202 16:32:00.597986406 feature_mgr.cpp:84] Warning: Do not support features: FTRACE, log is: It not support feature: FTRACE! (function operator())
+  round 1/3: tilelang 4.531 us | flash_attn 5.742 us | ratio 1.27x
+  round 2/3: tilelang 4.443 us | flash_attn 5.726 us | ratio 1.29x
+  round 3/3: tilelang 4.329 us | flash_attn 5.772 us | ratio 1.33x
+[perf][tilelang]   mha_fa_sta_q128-k128: 4.443 us
+[perf][flash_attn] mha_fa_sta_q128-k128: 5.742 us
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.29x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] 
+[baseline] mha_fa_sta_q1024-k1024: q_len=1024, kv_len=1024, heads=1, D=128 (static compile)
+[compile] mha_static_q1024-k1024 编译 shape: q_len=1024, kv_len=1024, num_blocks=None ...
+  round 1/3: tilelang 10.773 us | flash_attn 12.101 us | ratio 1.12x
+  round 2/3: tilelang 10.863 us | flash_attn 12.591 us | ratio 1.16x
+  round 3/3: tilelang 10.698 us | flash_attn 13.135 us | ratio 1.23x
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 10.773 us
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 12.591 us
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.17x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] 
+[baseline] mha_fa_sta_q4096-k4096: q_len=4096, kv_len=4096, heads=1, D=128 (static compile)
+[compile] mha_static_q4096-k4096 编译 shape: q_len=4096, kv_len=4096, num_blocks=None ...
+  round 1/3: tilelang 65.602 us | flash_attn 47.927 us | ratio 0.73x
+  round 2/3: tilelang 65.443 us | flash_attn 48.369 us | ratio 0.74x
+  round 3/3: tilelang 65.512 us | flash_attn 48.362 us | ratio 0.74x
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 65.512 us
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 48.362 us
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 0.74x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+[compile] mha_static_q7168-k7168 编译 shape: q_len=7168, kv_len=7168, num_blocks=None ...
+  round 1/3: tilelang 111.971 us | flash_attn 77.979 us | ratio 0.70x
+  round 2/3: tilelang 111.946 us | flash_attn 78.413 us | ratio 0.70x
+  round 3/3: tilelang 111.959 us | flash_attn 78.636 us | ratio 0.70x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 111.959 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 78.413 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.70x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] 
+[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
+[compile] mha_dyn_q4097-k4096 编译 shape: q_len=4097, kv_len=4096 (dynamic, 一次编译多 shape 复用), num_blocks=None ...
+  round 1/3: tilelang 65.895 us | flash_attn 48.834 us | ratio 0.74x
+  round 2/3: tilelang 66.064 us | flash_attn 49.122 us | ratio 0.74x
+  round 3/3: tilelang 65.693 us | flash_attn 48.128 us | ratio 0.73x
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 65.895 us
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 48.834 us
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 0.74x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q8192-k16384] 
+[baseline] mha_fa_sta_q8192-k16384: q_len=8192, kv_len=16384, heads=1, D=128 (static compile)
+[compile] mha_static_q8192-k16384 编译 shape: q_len=8192, kv_len=16384, num_blocks=None ...
+  round 1/3: tilelang 361.022 us | flash_attn 207.759 us | ratio 0.58x
+  round 2/3: tilelang 361.693 us | flash_attn 207.898 us | ratio 0.57x
+  round 3/3: tilelang 360.843 us | flash_attn 207.683 us | ratio 0.58x
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 361.022 us
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 207.759 us
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.58x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+[compile] mha_static_q32768-k32768 编译 shape: q_len=32768, kv_len=32768, num_blocks=None ...
+  round 1/3: tilelang 2355.115 us | flash_attn 1480.311 us | ratio 0.63x
+  round 2/3: tilelang 2353.549 us | flash_attn 1480.330 us | ratio 0.63x
+  round 3/3: tilelang 2355.170 us | flash_attn 1480.806 us | ratio 0.63x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 2355.115 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1480.330 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.63x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+[compile] mha_static_q65536-k65536 编译 shape: q_len=65536, kv_len=65536, num_blocks=None ...
+  round 1/3: tilelang 8889.394 us | flash_attn 5843.144 us | ratio 0.66x
+  round 2/3: tilelang 8896.527 us | flash_attn 5844.104 us | ratio 0.66x
+  round 3/3: tilelang 8890.371 us | flash_attn 5843.945 us | ratio 0.66x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 8890.371 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 5843.945 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.66x (flash_attn faster)
+PASSED
