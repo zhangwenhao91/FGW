@@ -1,2 +1,23 @@
-git pull --ff-only
-PROFILE_STAGES=1 bash bench_ascendc.sh -k 'q32768 or q65536'
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+[W1202 17:13:48.272556223 feature_mgr.cpp:84] Warning: Do not support features: FTRACE, log is: It not support feature: FTRACE! (function operator())
+  round 1/3: tilelang 1515.512 us | flash_attn 1480.862 us | ratio 0.98x
+  round 2/3: tilelang 1515.069 us | flash_attn 1480.298 us | ratio 0.98x
+  round 3/3: tilelang 1516.222 us | flash_attn 1480.604 us | ratio 0.98x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1515.512 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1480.604 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.98x (flash_attn faster)
+[stage][partial] test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768]: 1503.639 us
+[stage][merge] test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768]: 25.122 us
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+  round 1/3: tilelang 5989.335 us | flash_attn 5844.114 us | ratio 0.98x
+  round 2/3: tilelang 5991.582 us | flash_attn 5844.091 us | ratio 0.98x
+  round 3/3: tilelang 5992.865 us | flash_attn 5845.107 us | ratio 0.98x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 5991.582 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 5844.114 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.98x (flash_attn faster)
+[stage][partial] test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536]: 5965.872 us
+[stage][merge] test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536]: 47.985 us
+PASSED
