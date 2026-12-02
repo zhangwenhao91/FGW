@@ -1,7 +1,29 @@
-git pull --ff-only
-python - <<'PY'
-import torch_npu
-from operators.mha.pr3896.optimized_core import device_core_count, preflight
-print('Available AIC:', device_core_count())
-preflight('results/mha-auto-cores')
-PY
+(zwh) root@ubuntu162:/home/z30086261/Q4_test# python - <<'PY'
+> import torch_npu
+> from operators.mha.pr3896.optimized_core import device_core_count, preflight
+> print('Available AIC:', device_core_count())
+> preflight('results/mha-auto-cores')
+> PY
+Available AIC: 28
+[preflight-device] {"available_aic": 28}
+[unified-plan] {"q_tiles": 1, "kv_blocks": 2, "total_tasks": 2, "cores": 1, "available_aic": 28, "slots": 2, "max_tasks_per_core": 2, "forced_preflight_cores": 2, "policy": "dn_nz_unified", "mode": "direct", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
+[unified-preflight] {"q_len": 128, "kv_len": 256, "seed": 42, "relative_l2": 0.001365662701203607, "max_abs": 0.0006637275218963623, "passed": true}
+[unified-preflight] {"q_len": 128, "kv_len": 256, "seed": 43, "relative_l2": 0.0014220460366736118, "max_abs": 0.0006667282432317734, "passed": true}
+[unified-preflight] {"q_len": 128, "kv_len": 256, "seed": 44, "relative_l2": 0.0014062053040883777, "max_abs": 0.0007935315370559692, "passed": true}
+[unified-plan] {"q_tiles": 3, "kv_blocks": 4, "total_tasks": 12, "cores": 2, "available_aic": 28, "slots": 3, "max_tasks_per_core": 6, "forced_preflight_cores": 2, "policy": "dn_nz_unified", "mode": "stream", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
+[unified-preflight] {"q_len": 384, "kv_len": 512, "seed": 42, "relative_l2": 0.0015119074203806151, "max_abs": 0.0004999637603759766, "passed": true}
+[unified-preflight] {"q_len": 384, "kv_len": 512, "seed": 43, "relative_l2": 0.0014303767693835392, "max_abs": 0.00047043710947036743, "passed": true}
+[unified-preflight] {"q_len": 384, "kv_len": 512, "seed": 44, "relative_l2": 0.0014109286370598253, "max_abs": 0.0005192756652832031, "passed": true}
+[unified-plan] {"q_tiles": 3, "kv_blocks": 4, "total_tasks": 12, "cores": 2, "available_aic": 28, "slots": 3, "max_tasks_per_core": 6, "forced_preflight_cores": 2, "policy": "dn_nz_unified", "mode": "stream", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
+[unified-preflight] {"q_len": 257, "kv_len": 512, "seed": 42, "relative_l2": 0.0014516412370922283, "max_abs": 0.0006158128380775452, "passed": true}
+[unified-preflight] {"q_len": 257, "kv_len": 512, "seed": 43, "relative_l2": 0.0014280361970332772, "max_abs": 0.00048585981130599976, "passed": true}
+[unified-preflight] {"q_len": 257, "kv_len": 512, "seed": 44, "relative_l2": 0.0013940829812496972, "max_abs": 0.0004826784133911133, "passed": true}
+[unified-plan] {"q_tiles": 3, "kv_blocks": 4, "total_tasks": 12, "cores": 2, "available_aic": 28, "slots": 3, "max_tasks_per_core": 6, "forced_preflight_cores": 2, "policy": "dn_nz_unified", "mode": "stream", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
+[unified-preflight] {"q_len": 321, "kv_len": 512, "seed": 42, "relative_l2": 0.001499779450216076, "max_abs": 0.0005028285086154938, "passed": true}
+[unified-preflight] {"q_len": 321, "kv_len": 512, "seed": 43, "relative_l2": 0.0014368820775508054, "max_abs": 0.0004986077547073364, "passed": true}
+[unified-preflight] {"q_len": 321, "kv_len": 512, "seed": 44, "relative_l2": 0.0014122523621072946, "max_abs": 0.0004907697439193726, "passed": true}
+[unified-plan] {"q_tiles": 33, "kv_blocks": 2, "total_tasks": 66, "cores": 28, "available_aic": 28, "slots": 3, "max_tasks_per_core": 3, "forced_preflight_cores": 28, "policy": "dn_nz_unified", "mode": "stream", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
+[unified-preflight] {"q_len": 4097, "kv_len": 256, "seed": 42, "relative_l2": 0.0014203314363114457, "max_abs": 0.0007381238974630833, "passed": true}
+[unified-preflight] {"q_len": 4097, "kv_len": 256, "seed": 43, "relative_l2": 0.0014569543751404945, "max_abs": 0.0008164942264556885, "passed": true}
+[unified-preflight] {"q_len": 4097, "kv_len": 256, "seed": 44, "relative_l2": 0.0013678647821791761, "max_abs": 0.0007779449224472046, "passed": true}
+(zwh) root@ubuntu162:/home/z30086261/Q4_test#
