@@ -1,38 +1,49 @@
-mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
-[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
-[unified-plan] {"q_tiles": 56, "kv_blocks": 56, "total_tasks": 3136, "cores": 28, "available_aic": 28, "slots": 3, "max_tasks_per_core": 112, "policy": "dn_nz_unified", "mode": "direct", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
-[paired] q7168-k7168: Q4 82.056 us | PR #1 82.060 us | Q4 / PR #1 0.9999x
-  round 1/5: tilelang 83.499 us | flash_attn 83.060 us | ratio 0.99x
-  round 2/5: tilelang 82.211 us | flash_attn 82.636 us | ratio 1.01x
-  round 3/5: tilelang 82.896 us | flash_attn 82.802 us | ratio 1.00x
-  round 4/5: tilelang 83.023 us | flash_attn 82.407 us | ratio 0.99x
-  round 5/5: tilelang 83.794 us | flash_attn 82.185 us | ratio 0.98x
-[perf][tilelang]   mha_fa_sta_q7168-k7168: 83.023 us
-[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.636 us
-[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 1.00x (flash_attn faster)
-PASSED
-mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
-[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
-[unified-plan] {"q_tiles": 256, "kv_blocks": 256, "total_tasks": 65536, "cores": 28, "available_aic": 28, "slots": 11, "max_tasks_per_core": 2341, "policy": "dn_nz_unified", "mode": "stream", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
-[paired] q32768-k32768: Q4 1511.772 us | PR #1 1518.948 us | Q4 / PR #1 0.9953x
-  round 1/5: tilelang 1511.999 us | flash_attn 1551.019 us | ratio 1.03x
-  round 2/5: tilelang 1512.090 us | flash_attn 1550.092 us | ratio 1.03x
-  round 3/5: tilelang 1513.122 us | flash_attn 1546.789 us | ratio 1.02x
-  round 4/5: tilelang 1512.427 us | flash_attn 1546.882 us | ratio 1.02x
-  round 5/5: tilelang 1511.539 us | flash_attn 1546.038 us | ratio 1.02x
-[perf][tilelang]   mha_fa_sta_q32768-k32768: 1512.090 us
-[perf][flash_attn] mha_fa_sta_q32768-k32768: 1546.882 us
-[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 1.02x (tilelang faster)
-PASSED
-mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
-[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
-[unified-plan] {"q_tiles": 512, "kv_blocks": 512, "total_tasks": 262144, "cores": 28, "available_aic": 28, "slots": 20, "max_tasks_per_core": 9363, "policy": "dn_nz_unified", "mode": "stream", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
-[paired] q65536-k65536: Q4 5985.065 us | PR #1 5992.849 us | Q4 / PR #1 0.9987x
-  round 1/5: tilelang 5994.927 us | flash_attn 6114.477 us | ratio 1.02x
-  round 2/5: tilelang 5979.840 us | flash_attn 6113.562 us | ratio 1.02x
-  round 3/5: tilelang 5993.839 us | flash_attn 6130.248 us | ratio 1.02x
-  round 4/5: tilelang 5994.454 us | flash_attn 6111.482 us | ratio 1.02x
-  round 5/5: tilelang 5986.694 us | flash_attn 6124.403 us | ratio 1.02x
-[perf][tilelang]   mha_fa_sta_q65536-k65536: 5993.839 us
-[perf][flash_attn] mha_fa_sta_q65536-k65536: 6114.477 us
-[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 1.02x (tilelang faster)
+## 原因分析
+
+PR #3896 的 Ascend MHA 逐个 KV 块计算 `QKᵀ`，并在每轮重复将同一 Q tile 搬入 L0。原实现按完整 Q tile 分核，当 tile 数无法均分时，最后一波存在 AIC 利用率不足。首轮对标中，`4096 × 4096`、`7168 × 7168` 和两个最大规格均低于 AscendC。
+
+本次从两处降低延迟。一是减少每个 KV 块的搬运和 Vector 计算开销，改用 `KQᵀ`、Q 驻留 L0B、四路 softmax、概率直写 compact NZ 和两阶段流水。二是在完整 Q tile 无法均分的场景下，将 `(Q tile, KV block)` 展平分核，对跨核的局部输出用 LSE 加权归并。小规格和可均分的完整 Q tile 直接输出。
+
+## 修改文件清单
+
+**【修订文件和 Revision】** 上游基线为 PR #3896 `49a5122`，本次记录截止 Q4-MHA `ee73573`。下列路径相对于 Q4-MHA 仓库根目录。
+
+| 文件路径及文件名 | Revision，按提交顺序 |
+|---|---|
+| `core.py` | `1f89fa7`、`b6caf80`、`d3f8f72`、`d409a1f`、`44978c5`、`a4e6c6f` |
+| `example_mha.py` | `1f89fa7`、`b6caf80`、`f7f2101`、`71bc74f` |
+| `test_npu.sh` | `fe61ead`、`83272db` |
+| `bench_ascendc.sh` | `38fc021`、`d8ce120`、`b6caf80`、`e0e2351`、`20066c1`、`6a6a8ca`、`74f59b9`、`ee73573` |
+| `LICENSE` | `1f89fa7`，随上游代码引入 |
+
+`d409a1f` 为 L1 概率缓冲双缓冲实验，因性能回退已由 `44978c5` 撤销。
+
+**【是否完成走读】** 未完成正式走读。目前已有代码差异分析和生成代码对照记录。走读代码行数、发现缺陷数及走读人员姓名待正式走读后填写。
+
+## 处理意见
+
+**【代码差异】** 附件以红色标出新增和删除行，基线为 PR #3896。 [Q4-MHA 代码差异 HTML](<C:/Users/admin/Documents/Codex/2026-12-02/https-github-com-zhangwenhao91-q4-mha/outputs/q4-mha-code-diff.html>)
+
+**【代码修改部分是否有注释】** 是。关键逻辑已有注释，包括动态 workspace 形状绑定和双 owner 归并约束。问题单号、修改时间、修改人未写入源码注释。
+
+**【性能验证结果及讨论纪要】** 已在 Ascend NPU 环境对照 ops-transformer `flash_attn` 评估。最新同轮 A/B 中，Q4-MHA 和 PR #1 完整版使用相同输入并交替计时，三个重点规格的结果如下。
+
+| Q × KV | Q4-MHA 配对计时（µs） | PR #1 配对计时（µs） | Q4-MHA 对 AscendC 加速比 |
+|---|---:|---:|---:|
+| `7168 × 7168` | 82.056 | 82.060 | **0.9953×** |
+| `32768 × 32768` | 1511.772 | 1518.948 | **1.0230×** |
+| `65536 × 65536` | 5985.065 | 5992.849 | **1.0201×** |
+
+加速比取同一脚本中单独进行的 Q4-MHA 与 AscendC 对照中位值。`7168 × 7168` 的对应延迟为 **83.023 µs 对 82.636 µs**，按严格 `> 1.0×` 判定仍差 **0.387 µs**。PR #1 完整版另一次全量运行达到 8/8 超过 AscendC，但同轮 A/B 未显示它在这三个规格上比当前 Q4-MHA 更快。因此暂保留现有实现，避免额外移植。已合入的 KV 内循环改动属于组合验证，目前无法将收益归因到某一项。
+
+## 测试建议
+
+1. 在同一台 NPU、同一 CANN、TileLang 和 AscendC 环境中全量运行 `PERF_ROUNDS=5 bash bench_ascendc.sh`。记录代码 revision、软件版本、可用 AIC 数、每轮延迟、中位值和未四舍五入的加速比。
+2. 对 `7168 × 7168` 单独复测，按原始中位值判断是否严格超过 `1.0×`。可用 `MHA_IMPL=compare PERF_ROUNDS=5 bash bench_ascendc.sh -k 'q7168 or q32768 or q65536'` 复现同轮 A/B。
+3. 补做 `compile_mha()` 调度入口的精度回归，覆盖小规格 direct、静态 partial + merge 和动态 Q 尾块。与 PyTorch SDPA 对比，记录输出形状、dtype、有限值检查和最大相对误差，沿用 PR #3896 的 `rel < 0.05` 判据。`test_npu.sh` 复用上游测试，可用于算子回归，仍需单独覆盖调度入口的归并路径。
+
+## 开发人员测试报告
+
+**【自验过程及结果】** 在 NPU 上完成了 Q4-MHA 全量性能对照、PR #1 完整版全量对照，以及三个重点规格的五轮同轮 A/B。Q4-MHA 的历史全量日志显示 8 个规格均完成计时。之后对两个大规格的复测确认超过 AscendC，`7168 × 7168` 仍略低于门槛。动态 `4097 × 4096` 的 partial 和 merge 已完成编译及计时，compact NZ 版实测 **1.34×**。现有日志未包含当前调度路径的完整数值精度结果，也未提供产品环境自验证据。
+
+**【是否需要向其他版本同步该问题】** 待项目经理确认。当前可核实的修改范围为 Q4-MHA `main`。
