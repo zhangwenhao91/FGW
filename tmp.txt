@@ -1,49 +1,156 @@
-## 原因分析
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# MHA_IMPL=q4 PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 bash bench_ascendc.sh 2>&1 | tee bench_pr2_all.log
+From https://gitcode.com/leonardzzZ/tilelang-op-tests
+ * branch            896bb5f9502c9b73ee95ab626ae28eba057b6b3d -> FETCH_HEAD
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/tmp.USgN94B0Wz
+configfile: pytest.ini
+plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
+collecting ... collected 8 items
 
-PR #3896 的 Ascend MHA 逐个 KV 块计算 `QKᵀ`，并在每轮重复将同一 Q tile 搬入 L0。原实现按完整 Q tile 分核，当 tile 数无法均分时，最后一波存在 AIC 利用率不足。首轮对标中，`4096 × 4096`、`7168 × 7168` 和两个最大规格均低于 AscendC。
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128] 
+[baseline] mha_fa_sta_q128-k128: q_len=128, kv_len=128, heads=1, D=128 (static compile)
+  round 1/5: tilelang 4.191 us | flash_attn 6.814 us | ratio 1.63x
+  round 2/5: tilelang 4.050 us | flash_attn 6.756 us | ratio 1.67x
+  round 3/5: tilelang 4.042 us | flash_attn 6.889 us | ratio 1.70x
+  round 4/5: tilelang 4.066 us | flash_attn 6.886 us | ratio 1.69x
+  round 5/5: tilelang 4.145 us | flash_attn 6.803 us | ratio 1.64x
+[perf][tilelang]   mha_fa_sta_q128-k128: 4.066 us
+[perf][flash_attn] mha_fa_sta_q128-k128: 6.814 us
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.68x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] 
+[baseline] mha_fa_sta_q1024-k1024: q_len=1024, kv_len=1024, heads=1, D=128 (static compile)
+  round 1/5: tilelang 9.391 us | flash_attn 13.678 us | ratio 1.46x
+  round 2/5: tilelang 9.477 us | flash_attn 13.893 us | ratio 1.47x
+  round 3/5: tilelang 9.419 us | flash_attn 13.870 us | ratio 1.47x
+  round 4/5: tilelang 9.542 us | flash_attn 14.052 us | ratio 1.47x
+  round 5/5: tilelang 9.383 us | flash_attn 13.395 us | ratio 1.43x
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 9.419 us
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 13.870 us
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.47x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] [11:07:20] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[11:07:20] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[11:07:20] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[11:07:20] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[11:07:20] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[11:07:20] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[11:07:20] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
 
-本次从两处降低延迟。一是减少每个 KV 块的搬运和 Vector 计算开销，改用 `KQᵀ`、Q 驻留 L0B、四路 softmax、概率直写 compact NZ 和两阶段流水。二是在完整 Q tile 无法均分的场景下，将 `(Q tile, KV block)` 展平分核，对跨核的局部输出用 LSE 加权归并。小规格和可均分的完整 Q tile 直接输出。
+[baseline] mha_fa_sta_q4096-k4096: q_len=4096, kv_len=4096, heads=1, D=128 (static compile)
+2026-12-03 11:07:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `partial` with `out_idx=None`
+2026-12-03 11:07:24  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `partial`
+2026-12-03 11:07:24  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `merge` with `out_idx=None`
+2026-12-03 11:07:26  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `merge`
+  round 1/5: tilelang 33.897 us | flash_attn 42.352 us | ratio 1.25x
+  round 2/5: tilelang 33.819 us | flash_attn 42.367 us | ratio 1.25x
+  round 3/5: tilelang 33.913 us | flash_attn 42.437 us | ratio 1.25x
+  round 4/5: tilelang 33.798 us | flash_attn 42.280 us | ratio 1.25x
+  round 5/5: tilelang 33.652 us | flash_attn 42.706 us | ratio 1.27x
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 33.819 us
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 42.367 us
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 1.25x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+  round 1/5: tilelang 80.369 us | flash_attn 82.515 us | ratio 1.03x
+  round 2/5: tilelang 79.771 us | flash_attn 82.209 us | ratio 1.03x
+  round 3/5: tilelang 79.585 us | flash_attn 82.249 us | ratio 1.03x
+  round 4/5: tilelang 80.756 us | flash_attn 82.287 us | ratio 1.02x
+  round 5/5: tilelang 81.951 us | flash_attn 82.304 us | ratio 1.00x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 80.369 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.287 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 1.02x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] [11:07:51] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[11:07:51] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[11:07:51] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[11:07:51] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[11:07:51] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[11:07:51] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[11:07:51] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
 
-## 修改文件清单
+[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
+2026-12-03 11:07:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `partial` with `out_idx=None`
+2026-12-03 11:08:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `partial`
+2026-12-03 11:08:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `merge` with `out_idx=None`
+2026-12-03 11:08:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `merge`
+  round 1/5: tilelang 36.828 us | flash_attn 42.632 us | ratio 1.16x
+  round 2/5: tilelang 36.246 us | flash_attn 42.721 us | ratio 1.18x
+  round 3/5: tilelang 35.815 us | flash_attn 42.774 us | ratio 1.19x
+  round 4/5: tilelang 36.176 us | flash_attn 43.150 us | ratio 1.19x
+  round 5/5: tilelang 36.410 us | flash_attn 43.371 us | ratio 1.19x
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 36.246 us
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 42.774 us
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 1.18x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q8192-k16384] [11:08:21] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[11:08:21] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[11:08:21] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[11:08:21] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[11:08:21] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[11:08:21] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[11:08:21] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
 
-**【修订文件和 Revision】** 上游基线为 PR #3896 `49a5122`，本次记录截止 Q4-MHA `ee73573`。下列路径相对于 Q4-MHA 仓库根目录。
+[baseline] mha_fa_sta_q8192-k16384: q_len=8192, kv_len=16384, heads=1, D=128 (static compile)
+2026-12-03 11:08:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `partial` with `out_idx=None`
+2026-12-03 11:08:26  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `partial`
+2026-12-03 11:08:26  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `merge` with `out_idx=None`
+2026-12-03 11:08:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `merge`
+  round 1/5: tilelang 198.429 us | flash_attn 209.303 us | ratio 1.05x
+  round 2/5: tilelang 198.748 us | flash_attn 208.520 us | ratio 1.05x
+  round 3/5: tilelang 199.135 us | flash_attn 208.877 us | ratio 1.05x
+  round 4/5: tilelang 199.068 us | flash_attn 209.415 us | ratio 1.05x
+  round 5/5: tilelang 199.011 us | flash_attn 209.546 us | ratio 1.05x
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 199.011 us
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 209.303 us
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 1.05x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+  round 1/5: tilelang 1513.892 us | flash_attn 1545.549 us | ratio 1.02x
+  round 2/5: tilelang 1511.502 us | flash_attn 1545.478 us | ratio 1.02x
+  round 3/5: tilelang 1514.148 us | flash_attn 1545.028 us | ratio 1.02x
+  round 4/5: tilelang 1509.115 us | flash_attn 1545.381 us | ratio 1.02x
+  round 5/5: tilelang 1513.003 us | flash_attn 1544.432 us | ratio 1.02x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1513.003 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1545.381 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 1.02x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+  round 1/5: tilelang 5996.264 us | flash_attn 6106.753 us | ratio 1.02x
+  round 2/5: tilelang 5993.347 us | flash_attn 6113.175 us | ratio 1.02x
+  round 3/5: tilelang 6005.769 us | flash_attn 6114.382 us | ratio 1.02x
+  round 4/5: tilelang 5994.100 us | flash_attn 6120.871 us | ratio 1.02x
+  round 5/5: tilelang 6005.599 us | flash_attn 6132.835 us | ratio 1.02x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 5996.264 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6114.382 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 1.02x (tilelang faster)
+PASSED
 
-| 文件路径及文件名 | Revision，按提交顺序 |
-|---|---|
-| `core.py` | `1f89fa7`、`b6caf80`、`d3f8f72`、`d409a1f`、`44978c5`、`a4e6c6f` |
-| `example_mha.py` | `1f89fa7`、`b6caf80`、`f7f2101`、`71bc74f` |
-| `test_npu.sh` | `fe61ead`、`83272db` |
-| `bench_ascendc.sh` | `38fc021`、`d8ce120`、`b6caf80`、`e0e2351`、`20066c1`、`6a6a8ca`、`74f59b9`、`ee73573` |
-| `LICENSE` | `1f89fa7`，随上游代码引入 |
+=============================== warnings summary ===============================
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
 
-`d409a1f` 为 L1 概率缓冲双缓冲实验，因性能回退已由 `44978c5` 撤销。
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
 
-**【是否完成走读】** 未完成正式走读。目前已有代码差异分析和生成代码对照记录。走读代码行数、发现缺陷数及走读人员姓名待正式走读后填写。
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
 
-## 处理意见
+mha/test_mha_baseline.py: 14 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
 
-**【代码差异】** 附件以红色标出新增和删除行，基线为 PR #3896。 [Q4-MHA 代码差异 HTML](<C:/Users/admin/Documents/Codex/2026-12-02/https-github-com-zhangwenhao91-q4-mha/outputs/q4-mha-code-diff.html>)
+mha/test_mha_baseline.py: 57 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
 
-**【代码修改部分是否有注释】** 是。关键逻辑已有注释，包括动态 workspace 形状绑定和双 owner 归并约束。问题单号、修改时间、修改人未写入源码注释。
-
-**【性能验证结果及讨论纪要】** 已在 Ascend NPU 环境对照 ops-transformer `flash_attn` 评估。最新同轮 A/B 中，Q4-MHA 和 PR #1 完整版使用相同输入并交替计时，三个重点规格的结果如下。
-
-| Q × KV | Q4-MHA 配对计时（µs） | PR #1 配对计时（µs） | Q4-MHA 对 AscendC 加速比 |
-|---|---:|---:|---:|
-| `7168 × 7168` | 82.056 | 82.060 | **0.9953×** |
-| `32768 × 32768` | 1511.772 | 1518.948 | **1.0230×** |
-| `65536 × 65536` | 5985.065 | 5992.849 | **1.0201×** |
-
-加速比取同一脚本中单独进行的 Q4-MHA 与 AscendC 对照中位值。`7168 × 7168` 的对应延迟为 **83.023 µs 对 82.636 µs**，按严格 `> 1.0×` 判定仍差 **0.387 µs**。PR #1 完整版另一次全量运行达到 8/8 超过 AscendC，但同轮 A/B 未显示它在这三个规格上比当前 Q4-MHA 更快。因此暂保留现有实现，避免额外移植。已合入的 KV 内循环改动属于组合验证，目前无法将收益归因到某一项。
-
-## 测试建议
-
-1. 在同一台 NPU、同一 CANN、TileLang 和 AscendC 环境中全量运行 `PERF_ROUNDS=5 bash bench_ascendc.sh`。记录代码 revision、软件版本、可用 AIC 数、每轮延迟、中位值和未四舍五入的加速比。
-2. 对 `7168 × 7168` 单独复测，按原始中位值判断是否严格超过 `1.0×`。可用 `MHA_IMPL=compare PERF_ROUNDS=5 bash bench_ascendc.sh -k 'q7168 or q32768 or q65536'` 复现同轮 A/B。
-3. 补做 `compile_mha()` 调度入口的精度回归，覆盖小规格 direct、静态 partial + merge 和动态 Q 尾块。与 PyTorch SDPA 对比，记录输出形状、dtype、有限值检查和最大相对误差，沿用 PR #3896 的 `rel < 0.05` 判据。`test_npu.sh` 复用上游测试，可用于算子回归，仍需单独覆盖调度入口的归并路径。
-
-## 开发人员测试报告
-
-**【自验过程及结果】** 在 NPU 上完成了 Q4-MHA 全量性能对照、PR #1 完整版全量对照，以及三个重点规格的五轮同轮 A/B。Q4-MHA 的历史全量日志显示 8 个规格均完成计时。之后对两个大规格的复测确认超过 AscendC，`7168 × 7168` 仍略低于门槛。动态 `4097 × 4096` 的 partial 和 merge 已完成编译及计时，compact NZ 版实测 **1.34×**。现有日志未包含当前调度路径的完整数值精度结果，也未提供产品环境自验证据。
-
-**【是否需要向其他版本同步该问题】** 待项目经理确认。当前可核实的修改范围为 Q4-MHA `main`。
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 8 passed, 74 warnings in 105.18s (0:01:45) ==================
