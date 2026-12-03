@@ -1,9 +1,38 @@
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# MHA_IMPL=compare PERF_ROUNDS=5 bash bench_ascendc.sh -k 'q7168 or q32768 or q65536'
-remote: Enumerating objects: 82, done.
-remote: Counting objects: 100% (82/82), done.
-remote: Compressing objects: 100% (81/81), done.
-remote: Total 82 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
-Unpacking objects: 100% (82/82), 307.62 KiB | 1.51 MiB/s, done.
-From https://gitcode.com/leonardzzZ/tilelang-op-tests
- * branch            896bb5f9502c9b73ee95ab626ae28eba057b6b3d -> FETCH_HEAD
-bench_ascendc.sh: line 14: ${"$"}{MHA_IMPL:-q4}: bad substitution
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+[unified-plan] {"q_tiles": 56, "kv_blocks": 56, "total_tasks": 3136, "cores": 28, "available_aic": 28, "slots": 3, "max_tasks_per_core": 112, "policy": "dn_nz_unified", "mode": "direct", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
+[paired] q7168-k7168: Q4 82.056 us | PR #1 82.060 us | Q4 / PR #1 0.9999x
+  round 1/5: tilelang 83.499 us | flash_attn 83.060 us | ratio 0.99x
+  round 2/5: tilelang 82.211 us | flash_attn 82.636 us | ratio 1.01x
+  round 3/5: tilelang 82.896 us | flash_attn 82.802 us | ratio 1.00x
+  round 4/5: tilelang 83.023 us | flash_attn 82.407 us | ratio 0.99x
+  round 5/5: tilelang 83.794 us | flash_attn 82.185 us | ratio 0.98x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 83.023 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.636 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 1.00x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+[unified-plan] {"q_tiles": 256, "kv_blocks": 256, "total_tasks": 65536, "cores": 28, "available_aic": 28, "slots": 11, "max_tasks_per_core": 2341, "policy": "dn_nz_unified", "mode": "stream", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
+[paired] q32768-k32768: Q4 1511.772 us | PR #1 1518.948 us | Q4 / PR #1 0.9953x
+  round 1/5: tilelang 1511.999 us | flash_attn 1551.019 us | ratio 1.03x
+  round 2/5: tilelang 1512.090 us | flash_attn 1550.092 us | ratio 1.03x
+  round 3/5: tilelang 1513.122 us | flash_attn 1546.789 us | ratio 1.02x
+  round 4/5: tilelang 1512.427 us | flash_attn 1546.882 us | ratio 1.02x
+  round 5/5: tilelang 1511.539 us | flash_attn 1546.038 us | ratio 1.02x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1512.090 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1546.882 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 1.02x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+[unified-plan] {"q_tiles": 512, "kv_blocks": 512, "total_tasks": 262144, "cores": 28, "available_aic": 28, "slots": 20, "max_tasks_per_core": 9363, "policy": "dn_nz_unified", "mode": "stream", "merge_rows": 64, "softmax_impl": "four_chain_register_array_unroll", "merge_impl": "direct_dsl", "attention_impl": "direct_dsl"}
+[paired] q65536-k65536: Q4 5985.065 us | PR #1 5992.849 us | Q4 / PR #1 0.9987x
+  round 1/5: tilelang 5994.927 us | flash_attn 6114.477 us | ratio 1.02x
+  round 2/5: tilelang 5979.840 us | flash_attn 6113.562 us | ratio 1.02x
+  round 3/5: tilelang 5993.839 us | flash_attn 6130.248 us | ratio 1.02x
+  round 4/5: tilelang 5994.454 us | flash_attn 6111.482 us | ratio 1.02x
+  round 5/5: tilelang 5986.694 us | flash_attn 6124.403 us | ratio 1.02x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 5993.839 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6114.477 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 1.02x (tilelang faster)
