@@ -14,3 +14,12 @@ for impl in fork-balance-only fork-balance-kqt; do
     PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
     bash bench_ascendc.sh 2>&1 | tee "bench_${impl}_all.log"
 done
+
+
+
+git fetch origin main
+git switch --detach a471c34
+set -o pipefail
+ASCEND_RT_VISIBLE_DEVICES=3 MHA_IMPL=original \
+  PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
+  bash bench_ascendc.sh 2>&1 | tee bench_original_all.log
