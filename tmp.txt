@@ -1,5 +1,209 @@
-git fetch origin main
-git switch --detach ffc04f3
-set -o pipefail
-MHA_IMPL=balance-two-buffers PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
-  bash bench_ascendc.sh 2>&1 | tee bench_balance_two_buffers_all.log
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# MHA_IMPL=balance-two-buffers PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
+>   bash bench_ascendc.sh 2>&1 | tee bench_balance_two_buffers_all.log
+From https://gitcode.com/leonardzzZ/tilelang-op-tests
+ * branch            896bb5f9502c9b73ee95ab626ae28eba057b6b3d -> FETCH_HEAD
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/tmp.yT6hrnKWam
+configfile: pytest.ini
+plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
+collecting ... collected 8 items
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128] [1/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-c++ -MMD -MF inplace_partial_rotary_mul.o.d -DTORCH_EXTENSION_NAME=inplace_partial_rotary_mul -DTORCH_API_INCLUDE_EXTENSION_H -I/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/opp/vendors/custom_transformer/op_api/include -I/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/include -I/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/include/aclnnop -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/hccl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/acl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/op-plugin -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/cann_ops_transformer/common -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/cann_ops_transformer -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/miniconda3/envs/zwh/include/python3.12 -fPIC -std=c++20 -O3 -w -fPIC -fstack-protector-all -Wl,-z,relro,-z,now,-z,noexecstack -pie -s -fvisibility=hidden -D_FORTIFY_SOURCE=2 -D_GLIBCXX_USE_CXX11_ABI=1 -c /root/miniconda3/envs/zwh/lib/python3.12/site-packages/cann_ops_transformer/csrc/posembedding/inplace_partial_rotary_mul.cpp -o inplace_partial_rotary_mul.o 
+[2/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-c++ inplace_partial_rotary_mul.o -shared -L/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/opp/vendors/custom_transformer/op_api/lib -L/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/lib64 -lascendcl -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/lib -ltorch_npu -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/lib -lc10 -ltorch_cpu -ltorch -ltorch_python -o inplace_partial_rotary_mul.so
+[1/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-c++ -MMD -MF partial_rotary_mul_quant.o.d -DTORCH_EXTENSION_NAME=partial_rotary_mul_quant -DTORCH_API_INCLUDE_EXTENSION_H -I/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/opp/vendors/custom_transformer/op_api/include -I/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/include -I/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/include/aclnnop -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/hccl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/acl/inc -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/include/third_party/op-plugin -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/cann_ops_transformer/common -I/root/miniconda3/envs/zwh/lib/python3.12/site-packages/cann_ops_transformer -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include -isystem /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /root/miniconda3/envs/zwh/include/python3.12 -fPIC -std=c++20 -O3 -w -fPIC -fstack-protector-all -Wl,-z,relro,-z,now,-z,noexecstack -pie -s -fvisibility=hidden -D_FORTIFY_SOURCE=2 -D_GLIBCXX_USE_CXX11_ABI=1 -c /root/miniconda3/envs/zwh/lib/python3.12/site-packages/cann_ops_transformer/csrc/posembedding/partial_rotary_mul_quant.cpp -o partial_rotary_mul_quant.o 
+[2/2] /root/miniconda3/envs/zwh/bin/x86_64-conda-linux-gnu-c++ partial_rotary_mul_quant.o -shared -L/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/opp/vendors/custom_transformer/op_api/lib -L/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/lib64 -lascendcl -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch_npu/lib -ltorch_npu -L/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/lib -lc10 -ltorch_cpu -ltorch -ltorch_python -o partial_rotary_mul_quant.so
+
+[baseline] mha_fa_sta_q128-k128: q_len=128, kv_len=128, heads=1, D=128 (static compile)
+2026-12-04 16:07:14  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 16:07:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[accuracy] q128-k128: vs balance-only rel=0
+[speedup] balance-two-buffers vs balance-two-stages: 1.0351x
+[paired] q128-k128: balance-two-buffers 4.224 us | balance-two-stages 4.372 us | balance-two-buffers / balance-two-stages 0.9661x
+  round 1/5: tilelang 4.169 us | flash_attn 6.479 us | ratio 1.55x
+  round 2/5: tilelang 4.384 us | flash_attn 6.620 us | ratio 1.51x
+  round 3/5: tilelang 4.253 us | flash_attn 6.583 us | ratio 1.55x
+  round 4/5: tilelang 4.371 us | flash_attn 6.575 us | ratio 1.50x
+  round 5/5: tilelang 4.239 us | flash_attn 6.745 us | ratio 1.59x
+[perf][tilelang]   mha_fa_sta_q128-k128: 4.253 us
+[perf][flash_attn] mha_fa_sta_q128-k128: 6.583 us
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.55x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] 
+[baseline] mha_fa_sta_q1024-k1024: q_len=1024, kv_len=1024, heads=1, D=128 (static compile)
+2026-12-04 16:08:33  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 16:08:36  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[accuracy] q1024-k1024: vs balance-only rel=0
+[speedup] balance-two-buffers vs balance-two-stages: 1.0090x
+[paired] q1024-k1024: balance-two-buffers 10.144 us | balance-two-stages 10.235 us | balance-two-buffers / balance-two-stages 0.9911x
+  round 1/5: tilelang 10.122 us | flash_attn 14.046 us | ratio 1.39x
+  round 2/5: tilelang 10.158 us | flash_attn 14.318 us | ratio 1.41x
+  round 3/5: tilelang 10.238 us | flash_attn 13.544 us | ratio 1.32x
+  round 4/5: tilelang 10.216 us | flash_attn 13.800 us | ratio 1.35x
+  round 5/5: tilelang 10.118 us | flash_attn 13.900 us | ratio 1.37x
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 10.158 us
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 13.900 us
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.37x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] [16:08:54] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[16:08:54] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[16:08:54] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[16:08:54] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[16:08:54] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[16:08:54] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[16:08:54] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_sta_q4096-k4096: q_len=4096, kv_len=4096, heads=1, D=128 (static compile)
+2026-12-04 16:08:52  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-04 16:08:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-04 16:08:58  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4096-k4096: vs balance-only rel=0
+[speedup] balance-two-buffers vs balance-two-stages: 1.0309x
+[paired] q4096-k4096: balance-two-buffers 36.381 us | balance-two-stages 37.504 us | balance-two-buffers / balance-two-stages 0.9700x
+  round 1/5: tilelang 36.410 us | flash_attn 42.728 us | ratio 1.17x
+  round 2/5: tilelang 36.590 us | flash_attn 42.902 us | ratio 1.17x
+  round 3/5: tilelang 36.403 us | flash_attn 42.498 us | ratio 1.17x
+  round 4/5: tilelang 36.658 us | flash_attn 42.475 us | ratio 1.16x
+  round 5/5: tilelang 36.639 us | flash_attn 42.277 us | ratio 1.15x
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 36.590 us
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 42.498 us
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 1.16x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+2026-12-04 16:09:14  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 16:09:17  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[accuracy] q7168-k7168: vs balance-only rel=0
+[speedup] balance-two-buffers vs balance-two-stages: 1.0148x
+[paired] q7168-k7168: balance-two-buffers 89.302 us | balance-two-stages 90.625 us | balance-two-buffers / balance-two-stages 0.9854x
+  round 1/5: tilelang 89.278 us | flash_attn 82.529 us | ratio 0.92x
+  round 2/5: tilelang 89.412 us | flash_attn 82.512 us | ratio 0.92x
+  round 3/5: tilelang 89.109 us | flash_attn 83.033 us | ratio 0.93x
+  round 4/5: tilelang 89.178 us | flash_attn 82.581 us | ratio 0.93x
+  round 5/5: tilelang 89.218 us | flash_attn 82.984 us | ratio 0.93x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 89.218 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.581 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.93x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] [16:09:38] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[16:09:38] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[16:09:38] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[16:09:38] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[16:09:38] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[16:09:38] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[16:09:38] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
+2026-12-04 16:09:33  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-04 16:09:52  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-04 16:09:52  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4097-k4096: vs balance-only rel=0
+[speedup] balance-two-buffers vs balance-two-stages: 1.0164x
+[paired] q4097-k4096: balance-two-buffers 39.173 us | balance-two-stages 39.814 us | balance-two-buffers / balance-two-stages 0.9839x
+  round 1/5: tilelang 39.132 us | flash_attn 42.673 us | ratio 1.09x
+  round 2/5: tilelang 38.873 us | flash_attn 42.708 us | ratio 1.10x
+  round 3/5: tilelang 38.827 us | flash_attn 42.437 us | ratio 1.09x
+  round 4/5: tilelang 39.207 us | flash_attn 42.961 us | ratio 1.10x
+  round 5/5: tilelang 39.265 us | flash_attn 42.225 us | ratio 1.08x
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 39.132 us
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 42.673 us
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 1.09x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q8192-k16384] [16:10:39] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[16:10:39] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[16:10:39] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[16:10:39] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[16:10:39] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[16:10:39] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[16:10:39] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_sta_q8192-k16384: q_len=8192, kv_len=16384, heads=1, D=128 (static compile)
+2026-12-04 16:10:38  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-04 16:10:45  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-04 16:10:45  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q8192-k16384: vs balance-only rel=0
+[speedup] balance-two-buffers vs balance-two-stages: 0.9971x
+[paired] q8192-k16384: balance-two-buffers 221.245 us | balance-two-stages 220.607 us | balance-two-buffers / balance-two-stages 1.0029x
+  round 1/5: tilelang 221.186 us | flash_attn 208.804 us | ratio 0.94x
+  round 2/5: tilelang 221.687 us | flash_attn 208.366 us | ratio 0.94x
+  round 3/5: tilelang 221.369 us | flash_attn 209.387 us | ratio 0.95x
+  round 4/5: tilelang 221.562 us | flash_attn 209.220 us | ratio 0.94x
+  round 5/5: tilelang 221.138 us | flash_attn 209.040 us | ratio 0.95x
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 221.369 us
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 209.040 us
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.94x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] [16:11:06] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[16:11:06] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[16:11:06] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[16:11:06] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[16:11:06] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[16:11:06] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[16:11:06] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+2026-12-04 16:11:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-04 16:11:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-04 16:11:10  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q32768-k32768: vs balance-only rel=0
+[speedup] balance-two-buffers vs balance-two-stages: 0.9798x
+[paired] q32768-k32768: balance-two-buffers 1683.488 us | balance-two-stages 1649.495 us | balance-two-buffers / balance-two-stages 1.0206x
+  round 1/5: tilelang 1682.132 us | flash_attn 1544.619 us | ratio 0.92x
+  round 2/5: tilelang 1681.085 us | flash_attn 1544.726 us | ratio 0.92x
+  round 3/5: tilelang 1679.682 us | flash_attn 1544.219 us | ratio 0.92x
+  round 4/5: tilelang 1680.165 us | flash_attn 1543.991 us | ratio 0.92x
+  round 5/5: tilelang 1679.605 us | flash_attn 1542.816 us | ratio 0.92x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1680.165 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1544.219 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.92x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] [16:11:28] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[16:11:28] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[16:11:28] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[16:11:28] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[16:11:28] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[16:11:28] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[16:11:28] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+2026-12-04 16:11:27  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-04 16:11:34  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-04 16:11:35  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q65536-k65536: vs balance-only rel=0
+[speedup] balance-two-buffers vs balance-two-stages: 0.9789x
+[paired] q65536-k65536: balance-two-buffers 6668.999 us | balance-two-stages 6528.606 us | balance-two-buffers / balance-two-stages 1.0215x
+  round 1/5: tilelang 6667.399 us | flash_attn 6114.834 us | ratio 0.92x
+  round 2/5: tilelang 6657.847 us | flash_attn 6115.205 us | ratio 0.92x
+  round 3/5: tilelang 6664.430 us | flash_attn 6112.751 us | ratio 0.92x
+  round 4/5: tilelang 6666.592 us | flash_attn 6112.246 us | ratio 0.92x
+  round 5/5: tilelang 6672.387 us | flash_attn 6123.103 us | ratio 0.92x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 6666.592 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6114.834 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.92x (flash_attn faster)
+PASSED
+
+=============================== warnings summary ===============================
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+
+mha/test_mha_baseline.py: 14 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+mha/test_mha_baseline.py: 114 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 8 passed, 131 warnings in 350.66s (0:05:50) ==================
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA#
