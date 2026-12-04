@@ -1,5 +1,116 @@
-git fetch origin main
-git switch --detach 5901f77
-set -o pipefail
-MHA_IMPL=balance-score-layout PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
-  bash bench_ascendc.sh 2>&1 | tee bench_balance_score_layout_all.log
+[baseline] mha_fa_sta_q128-k128: q_len=128, kv_len=128, heads=1, D=128 (static compile)
+[accuracy] q128-k128: vs balance-only rel=1.59585e-07
+[speedup] balance-score-layout vs balance-two-stages: 1.0773x
+[paired] q128-k128: balance-score-layout 4.034 us | balance-two-stages 4.345 us | balance-score-layout / balance-two-stages 0.9282x
+  round 1/5: tilelang 4.074 us | flash_attn 6.853 us | ratio 1.68x
+  round 2/5: tilelang 4.147 us | flash_attn 6.575 us | ratio 1.59x
+  round 3/5: tilelang 4.057 us | flash_attn 6.732 us | ratio 1.66x
+  round 4/5: tilelang 4.216 us | flash_attn 6.756 us | ratio 1.60x
+  round 5/5: tilelang 4.083 us | flash_attn 6.596 us | ratio 1.62x
+[perf][tilelang]   mha_fa_sta_q128-k128: 4.083 us
+[perf][flash_attn] mha_fa_sta_q128-k128: 6.732 us
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.65x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] 
+[baseline] mha_fa_sta_q1024-k1024: q_len=1024, kv_len=1024, heads=1, D=128 (static compile)
+[accuracy] q1024-k1024: vs balance-only rel=2.07638e-07
+[speedup] balance-score-layout vs balance-two-stages: 1.0369x
+[paired] q1024-k1024: balance-score-layout 9.922 us | balance-two-stages 10.289 us | balance-score-layout / balance-two-stages 0.9644x
+  round 1/5: tilelang 9.928 us | flash_attn 14.080 us | ratio 1.42x
+  round 2/5: tilelang 9.960 us | flash_attn 13.500 us | ratio 1.36x
+  round 3/5: tilelang 9.988 us | flash_attn 13.616 us | ratio 1.36x
+  round 4/5: tilelang 9.893 us | flash_attn 13.991 us | ratio 1.41x
+  round 5/5: tilelang 9.928 us | flash_attn 14.519 us | ratio 1.46x
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 9.928 us
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 13.991 us
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.41x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] 
+[baseline] mha_fa_sta_q4096-k4096: q_len=4096, kv_len=4096, heads=1, D=128 (static compile)
+2026-12-04 16:47:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4096-k4096: vs balance-only rel=6.68717e-07
+[speedup] balance-score-layout vs balance-two-stages: 1.0461x
+[paired] q4096-k4096: balance-score-layout 35.784 us | balance-two-stages 37.434 us | balance-score-layout / balance-two-stages 0.9559x
+  round 1/5: tilelang 36.294 us | flash_attn 42.110 us | ratio 1.16x
+  round 2/5: tilelang 35.819 us | flash_attn 42.824 us | ratio 1.20x
+  round 3/5: tilelang 36.195 us | flash_attn 42.404 us | ratio 1.17x
+  round 4/5: tilelang 35.864 us | flash_attn 42.243 us | ratio 1.18x
+  round 5/5: tilelang 35.979 us | flash_attn 42.667 us | ratio 1.19x
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 35.979 us
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 42.404 us
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 1.18x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+[accuracy] q7168-k7168: vs balance-only rel=2.96898e-07
+[speedup] balance-score-layout vs balance-two-stages: 1.0243x
+[paired] q7168-k7168: balance-score-layout 88.486 us | balance-two-stages 90.640 us | balance-score-layout / balance-two-stages 0.9762x
+  round 1/5: tilelang 88.383 us | flash_attn 82.559 us | ratio 0.93x
+  round 2/5: tilelang 88.709 us | flash_attn 82.984 us | ratio 0.94x
+  round 3/5: tilelang 88.341 us | flash_attn 83.793 us | ratio 0.95x
+  round 4/5: tilelang 88.255 us | flash_attn 83.171 us | ratio 0.94x
+  round 5/5: tilelang 88.179 us | flash_attn 82.734 us | ratio 0.94x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 88.341 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.984 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.94x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] 
+[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
+2026-12-04 16:48:17  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4097-k4096: vs balance-only rel=1.35557e-06
+[speedup] balance-score-layout vs balance-two-stages: 1.0069x
+[paired] q4097-k4096: balance-score-layout 39.634 us | balance-two-stages 39.909 us | balance-score-layout / balance-two-stages 0.9931x
+  round 1/5: tilelang 39.469 us | flash_attn 42.103 us | ratio 1.07x
+  round 2/5: tilelang 39.341 us | flash_attn 42.944 us | ratio 1.09x
+  round 3/5: tilelang 39.176 us | flash_attn 42.564 us | ratio 1.09x
+  round 4/5: tilelang 39.373 us | flash_attn 43.072 us | ratio 1.09x
+  round 5/5: tilelang 39.679 us | flash_attn 42.574 us | ratio 1.07x
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 39.373 us
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 42.574 us
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 1.08x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q8192-k16384] 
+[baseline] mha_fa_sta_q8192-k16384: q_len=8192, kv_len=16384, heads=1, D=128 (static compile)
+2026-12-04 16:48:33  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q8192-k16384: vs balance-only rel=6.24827e-07
+[speedup] balance-score-layout vs balance-two-stages: 0.9980x
+[paired] q8192-k16384: balance-score-layout 220.915 us | balance-two-stages 220.473 us | balance-score-layout / balance-two-stages 1.0020x
+  round 1/5: tilelang 221.645 us | flash_attn 209.367 us | ratio 0.94x
+  round 2/5: tilelang 221.599 us | flash_attn 208.664 us | ratio 0.94x
+  round 3/5: tilelang 221.911 us | flash_attn 209.148 us | ratio 0.94x
+  round 4/5: tilelang 221.389 us | flash_attn 209.368 us | ratio 0.95x
+  round 5/5: tilelang 221.833 us | flash_attn 209.632 us | ratio 0.94x
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 221.645 us
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 209.367 us
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.94x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+2026-12-04 16:48:48  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q32768-k32768: vs balance-only rel=1.16094e-06
+[speedup] balance-score-layout vs balance-two-stages: 0.9820x
+[paired] q32768-k32768: balance-score-layout 1679.010 us | balance-two-stages 1648.852 us | balance-score-layout / balance-two-stages 1.0183x
+  round 1/5: tilelang 1679.195 us | flash_attn 1543.255 us | ratio 0.92x
+  round 2/5: tilelang 1679.447 us | flash_attn 1542.598 us | ratio 0.92x
+  round 3/5: tilelang 1678.553 us | flash_attn 1544.805 us | ratio 0.92x
+  round 4/5: tilelang 1678.759 us | flash_attn 1544.317 us | ratio 0.92x
+  round 5/5: tilelang 1678.200 us | flash_attn 1544.236 us | ratio 0.92x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1678.759 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1544.236 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.92x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+2026-12-04 16:49:03  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q65536-k65536: vs balance-only rel=8.49463e-07
+[speedup] balance-score-layout vs balance-two-stages: 0.9789x
+[paired] q65536-k65536: balance-score-layout 6670.225 us | balance-two-stages 6529.277 us | balance-score-layout / balance-two-stages 1.0216x
+  round 1/5: tilelang 6675.904 us | flash_attn 6121.920 us | ratio 0.92x
+  round 2/5: tilelang 6673.019 us | flash_attn 6116.429 us | ratio 0.92x
+  round 3/5: tilelang 6672.890 us | flash_attn 6113.802 us | ratio 0.92x
+  round 4/5: tilelang 6673.794 us | flash_attn 6121.431 us | ratio 0.92x
+  round 5/5: tilelang 6673.967 us | flash_attn 6120.399 us | ratio 0.92x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 6673.794 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6120.399 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.92x (flash_attn faster)
+PASSED
