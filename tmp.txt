@@ -1,5 +1,5 @@
 git fetch origin main
 git switch --detach 71e1b75
 set -o pipefail
-MHA_IMPL=balance-only PERF_ROUNDS=5 bash bench_ascendc.sh \
-  -k q4096 2>&1 | tee bench_balance_only.log
+MHA_IMPL=balance-only PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
+  bash bench_ascendc.sh 2>&1 | tee bench_balance_only_all.log
