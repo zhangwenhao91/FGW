@@ -2,3 +2,15 @@ https://github.com/zhangwenhao91/tilelang-asc/compare/425840b...e6043b5
 
 
 https://github.com/zhangwenhao91/tilelang-asc/compare/49a5122...425840b
+
+
+
+git fetch origin main
+git switch --detach cb6afbd
+set -o pipefail
+
+for impl in fork-balance-only fork-balance-kqt; do
+  ASCEND_RT_VISIBLE_DEVICES=3 MHA_IMPL="$impl" \
+    PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
+    bash bench_ascendc.sh 2>&1 | tee "bench_${impl}_all.log"
+done
