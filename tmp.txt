@@ -1,11 +1,14 @@
-cd /home/z30086261/Q4-MHA
-git fetch origin
-git switch --detach 9bb1cc1
-set -o pipefail
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# git pull --ff-only
+remote: Enumerating objects: 14, done.
+remote: Counting objects: 100% (14/14), done.
+remote: Compressing objects: 100% (7/7), done.
+remote: Total 10 (delta 4), reused 9 (delta 3), pack-reused 0 (from 0)
+Unpacking objects: 100% (10/10), 13.19 KiB | 4.40 MiB/s, done.
+From https://github.com/zhangwenhao91/Q4-MHA
+   a53296b..28f360a  main                     -> origin/main
+   9bb1cc1..e61ffbb  refactor/mha-query-lanes -> origin/refactor/mha-query-lanes
+You are not currently on a branch.
+Please specify which branch you want to merge with.
+See git-pull(1) for details.
 
-# 精度回归：9 个规格，对比 PyTorch SDPA
-python check_accuracy.py 2>&1 | tee accuracy_query_lanes.log
-
-# 性能对标：8 个规格，与 AscendC flash_attn 比较
-MHA_IMPL=q4 PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
-  bash bench_ascendc.sh 2>&1 | tee bench_query_lanes.log
+    git pull <remote> <branch>
