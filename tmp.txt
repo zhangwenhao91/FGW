@@ -1,14 +1,3 @@
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# git pull --ff-only
-remote: Enumerating objects: 14, done.
-remote: Counting objects: 100% (14/14), done.
-remote: Compressing objects: 100% (7/7), done.
-remote: Total 10 (delta 4), reused 9 (delta 3), pack-reused 0 (from 0)
-Unpacking objects: 100% (10/10), 13.19 KiB | 4.40 MiB/s, done.
-From https://github.com/zhangwenhao91/Q4-MHA
-   a53296b..28f360a  main                     -> origin/main
-   9bb1cc1..e61ffbb  refactor/mha-query-lanes -> origin/refactor/mha-query-lanes
-You are not currently on a branch.
-Please specify which branch you want to merge with.
-See git-pull(1) for details.
-
-    git pull <remote> <branch>
+git switch --detach 28f360a
+set -o pipefail
+python bench_ablation.py --rounds 5 2>&1 | tee mha_ablation.log
