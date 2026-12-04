@@ -1,5 +1,152 @@
-git fetch origin main
-git switch --detach cd81936
-set -o pipefail
-MHA_IMPL=balance-q-resident PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
-  bash bench_ascendc.sh 2>&1 | tee bench_balance_q_resident_all.log
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# MHA_IMPL=balance-q-resident PERF_ROUNDS=5 PERF_ASSERT_FASTER=0   bash bench_ascendc.sh 2>&1 | tee bench_balance_q_resident_all.log
+From https://gitcode.com/leonardzzZ/tilelang-op-tests
+ * branch            896bb5f9502c9b73ee95ab626ae28eba057b6b3d -> FETCH_HEAD
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/tmp.Cnuj4AEywE
+configfile: pytest.ini
+plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
+collecting ... collected 8 items
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128] 
+[baseline] mha_fa_sta_q128-k128: q_len=128, kv_len=128, heads=1, D=128 (static compile)
+[accuracy] q128-k128: vs balance-only rel=0
+[speedup] balance-q-resident vs balance-two-stages: 1.0559x
+[paired] q128-k128: balance-q-resident 4.107 us | balance-two-stages 4.337 us | balance-q-resident / balance-two-stages 0.9471x
+  round 1/5: tilelang 4.018 us | flash_attn 6.642 us | ratio 1.65x
+  round 2/5: tilelang 4.202 us | flash_attn 6.711 us | ratio 1.60x
+  round 3/5: tilelang 4.047 us | flash_attn 6.735 us | ratio 1.66x
+  round 4/5: tilelang 4.202 us | flash_attn 6.671 us | ratio 1.59x
+  round 5/5: tilelang 4.074 us | flash_attn 6.688 us | ratio 1.64x
+[perf][tilelang]   mha_fa_sta_q128-k128: 4.074 us
+[perf][flash_attn] mha_fa_sta_q128-k128: 6.688 us
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.64x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] 
+[baseline] mha_fa_sta_q1024-k1024: q_len=1024, kv_len=1024, heads=1, D=128 (static compile)
+[accuracy] q1024-k1024: vs balance-only rel=0
+[speedup] balance-q-resident vs balance-two-stages: 1.0411x
+[paired] q1024-k1024: balance-q-resident 9.807 us | balance-two-stages 10.210 us | balance-q-resident / balance-two-stages 0.9605x
+  round 1/5: tilelang 9.757 us | flash_attn 13.949 us | ratio 1.43x
+  round 2/5: tilelang 9.843 us | flash_attn 13.763 us | ratio 1.40x
+  round 3/5: tilelang 9.885 us | flash_attn 13.285 us | ratio 1.34x
+  round 4/5: tilelang 9.725 us | flash_attn 13.996 us | ratio 1.44x
+  round 5/5: tilelang 9.814 us | flash_attn 13.820 us | ratio 1.41x
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 9.814 us
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 13.820 us
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.41x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] 
+[baseline] mha_fa_sta_q4096-k4096: q_len=4096, kv_len=4096, heads=1, D=128 (static compile)
+2026-12-04 16:26:56  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4096-k4096: vs balance-only rel=0
+[speedup] balance-q-resident vs balance-two-stages: 1.0500x
+[paired] q4096-k4096: balance-q-resident 35.852 us | balance-two-stages 37.643 us | balance-q-resident / balance-two-stages 0.9524x
+  round 1/5: tilelang 36.099 us | flash_attn 42.903 us | ratio 1.19x
+  round 2/5: tilelang 35.703 us | flash_attn 42.218 us | ratio 1.18x
+  round 3/5: tilelang 35.804 us | flash_attn 42.224 us | ratio 1.18x
+  round 4/5: tilelang 36.056 us | flash_attn 42.232 us | ratio 1.17x
+  round 5/5: tilelang 35.781 us | flash_attn 42.644 us | ratio 1.19x
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 35.804 us
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 42.232 us
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 1.18x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+[accuracy] q7168-k7168: vs balance-only rel=0
+[speedup] balance-q-resident vs balance-two-stages: 1.0259x
+[paired] q7168-k7168: balance-q-resident 88.590 us | balance-two-stages 90.881 us | balance-q-resident / balance-two-stages 0.9748x
+  round 1/5: tilelang 88.601 us | flash_attn 82.366 us | ratio 0.93x
+  round 2/5: tilelang 88.816 us | flash_attn 82.220 us | ratio 0.93x
+  round 3/5: tilelang 88.467 us | flash_attn 82.999 us | ratio 0.94x
+  round 4/5: tilelang 88.509 us | flash_attn 82.948 us | ratio 0.94x
+  round 5/5: tilelang 88.509 us | flash_attn 82.503 us | ratio 0.93x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 88.509 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.503 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.93x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] 
+[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
+2026-12-04 16:27:26  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4097-k4096: vs balance-only rel=0
+[speedup] balance-q-resident vs balance-two-stages: 1.0359x
+[paired] q4097-k4096: balance-q-resident 38.767 us | balance-two-stages 40.160 us | balance-q-resident / balance-two-stages 0.9653x
+  round 1/5: tilelang 38.868 us | flash_attn 42.940 us | ratio 1.10x
+  round 2/5: tilelang 38.652 us | flash_attn 42.480 us | ratio 1.10x
+  round 3/5: tilelang 38.737 us | flash_attn 42.641 us | ratio 1.10x
+  round 4/5: tilelang 38.645 us | flash_attn 43.311 us | ratio 1.12x
+  round 5/5: tilelang 39.075 us | flash_attn 42.955 us | ratio 1.10x
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 38.737 us
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 42.940 us
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 1.11x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q8192-k16384] 
+[baseline] mha_fa_sta_q8192-k16384: q_len=8192, kv_len=16384, heads=1, D=128 (static compile)
+2026-12-04 16:27:44  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q8192-k16384: vs balance-only rel=0
+[speedup] balance-q-resident vs balance-two-stages: 1.0018x
+[paired] q8192-k16384: balance-q-resident 220.222 us | balance-two-stages 220.622 us | balance-q-resident / balance-two-stages 0.9982x
+  round 1/5: tilelang 220.466 us | flash_attn 209.980 us | ratio 0.95x
+  round 2/5: tilelang 220.592 us | flash_attn 208.828 us | ratio 0.95x
+  round 3/5: tilelang 220.840 us | flash_attn 209.069 us | ratio 0.95x
+  round 4/5: tilelang 220.320 us | flash_attn 208.553 us | ratio 0.95x
+  round 5/5: tilelang 220.415 us | flash_attn 208.928 us | ratio 0.95x
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 220.466 us
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 208.928 us
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.95x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+2026-12-04 16:28:00  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q32768-k32768: vs balance-only rel=0
+[speedup] balance-q-resident vs balance-two-stages: 0.9805x
+[paired] q32768-k32768: balance-q-resident 1682.145 us | balance-two-stages 1649.293 us | balance-q-resident / balance-two-stages 1.0199x
+  round 1/5: tilelang 1683.664 us | flash_attn 1543.831 us | ratio 0.92x
+  round 2/5: tilelang 1682.058 us | flash_attn 1544.184 us | ratio 0.92x
+  round 3/5: tilelang 1681.862 us | flash_attn 1545.211 us | ratio 0.92x
+  round 4/5: tilelang 1681.406 us | flash_attn 1544.232 us | ratio 0.92x
+  round 5/5: tilelang 1681.536 us | flash_attn 1544.274 us | ratio 0.92x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1681.862 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1544.232 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.92x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+2026-12-04 16:28:16  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q65536-k65536: vs balance-only rel=0
+[speedup] balance-q-resident vs balance-two-stages: 0.9787x
+[paired] q65536-k65536: balance-q-resident 6671.331 us | balance-two-stages 6528.966 us | balance-q-resident / balance-two-stages 1.0218x
+  round 1/5: tilelang 6669.572 us | flash_attn 6117.043 us | ratio 0.92x
+  round 2/5: tilelang 6667.616 us | flash_attn 6116.732 us | ratio 0.92x
+  round 3/5: tilelang 6670.382 us | flash_attn 6117.637 us | ratio 0.92x
+  round 4/5: tilelang 6670.491 us | flash_attn 6116.509 us | ratio 0.92x
+  round 5/5: tilelang 6666.995 us | flash_attn 6113.529 us | ratio 0.92x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 6669.572 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6116.732 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.92x (flash_attn faster)
+PASSED
+
+=============================== warnings summary ===============================
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+
+mha/test_mha_baseline.py: 14 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+mha/test_mha_baseline.py: 114 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 8 passed, 131 warnings in 208.68s (0:03:28) ==================
