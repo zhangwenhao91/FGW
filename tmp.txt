@@ -1,3 +1,97 @@
-git switch --detach 28f360a
-set -o pipefail
-python bench_ablation.py --rounds 5 2>&1 | tee mha_ablation.log
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# git switch --detach 28f360a
+Previous HEAD position was 9bb1cc1 Use only the query-lane MHA kernel
+HEAD is now at 28f360a Measure buffer versions and the two-owner merge
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# set -o pipefail
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# python bench_ablation.py --rounds 5 2>&1 | tee mha_ablation.log
+[ablation] baseline q=4096 kv=4096
+2026-12-04 11:44:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:44:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] baseline q=4096 kv=4096 current=33.882 us control=54.665 us speedup=1.6134x rel=0.00240588
+[ablation] score-layout q=7168 kv=7168
+2026-12-04 11:44:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:44:30  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] score-layout q=7168 kv=7168 current=80.940 us control=84.303 us speedup=1.0415x rel=2.96898e-07
+[ablation] q-resident q=7168 kv=7168
+2026-12-04 11:44:37  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:44:37  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:44:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] q-resident q=7168 kv=7168 current=81.206 us control=87.454 us speedup=1.0769x rel=0
+[ablation] four-chains q=7168 kv=7168
+2026-12-04 11:44:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:44:46  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:44:48  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] four-chains q=7168 kv=7168 current=81.524 us control=83.727 us speedup=1.0270x rel=2.96898e-07
+[ablation] scale-after-max q=7168 kv=7168
+2026-12-04 11:44:55  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:44:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:44:58  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] scale-after-max q=7168 kv=7168 current=80.328 us control=81.167 us speedup=1.0104x rel=0
+[ablation] compact-nz q=7168 kv=7168
+2026-12-04 11:45:04  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:45:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:45:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] compact-nz q=7168 kv=7168 current=81.459 us control=108.947 us speedup=1.3375x rel=0
+[ablation] unit-flags q=7168 kv=7168
+2026-12-04 11:45:13  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:45:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:45:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] unit-flags q=7168 kv=7168 current=80.803 us control=80.674 us speedup=0.9984x rel=0
+[ablation] two-stages q=7168 kv=7168
+2026-12-04 11:45:22  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:45:22  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:45:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] two-stages q=7168 kv=7168 current=81.331 us control=105.583 us speedup=1.2982x rel=0
+[ablation] buffer-versions q=7168 kv=7168
+2026-12-04 11:45:31  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:45:31  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:45:34  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] buffer-versions q=7168 kv=7168 current=80.706 us control=103.642 us speedup=1.2842x rel=0
+[ablation] balanced q=4096 kv=4096
+2026-12-04 11:45:40  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'partial' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:45:40  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:45:40  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-04 11:45:43  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[result] balanced q=4096 kv=4096 current=33.808 us control=50.861 us speedup=1.5044x rel=0.00240588
+[ablation] direct-dispatch q=7168 kv=7168
+[11:45:52] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[11:45:52] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[11:45:52] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[11:45:52] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[11:45:52] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[11:45:52] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[11:45:52] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+2026-12-04 11:45:49  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:45:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `partial` with `out_idx=None`
+2026-12-04 11:45:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `partial`
+2026-12-04 11:45:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `merge` with `out_idx=None`
+2026-12-04 11:45:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `merge`
+[result] direct-dispatch q=7168 kv=7168 current=80.207 us control=84.173 us speedup=1.0494x rel=0
+[ablation] fixed-slots q=32768 kv=32768
+[11:46:05] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[11:46:05] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[11:46:05] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[11:46:05] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[11:46:05] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[11:46:05] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[11:46:05] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+2026-12-04 11:46:03  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `partial` with `out_idx=None`
+2026-12-04 11:46:08  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `partial`
+2026-12-04 11:46:09  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[result] fixed-slots q=32768 kv=32768 current=1519.402 us control=1515.307 us speedup=0.9973x rel=0
+[ablation] two-owner-merge q=32768 kv=32768
+2026-12-04 11:46:15  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'partial' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:46:15  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:46:15  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'partial' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-04 11:46:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `merge` with `out_idx=None`
+2026-12-04 11:46:17  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `merge`
+Traceback (most recent call last):
+  File "/home/z30086261/Q4-MHA/bench_ablation.py", line 229, in <module>
+    main()
+  File "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z30086261/Q4-MHA/bench_ablation.py", line 217, in main
+    assert relative < 0.05, f"{name}: control and current disagree, rel={relative}"
+           ^^^^^^^^^^^^^^^
+AssertionError: two-owner-merge: control and current disagree, rel=0.45363047641676824
+[ERROR] 2026-12-04-11:46:19 (PID:2702105, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
