@@ -1,7 +1,7 @@
 git fetch origin main
-git switch --detach c30a4e2
+git switch --detach e2dd2f2
 set -o pipefail
 
-ASCEND_RT_VISIBLE_DEVICES=3 MHA_IMPL=meniscate \
+ASCEND_RT_VISIBLE_DEVICES=3 MHA_IMPL=fork-kqt-two-stages \
   PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
-  bash bench_ascendc.sh 2>&1 | tee bench_meniscate_all.log
+  bash bench_ascendc.sh 2>&1 | tee bench_kqt_two_stages_all.log
