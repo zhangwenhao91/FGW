@@ -1,11 +1,338 @@
-cd /home/z30086261/Q4-MHA
-git fetch origin main
-git switch --detach be269da
-set -o pipefail
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128] 
+[baseline] mha_fa_sta_q128-k128: q_len=128, kv_len=128, heads=1, D=128 (static compile)
+2026-12-05 10:49:19  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q128-k128: vs KQt rel=0
+[speedup] KQt static direct vs KQt: 1.0221x
+[paired] q128-k128: KQt static direct 3.969 us | KQt 4.057 us | KQt static direct / KQt 0.9784x
+  round 1/5: tilelang 3.923 us | flash_attn 6.628 us | ratio 1.69x
+  round 2/5: tilelang 4.134 us | flash_attn 6.673 us | ratio 1.61x
+  round 3/5: tilelang 3.932 us | flash_attn 6.646 us | ratio 1.69x
+  round 4/5: tilelang 4.094 us | flash_attn 6.678 us | ratio 1.63x
+  round 5/5: tilelang 3.944 us | flash_attn 6.678 us | ratio 1.69x
+[perf][tilelang]   mha_fa_sta_q128-k128: 3.944 us
+[perf][flash_attn] mha_fa_sta_q128-k128: 6.673 us
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.69x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] 
+[baseline] mha_fa_sta_q1024-k1024: q_len=1024, kv_len=1024, heads=1, D=128 (static compile)
+2026-12-05 10:49:32  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q1024-k1024: vs KQt rel=0
+[speedup] KQt static direct vs KQt: 1.0060x
+[paired] q1024-k1024: KQt static direct 9.450 us | KQt 9.507 us | KQt static direct / KQt 0.9940x
+  round 1/5: tilelang 9.452 us | flash_attn 14.031 us | ratio 1.48x
+  round 2/5: tilelang 9.484 us | flash_attn 13.393 us | ratio 1.41x
+  round 3/5: tilelang 9.564 us | flash_attn 13.477 us | ratio 1.41x
+  round 4/5: tilelang 9.421 us | flash_attn 14.083 us | ratio 1.49x
+  round 5/5: tilelang 9.578 us | flash_attn 13.901 us | ratio 1.45x
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 9.484 us
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 13.901 us
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.47x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] 
+[baseline] mha_fa_sta_q4096-k4096: q_len=4096, kv_len=4096, heads=1, D=128 (static compile)
+2026-12-05 10:49:44  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:49:44  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4096-k4096: vs KQt rel=0
+[speedup] KQt static direct vs KQt: 0.9972x
+[paired] q4096-k4096: KQt static direct 35.417 us | KQt 35.316 us | KQt static direct / KQt 1.0028x
+  round 1/5: tilelang 35.519 us | flash_attn 42.784 us | ratio 1.20x
+  round 2/5: tilelang 35.496 us | flash_attn 42.304 us | ratio 1.19x
+  round 3/5: tilelang 35.805 us | flash_attn 42.272 us | ratio 1.18x
+  round 4/5: tilelang 35.738 us | flash_attn 42.233 us | ratio 1.18x
+  round 5/5: tilelang 35.246 us | flash_attn 42.654 us | ratio 1.21x
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 35.519 us
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 42.304 us
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 1.19x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+[accuracy] q7168-k7168: vs KQt rel=0
+[speedup] KQt static direct vs KQt: 1.0328x
+[paired] q7168-k7168: KQt static direct 84.279 us | KQt 87.044 us | KQt static direct / KQt 0.9682x
+  round 1/5: tilelang 84.418 us | flash_attn 82.359 us | ratio 0.98x
+  round 2/5: tilelang 84.498 us | flash_attn 82.397 us | ratio 0.98x
+  round 3/5: tilelang 84.493 us | flash_attn 83.120 us | ratio 0.98x
+  round 4/5: tilelang 84.448 us | flash_attn 82.660 us | ratio 0.98x
+  round 5/5: tilelang 85.042 us | flash_attn 82.762 us | ratio 0.97x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 84.493 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.660 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.98x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] 
+[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
+2026-12-05 10:50:08  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:50:08  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4097-k4096: vs KQt rel=0
+[speedup] KQt static direct vs KQt: 0.9928x
+[paired] q4097-k4096: KQt static direct 38.830 us | KQt 38.551 us | KQt static direct / KQt 1.0072x
+  round 1/5: tilelang 38.396 us | flash_attn 42.407 us | ratio 1.10x
+  round 2/5: tilelang 38.558 us | flash_attn 42.958 us | ratio 1.11x
+  round 3/5: tilelang 38.288 us | flash_attn 42.714 us | ratio 1.12x
+  round 4/5: tilelang 38.592 us | flash_attn 43.085 us | ratio 1.12x
+  round 5/5: tilelang 38.964 us | flash_attn 42.671 us | ratio 1.10x
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 38.558 us
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 42.714 us
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 1.11x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q8192-k16384] 
+[baseline] mha_fa_sta_q8192-k16384: q_len=8192, kv_len=16384, heads=1, D=128 (static compile)
+2026-12-05 10:50:21  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:50:21  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q8192-k16384: vs KQt rel=0
+[speedup] KQt static direct vs KQt: 1.0007x
+[paired] q8192-k16384: KQt static direct 218.016 us | KQt 218.162 us | KQt static direct / KQt 0.9993x
+  round 1/5: tilelang 217.874 us | flash_attn 209.497 us | ratio 0.96x
+  round 2/5: tilelang 218.135 us | flash_attn 208.960 us | ratio 0.96x
+  round 3/5: tilelang 217.816 us | flash_attn 209.478 us | ratio 0.96x
+  round 4/5: tilelang 218.132 us | flash_attn 209.567 us | ratio 0.96x
+  round 5/5: tilelang 217.972 us | flash_attn 208.250 us | ratio 0.96x
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 217.972 us
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 209.478 us
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.96x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+2026-12-05 10:50:34  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:50:34  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q32768-k32768: vs KQt rel=0
+[speedup] KQt static direct vs KQt: 0.9997x
+[paired] q32768-k32768: KQt static direct 1660.170 us | KQt 1659.699 us | KQt static direct / KQt 1.0003x
+  round 1/5: tilelang 1659.996 us | flash_attn 1545.314 us | ratio 0.93x
+  round 2/5: tilelang 1659.980 us | flash_attn 1546.240 us | ratio 0.93x
+  round 3/5: tilelang 1659.763 us | flash_attn 1542.106 us | ratio 0.93x
+  round 4/5: tilelang 1659.624 us | flash_attn 1539.637 us | ratio 0.93x
+  round 5/5: tilelang 1659.261 us | flash_attn 1543.616 us | ratio 0.93x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1659.763 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1543.616 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.93x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+2026-12-05 10:50:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:50:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q65536-k65536: vs KQt rel=0
+[speedup] KQt static direct vs KQt: 1.0000x
+[paired] q65536-k65536: KQt static direct 6592.260 us | KQt 6592.355 us | KQt static direct / KQt 1.0000x
+  round 1/5: tilelang 6591.696 us | flash_attn 6103.463 us | ratio 0.93x
+  round 2/5: tilelang 6591.702 us | flash_attn 6103.643 us | ratio 0.93x
+  round 3/5: tilelang 6591.070 us | flash_attn 6101.878 us | ratio 0.93x
+  round 4/5: tilelang 6591.589 us | flash_attn 6102.821 us | ratio 0.93x
+  round 5/5: tilelang 6592.616 us | flash_attn 6106.525 us | ratio 0.93x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 6591.696 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6103.463 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.93x (flash_attn faster)
+PASSED
 
-export ASCEND_RT_VISIBLE_DEVICES=3
-export PERF_ROUNDS=5 PERF_ASSERT_FASTER=0
 
-for impl in fork-kqt-static-direct fork-kqt-short-kv fork-kqt-fixed-slots; do
-  MHA_IMPL="$impl" bash bench_ascendc.sh 2>&1 | tee "bench_${impl}_all.log"
-done
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128] 
+[baseline] mha_fa_sta_q128-k128: q_len=128, kv_len=128, heads=1, D=128 (static compile)
+2026-12-05 10:51:18  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q128-k128: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 1.0294x
+[paired] q128-k128: KQt short KV direct 3.977 us | KQt 4.094 us | KQt short KV direct / KQt 0.9715x
+  round 1/5: tilelang 3.941 us | flash_attn 6.620 us | ratio 1.68x
+  round 2/5: tilelang 4.134 us | flash_attn 6.681 us | ratio 1.62x
+  round 3/5: tilelang 4.170 us | flash_attn 6.702 us | ratio 1.61x
+  round 4/5: tilelang 4.042 us | flash_attn 6.697 us | ratio 1.66x
+  round 5/5: tilelang 4.029 us | flash_attn 6.626 us | ratio 1.64x
+[perf][tilelang]   mha_fa_sta_q128-k128: 4.042 us
+[perf][flash_attn] mha_fa_sta_q128-k128: 6.681 us
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.65x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] 
+[baseline] mha_fa_sta_q1024-k1024: q_len=1024, kv_len=1024, heads=1, D=128 (static compile)
+2026-12-05 10:51:31  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q1024-k1024: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 1.0011x
+[paired] q1024-k1024: KQt short KV direct 9.485 us | KQt 9.496 us | KQt short KV direct / KQt 0.9989x
+  round 1/5: tilelang 9.390 us | flash_attn 14.259 us | ratio 1.52x
+  round 2/5: tilelang 9.461 us | flash_attn 13.829 us | ratio 1.46x
+  round 3/5: tilelang 9.555 us | flash_attn 13.422 us | ratio 1.40x
+  round 4/5: tilelang 9.491 us | flash_attn 13.753 us | ratio 1.45x
+  round 5/5: tilelang 9.496 us | flash_attn 13.854 us | ratio 1.46x
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 9.491 us
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 13.829 us
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.46x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] 
+[baseline] mha_fa_sta_q4096-k4096: q_len=4096, kv_len=4096, heads=1, D=128 (static compile)
+2026-12-05 10:51:43  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:51:43  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4096-k4096: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 0.9998x
+[paired] q4096-k4096: KQt short KV direct 35.564 us | KQt 35.557 us | KQt short KV direct / KQt 1.0002x
+  round 1/5: tilelang 35.612 us | flash_attn 42.360 us | ratio 1.19x
+  round 2/5: tilelang 35.481 us | flash_attn 42.536 us | ratio 1.20x
+  round 3/5: tilelang 35.831 us | flash_attn 42.666 us | ratio 1.19x
+  round 4/5: tilelang 35.348 us | flash_attn 42.504 us | ratio 1.20x
+  round 5/5: tilelang 35.684 us | flash_attn 42.248 us | ratio 1.18x
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 35.612 us
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 42.504 us
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 1.19x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+2026-12-05 10:51:55  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q7168-k7168: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 1.0016x
+[paired] q7168-k7168: KQt short KV direct 87.005 us | KQt 87.144 us | KQt short KV direct / KQt 0.9984x
+  round 1/5: tilelang 86.836 us | flash_attn 82.280 us | ratio 0.95x
+  round 2/5: tilelang 87.159 us | flash_attn 83.303 us | ratio 0.96x
+  round 3/5: tilelang 87.314 us | flash_attn 84.022 us | ratio 0.96x
+  round 4/5: tilelang 87.148 us | flash_attn 82.243 us | ratio 0.94x
+  round 5/5: tilelang 86.721 us | flash_attn 82.692 us | ratio 0.95x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 87.148 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.692 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.95x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] 
+[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
+2026-12-05 10:52:08  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:52:08  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4097-k4096: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 0.9953x
+[paired] q4097-k4096: KQt short KV direct 38.634 us | KQt 38.452 us | KQt short KV direct / KQt 1.0047x
+  round 1/5: tilelang 38.247 us | flash_attn 42.300 us | ratio 1.11x
+  round 2/5: tilelang 38.407 us | flash_attn 42.579 us | ratio 1.11x
+  round 3/5: tilelang 38.509 us | flash_attn 42.980 us | ratio 1.12x
+  round 4/5: tilelang 38.316 us | flash_attn 42.962 us | ratio 1.12x
+  round 5/5: tilelang 38.929 us | flash_attn 42.906 us | ratio 1.10x
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 38.407 us
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 42.906 us
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 1.12x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q8192-k16384] 
+[baseline] mha_fa_sta_q8192-k16384: q_len=8192, kv_len=16384, heads=1, D=128 (static compile)
+2026-12-05 10:52:21  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:52:21  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q8192-k16384: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 0.9994x
+[paired] q8192-k16384: KQt short KV direct 218.260 us | KQt 218.136 us | KQt short KV direct / KQt 1.0006x
+  round 1/5: tilelang 218.041 us | flash_attn 208.263 us | ratio 0.96x
+  round 2/5: tilelang 218.478 us | flash_attn 208.348 us | ratio 0.95x
+  round 3/5: tilelang 218.318 us | flash_attn 209.064 us | ratio 0.96x
+  round 4/5: tilelang 218.439 us | flash_attn 209.184 us | ratio 0.96x
+  round 5/5: tilelang 218.277 us | flash_attn 208.608 us | ratio 0.96x
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 218.318 us
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 208.608 us
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.96x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+2026-12-05 10:52:33  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:52:33  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q32768-k32768: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 0.9997x
+[paired] q32768-k32768: KQt short KV direct 1661.010 us | KQt 1660.494 us | KQt short KV direct / KQt 1.0003x
+  round 1/5: tilelang 1661.098 us | flash_attn 1544.019 us | ratio 0.93x
+  round 2/5: tilelang 1661.431 us | flash_attn 1544.887 us | ratio 0.93x
+  round 3/5: tilelang 1660.589 us | flash_attn 1544.268 us | ratio 0.93x
+  round 4/5: tilelang 1660.498 us | flash_attn 1544.150 us | ratio 0.93x
+  round 5/5: tilelang 1660.059 us | flash_attn 1544.015 us | ratio 0.93x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1660.589 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1544.150 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.93x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+2026-12-05 10:52:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:52:46  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q65536-k65536: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 1.0001x
+[paired] q65536-k65536: KQt short KV direct 6587.357 us | KQt 6588.047 us | KQt short KV direct / KQt 0.9999x
+  round 1/5: tilelang 6589.158 us | flash_attn 6078.992 us | ratio 0.92x
+  round 2/5: tilelang 6588.650 us | flash_attn 6080.355 us | ratio 0.92x
+  round 3/5: tilelang 6587.177 us | flash_attn 6100.857 us | ratio 0.93x
+  round 4/5: tilelang 6589.333 us | flash_attn 6097.604 us | ratio 0.93x
+  round 5/5: tilelang 6587.694 us | flash_attn 6085.915 us | ratio 0.92x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 6588.650 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6085.915 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.92x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k128] 
+[baseline] mha_fa_dyn_q4097-k128: q_len=4097, kv_len=128, heads=1, D=128 (dynamic compile)
+2026-12-05 10:52:59  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:52:59  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4097-k128: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 1.1593x
+[paired] q4097-k128: KQt short KV direct 9.310 us | KQt 10.792 us | KQt short KV direct / KQt 0.8626x
+  round 1/5: tilelang 9.521 us | flash_attn 11.119 us | ratio 1.17x
+  round 2/5: tilelang 9.110 us | flash_attn 11.272 us | ratio 1.24x
+  round 3/5: tilelang 9.328 us | flash_attn 10.709 us | ratio 1.15x
+  round 4/5: tilelang 9.290 us | flash_attn 10.632 us | ratio 1.14x
+  round 5/5: tilelang 9.205 us | flash_attn 11.094 us | ratio 1.21x
+[perf][tilelang]   mha_fa_dyn_q4097-k128: 9.290 us
+[perf][flash_attn] mha_fa_dyn_q4097-k128: 11.094 us
+[perf][compare]    mha_fa_dyn_q4097-k128: flash_attn / tilelang = 1.19x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k256] 
+[baseline] mha_fa_dyn_q4097-k256: q_len=4097, kv_len=256, heads=1, D=128 (dynamic compile)
+2026-12-05 10:53:11  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:53:12  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:53:12  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4097-k256: vs KQt rel=0.00251476
+[speedup] KQt short KV direct vs KQt: 1.1392x
+[paired] q4097-k256: KQt short KV direct 10.599 us | KQt 12.075 us | KQt short KV direct / KQt 0.8778x
+  round 1/5: tilelang 10.430 us | flash_attn 11.511 us | ratio 1.10x
+  round 2/5: tilelang 10.682 us | flash_attn 11.260 us | ratio 1.05x
+  round 3/5: tilelang 10.290 us | flash_attn 11.123 us | ratio 1.08x
+  round 4/5: tilelang 10.583 us | flash_attn 11.703 us | ratio 1.11x
+  round 5/5: tilelang 10.337 us | flash_attn 11.755 us | ratio 1.14x
+[perf][tilelang]   mha_fa_dyn_q4097-k256: 10.430 us
+[perf][flash_attn] mha_fa_dyn_q4097-k256: 11.511 us
+[perf][compare]    mha_fa_dyn_q4097-k256: flash_attn / tilelang = 1.10x (tilelang faster)
+PASSED
+
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128] 
+[baseline] mha_fa_sta_q128-k128: q_len=128, kv_len=128, heads=1, D=128 (static compile)
+2026-12-05 10:53:40  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q128-k128: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 1.0383x
+[paired] q128-k128: KQt fixed slots 3.979 us | KQt 4.132 us | KQt fixed slots / KQt 0.9631x
+  round 1/5: tilelang 3.955 us | flash_attn 6.595 us | ratio 1.67x
+  round 2/5: tilelang 4.103 us | flash_attn 6.662 us | ratio 1.62x
+  round 3/5: tilelang 3.968 us | flash_attn 6.656 us | ratio 1.68x
+  round 4/5: tilelang 4.180 us | flash_attn 6.647 us | ratio 1.59x
+  round 5/5: tilelang 4.035 us | flash_attn 6.651 us | ratio 1.65x
+[perf][tilelang]   mha_fa_sta_q128-k128: 4.035 us
+[perf][flash_attn] mha_fa_sta_q128-k128: 6.651 us
+[perf][compare]    mha_fa_sta_q128-k128: flash_attn / tilelang = 1.65x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] 
+[baseline] mha_fa_sta_q1024-k1024: q_len=1024, kv_len=1024, heads=1, D=128 (static compile)
+2026-12-05 10:53:53  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q1024-k1024: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 1.0095x
+[paired] q1024-k1024: KQt fixed slots 9.431 us | KQt 9.521 us | KQt fixed slots / KQt 0.9905x
+  round 1/5: tilelang 9.392 us | flash_attn 13.926 us | ratio 1.48x
+  round 2/5: tilelang 9.473 us | flash_attn 13.604 us | ratio 1.44x
+  round 3/5: tilelang 9.540 us | flash_attn 13.785 us | ratio 1.44x
+  round 4/5: tilelang 9.429 us | flash_attn 13.873 us | ratio 1.47x
+  round 5/5: tilelang 9.794 us | flash_attn 13.888 us | ratio 1.42x
+[perf][tilelang]   mha_fa_sta_q1024-k1024: 9.473 us
+[perf][flash_attn] mha_fa_sta_q1024-k1024: 13.873 us
+[perf][compare]    mha_fa_sta_q1024-k1024: flash_attn / tilelang = 1.46x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] [10:54:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[10:54:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[10:54:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[10:54:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[10:54:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_sta_q4096-k4096: q_len=4096, kv_len=4096, heads=1, D=128 (static compile)
+2026-12-05 10:54:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-05 10:54:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-05 10:54:14  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4096-k4096: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 1.0017x
+[paired] q4096-k4096: KQt fixed slots 35.517 us | KQt 35.579 us | KQt fixed slots / KQt 0.9983x
+  round 1/5: tilelang 35.454 us | flash_attn 42.185 us | ratio 1.19x
+  round 2/5: tilelang 35.174 us | flash_attn 41.674 us | ratio 1.18x
+  round 3/5: tilelang 35.769 us | flash_attn 42.154 us | ratio 1.18x
+  round 4/5: tilelang 35.703 us | flash_attn 42.537 us | ratio 1.19x
+  round 5/5: tilelang 35.403 us | flash_attn 42.445 us | ratio 1.20x
+[perf][tilelang]   mha_fa_sta_q4096-k4096: 35.454 us
+[perf][flash_attn] mha_fa_sta_q4096-k4096: 42.185 us
+[perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 1.19x (tilelang faster)
+PASSED
