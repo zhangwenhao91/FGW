@@ -336,3 +336,92 @@ mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] [10
 [perf][flash_attn] mha_fa_sta_q4096-k4096: 42.185 us
 [perf][compare]    mha_fa_sta_q4096-k4096: flash_attn / tilelang = 1.19x (tilelang faster)
 PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+2026-12-05 10:54:26  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q7168-k7168: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 0.9997x
+[paired] q7168-k7168: KQt fixed slots 87.000 us | KQt 86.974 us | KQt fixed slots / KQt 1.0003x
+  round 1/5: tilelang 86.736 us | flash_attn 82.431 us | ratio 0.95x
+  round 2/5: tilelang 87.224 us | flash_attn 82.697 us | ratio 0.95x
+  round 3/5: tilelang 86.585 us | flash_attn 82.620 us | ratio 0.95x
+  round 4/5: tilelang 86.938 us | flash_attn 82.616 us | ratio 0.95x
+  round 5/5: tilelang 86.776 us | flash_attn 82.949 us | ratio 0.96x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 86.776 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.620 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.95x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] [10:54:49] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[10:54:49] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[10:54:49] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[10:54:49] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[10:54:49] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
+2026-12-05 10:54:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-05 10:55:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-05 10:55:08  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4097-k4096: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 1.0003x
+[paired] q4097-k4096: KQt fixed slots 38.443 us | KQt 38.455 us | KQt fixed slots / KQt 0.9997x
+  round 1/5: tilelang 38.303 us | flash_attn 42.785 us | ratio 1.12x
+  round 2/5: tilelang 38.225 us | flash_attn 43.000 us | ratio 1.12x
+  round 3/5: tilelang 38.047 us | flash_attn 42.249 us | ratio 1.11x
+  round 4/5: tilelang 38.364 us | flash_attn 42.983 us | ratio 1.12x
+  round 5/5: tilelang 38.742 us | flash_attn 42.675 us | ratio 1.10x
+[perf][tilelang]   mha_fa_dyn_q4097-k4096: 38.303 us
+[perf][flash_attn] mha_fa_dyn_q4097-k4096: 42.785 us
+[perf][compare]    mha_fa_dyn_q4097-k4096: flash_attn / tilelang = 1.12x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q8192-k16384] [10:55:23] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[10:55:23] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[10:55:23] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[10:55:23] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[10:55:23] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_sta_q8192-k16384: q_len=8192, kv_len=16384, heads=1, D=128 (static compile)
+2026-12-05 10:55:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-05 10:55:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-05 10:55:28  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q8192-k16384: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 1.0050x
+[paired] q8192-k16384: KQt fixed slots 217.097 us | KQt 218.181 us | KQt fixed slots / KQt 0.9950x
+  round 1/5: tilelang 217.033 us | flash_attn 209.166 us | ratio 0.96x
+  round 2/5: tilelang 216.896 us | flash_attn 209.220 us | ratio 0.96x
+  round 3/5: tilelang 217.326 us | flash_attn 209.328 us | ratio 0.96x
+  round 4/5: tilelang 217.476 us | flash_attn 209.433 us | ratio 0.96x
+  round 5/5: tilelang 217.280 us | flash_attn 209.663 us | ratio 0.96x
+[perf][tilelang]   mha_fa_sta_q8192-k16384: 217.280 us
+[perf][flash_attn] mha_fa_sta_q8192-k16384: 209.328 us
+[perf][compare]    mha_fa_sta_q8192-k16384: flash_attn / tilelang = 0.96x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] 
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+2026-12-05 10:55:41  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q32768-k32768: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 0.9996x
+[paired] q32768-k32768: KQt fixed slots 1660.254 us | KQt 1659.611 us | KQt fixed slots / KQt 1.0004x
+  round 1/5: tilelang 1660.532 us | flash_attn 1545.438 us | ratio 0.93x
+  round 2/5: tilelang 1659.950 us | flash_attn 1544.693 us | ratio 0.93x
+  round 3/5: tilelang 1659.147 us | flash_attn 1540.865 us | ratio 0.93x
+  round 4/5: tilelang 1659.487 us | flash_attn 1541.171 us | ratio 0.93x
+  round 5/5: tilelang 1659.622 us | flash_attn 1541.371 us | ratio 0.93x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1659.622 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1541.371 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.93x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] 
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+2026-12-05 10:55:54  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q65536-k65536: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 1.0011x
+[paired] q65536-k65536: KQt fixed slots 6585.300 us | KQt 6592.812 us | KQt fixed slots / KQt 0.9989x
+  round 1/5: tilelang 6585.776 us | flash_attn 6106.745 us | ratio 0.93x
+  round 2/5: tilelang 6585.665 us | flash_attn 6109.520 us | ratio 0.93x
+  round 3/5: tilelang 6584.970 us | flash_attn 6110.237 us | ratio 0.93x
+  round 4/5: tilelang 6584.475 us | flash_attn 6109.534 us | ratio 0.93x
+  round 5/5: tilelang 6584.545 us | flash_attn 6102.129 us | ratio 0.93x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 6584.970 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6109.520 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.93x (flash_attn faster)
+PASSED
