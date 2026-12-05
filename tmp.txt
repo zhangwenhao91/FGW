@@ -1,13 +1,214 @@
-git fetch origin main
-git switch --detach be269da
-set -o pipefail
-export ASCEND_RT_VISIBLE_DEVICES=3 PERF_ROUNDS=5 PERF_ASSERT_FASTER=0
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# MHA_IMPL=fork-kqt-static-direct bash bench_ascendc.sh \
+>   -k q7168 2>&1 | tee bench_kqt_static_direct.log
+From https://gitcode.com/leonardzzZ/tilelang-op-tests
+ * branch            896bb5f9502c9b73ee95ab626ae28eba057b6b3d -> FETCH_HEAD
+MHA implementation: fork-kqt-static-direct (6c650018d687fd154cc062fd7748629ade7b5036)
+MHA control: e6043b56143d7f838636c1144bb3f8018976ff12
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/tmp.HffN5MfTqW
+configfile: pytest.ini
+plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
+collecting ... collected 8 items / 7 deselected / 1 selected
 
-MHA_IMPL=fork-kqt-static-direct bash bench_ascendc.sh \
-  -k q7168 2>&1 | tee bench_kqt_static_direct.log
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
+[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
+2026-12-05 10:37:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-05 10:37:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[accuracy] q7168-k7168: vs KQt rel=0
+[speedup] KQt static direct vs KQt: 1.0253x
+[paired] q7168-k7168: KQt static direct 84.518 us | KQt 86.655 us | KQt static direct / KQt 0.9753x
+  round 1/5: tilelang 84.399 us | flash_attn 82.602 us | ratio 0.98x
+  round 2/5: tilelang 84.334 us | flash_attn 83.207 us | ratio 0.99x
+  round 3/5: tilelang 84.824 us | flash_attn 82.958 us | ratio 0.98x
+  round 4/5: tilelang 83.586 us | flash_attn 82.056 us | ratio 0.98x
+  round 5/5: tilelang 84.038 us | flash_attn 82.663 us | ratio 0.98x
+[perf][tilelang]   mha_fa_sta_q7168-k7168: 84.334 us
+[perf][flash_attn] mha_fa_sta_q7168-k7168: 82.663 us
+[perf][compare]    mha_fa_sta_q7168-k7168: flash_attn / tilelang = 0.98x (flash_attn faster)
+PASSED
 
-MHA_IMPL=fork-kqt-short-kv bash bench_ascendc.sh \
-  -k 'q4097 and (k128 or k256)' 2>&1 | tee bench_kqt_short_kv.log
+=============================== warnings summary ===============================
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
 
-MHA_IMPL=fork-kqt-fixed-slots bash bench_ascendc.sh \
-  -k 'q32768 or q65536' 2>&1 | tee bench_kqt_fixed_slots.log
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+
+mha/test_mha_baseline.py: 14 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 1 passed, 7 deselected, 25 warnings in 18.34s =================
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# MHA_IMPL=fork-kqt-short-kv bash bench_ascendc.sh \
+>   -k 'q4097 and (k128 or k256)' 2>&1 | tee bench_kqt_short_kv.log
+From https://gitcode.com/leonardzzZ/tilelang-op-tests
+ * branch            896bb5f9502c9b73ee95ab626ae28eba057b6b3d -> FETCH_HEAD
+MHA implementation: fork-kqt-short-kv (dc252a40ec0bbb5aa215db004da3c60ab1e65170)
+MHA control: e6043b56143d7f838636c1144bb3f8018976ff12
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/tmp.zhTFquZkHc
+configfile: pytest.ini
+plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
+collecting ... collected 10 items / 8 deselected / 2 selected
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k128] 
+[baseline] mha_fa_dyn_q4097-k128: q_len=4097, kv_len=128, heads=1, D=128 (dynamic compile)
+2026-12-05 10:38:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-05 10:38:32  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[accuracy] q4097-k128: vs KQt rel=0
+[speedup] KQt short KV direct vs KQt: 1.1571x
+[paired] q4097-k128: KQt short KV direct 9.328 us | KQt 10.793 us | KQt short KV direct / KQt 0.8643x
+  round 1/5: tilelang 9.729 us | flash_attn 11.056 us | ratio 1.14x
+  round 2/5: tilelang 9.394 us | flash_attn 11.168 us | ratio 1.19x
+  round 3/5: tilelang 9.464 us | flash_attn 10.646 us | ratio 1.12x
+  round 4/5: tilelang 9.410 us | flash_attn 10.640 us | ratio 1.13x
+  round 5/5: tilelang 9.223 us | flash_attn 11.378 us | ratio 1.23x
+[perf][tilelang]   mha_fa_dyn_q4097-k128: 9.410 us
+[perf][flash_attn] mha_fa_dyn_q4097-k128: 11.056 us
+[perf][compare]    mha_fa_dyn_q4097-k128: flash_attn / tilelang = 1.17x (tilelang faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k256] 
+[baseline] mha_fa_dyn_q4097-k256: q_len=4097, kv_len=256, heads=1, D=128 (dynamic compile)
+2026-12-05 10:38:45  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:38:45  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main_with_lse' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+2026-12-05 10:38:45  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q4097-k256: vs KQt rel=0.00251476
+[speedup] KQt short KV direct vs KQt: 1.1367x
+[paired] q4097-k256: KQt short KV direct 10.508 us | KQt 11.945 us | KQt short KV direct / KQt 0.8797x
+  round 1/5: tilelang 10.741 us | flash_attn 11.125 us | ratio 1.04x
+  round 2/5: tilelang 10.510 us | flash_attn 11.983 us | ratio 1.14x
+  round 3/5: tilelang 10.551 us | flash_attn 11.481 us | ratio 1.09x
+  round 4/5: tilelang 10.306 us | flash_attn 11.198 us | ratio 1.09x
+  round 5/5: tilelang 10.603 us | flash_attn 11.869 us | ratio 1.12x
+[perf][tilelang]   mha_fa_dyn_q4097-k256: 10.551 us
+[perf][flash_attn] mha_fa_dyn_q4097-k256: 11.481 us
+[perf][compare]    mha_fa_dyn_q4097-k256: flash_attn / tilelang = 1.09x (tilelang faster)
+PASSED
+
+=============================== warnings summary ===============================
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k128]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+
+mha/test_mha_baseline.py: 14 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+mha/test_mha_baseline.py: 26 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 2 passed, 8 deselected, 43 warnings in 30.84s =================
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# MHA_IMPL=fork-kqt-fixed-slots bash bench_ascendc.sh \
+>   -k 'q32768 or q65536' 2>&1 | tee bench_kqt_fixed_slots.log
+From https://gitcode.com/leonardzzZ/tilelang-op-tests
+ * branch            896bb5f9502c9b73ee95ab626ae28eba057b6b3d -> FETCH_HEAD
+MHA implementation: fork-kqt-fixed-slots (36e3fbca5aa115fd1448a78874447d6807dfc8b3)
+MHA control: e6043b56143d7f838636c1144bb3f8018976ff12
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/tmp.dYifYR5OTc
+configfile: pytest.ini
+plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
+collecting ... collected 8 items / 6 deselected / 2 selected
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768] [10:41:48] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[10:41:48] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[10:41:48] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[10:41:48] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[10:41:48] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_sta_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (static compile)
+2026-12-05 10:41:46  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-05 10:41:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-05 10:41:53  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q32768-k32768: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 0.9999x
+[paired] q32768-k32768: KQt fixed slots 1660.772 us | KQt 1660.630 us | KQt fixed slots / KQt 1.0001x
+  round 1/5: tilelang 1661.107 us | flash_attn 1544.322 us | ratio 0.93x
+  round 2/5: tilelang 1660.595 us | flash_attn 1543.896 us | ratio 0.93x
+  round 3/5: tilelang 1661.136 us | flash_attn 1543.274 us | ratio 0.93x
+  round 4/5: tilelang 1660.784 us | flash_attn 1543.825 us | ratio 0.93x
+  round 5/5: tilelang 1660.088 us | flash_attn 1543.048 us | ratio 0.93x
+[perf][tilelang]   mha_fa_sta_q32768-k32768: 1660.784 us
+[perf][flash_attn] mha_fa_sta_q32768-k32768: 1543.825 us
+[perf][compare]    mha_fa_sta_q32768-k32768: flash_attn / tilelang = 0.93x (flash_attn faster)
+PASSED
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q65536-k65536] [10:42:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
+[10:42:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
+[10:42:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[10:42:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
+[10:42:09] /home/z30086261/Q4/third_party/tilelang-950/src/ascend/transform/prepare_multi_buffer.cc:535: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+
+[baseline] mha_fa_sta_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (static compile)
+2026-12-05 10:42:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
+2026-12-05 10:42:14  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main_with_lse`
+2026-12-05 10:42:14  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'merge' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[accuracy] q65536-k65536: vs KQt rel=0
+[speedup] KQt fixed slots vs KQt: 1.0009x
+[paired] q65536-k65536: KQt fixed slots 6582.038 us | KQt 6588.165 us | KQt fixed slots / KQt 0.9991x
+  round 1/5: tilelang 6579.811 us | flash_attn 6110.370 us | ratio 0.93x
+  round 2/5: tilelang 6579.790 us | flash_attn 6110.761 us | ratio 0.93x
+  round 3/5: tilelang 6583.468 us | flash_attn 6078.155 us | ratio 0.92x
+  round 4/5: tilelang 6582.760 us | flash_attn 6079.080 us | ratio 0.92x
+  round 5/5: tilelang 6582.904 us | flash_attn 6107.924 us | ratio 0.93x
+[perf][tilelang]   mha_fa_sta_q65536-k65536: 6582.760 us
+[perf][flash_attn] mha_fa_sta_q65536-k65536: 6107.924 us
+[perf][compare]    mha_fa_sta_q65536-k65536: flash_attn / tilelang = 0.93x (flash_attn faster)
+PASSED
+
+=============================== warnings summary ===============================
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+
+mha/test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q32768-k32768]
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+
+mha/test_mha_baseline.py: 14 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+mha/test_mha_baseline.py: 36 warnings
+  /root/miniconda3/envs/zwh/lib/python3.12/site-packages/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 2 passed, 6 deselected, 53 warnings in 44.30s =================
