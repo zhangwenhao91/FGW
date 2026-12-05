@@ -1,1 +1,7 @@
-https://github.com/Meniscate/tilelang/blob/691e8e0f6a2d177abe48d34bf75b5119b09b63cc/examples/ascend/flash_attention/core.py
+git fetch origin main
+git switch --detach c30a4e2
+set -o pipefail
+
+ASCEND_RT_VISIBLE_DEVICES=3 MHA_IMPL=meniscate \
+  PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
+  bash bench_ascendc.sh 2>&1 | tee bench_meniscate_all.log
