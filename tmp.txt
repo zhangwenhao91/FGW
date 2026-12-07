@@ -1,3 +1,11 @@
-git pull origin main
-python -u bench_pr157.py --shape 65536 65536 \
-  --rounds 1 --mha-repeat 500 --trace-dir trace-64k-500
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# python -u bench_pr157.py --shape 65536 65536 \
+>   --rounds 1 --mha-repeat 500 --trace-dir trace-64k-500
+/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+{"device": "Ascend950PR_9579", "torch": "2.13.0+cpu", "torch_npu": "2.13.0", "tilelang": "0.1.15+cpu.gita7cb753d", "baseline": "cann_ops_transformer", "baseline_module": "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/cann_ops_transformer/ops/__init__.py", "timer": "msprof_detail", "rounds": 1, "tileops_warmup_repeat": [30, 500], "ascendc_warmup_repeat": [2, 5]}
+{"round": 1, "samples_csv": "trace-64k-500/round-01.csv", "launches": 500, "csv_mean_us": 6899.999912, "profiler_mean_us": 6929.343347999999, "mean_us_per_50": [6558.02206, 6886.11374, 6914.62816, 6908.06672, 6920.13318, 7015.01732, 6944.51052, 6931.01686, 6980.66998, 6941.82058]}
+{"q_len": 65536, "kv_len": 65536, "samples_us": {"tileops": [6929.343347999999], "ascendc": [6102.9654]}, "tileops_us": 6929.343347999999, "ascendc_us": 6102.9654, "speedup_ascendc_over_tileops": 0.8807422425909209}
