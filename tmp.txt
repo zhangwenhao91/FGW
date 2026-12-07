@@ -1,30 +1,12 @@
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# git pull
-remote: Enumerating objects: 4, done.
-remote: Counting objects: 100% (4/4), done.
-remote: Compressing objects: 100% (3/3), done.
-remote: Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
-Unpacking objects: 100% (3/3), 1.99 KiB | 1.99 MiB/s, done.
-From https://github.com/zhangwenhao91/Q4-MHA
-   907e700..0bc6f0d  main       -> origin/main
-You are not currently on a branch.
-Please specify which branch you want to merge with.
-See git-pull(1) for details.
+cd /home/z30086261
+git init TileOPs-pr157
+git -C TileOPs-pr157 fetch --depth 1 \
+  https://github.com/yyttt6/TileOPs.git refs/pull/157/head
+git -C TileOPs-pr157 checkout --detach FETCH_HEAD
+git -C TileOPs-pr157 rev-parse --short HEAD
 
-    git pull <remote> <branch>
+python -m pip install --no-deps -e ./TileOPs-pr157
+python -c 'from tileops.attention import DenseMHAFwdOp; print(DenseMHAFwdOp)'
 
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# git pull origin main
-From https://github.com/zhangwenhao91/Q4-MHA
- * branch            main       -> FETCH_HEAD
-Updating 907e700..0bc6f0d
-Fast-forward
- bench_pr157.py | 117 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 117 insertions(+)
- create mode 100644 bench_pr157.py
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# python bench_pr157.py --shape 128 128
-Traceback (most recent call last):
-  File "/home/z30086261/Q4-MHA/bench_pr157.py", line 117, in <module>
-    main()
-  File "/home/z30086261/Q4-MHA/bench_pr157.py", line 42, in main
-    from tileops.attention import DenseMHAFwdOp
-ModuleNotFoundError: No module named 'tileops'
-[ERROR] 2026-12-07-18:56:42 (PID:2128142, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+cd Q4-MHA
+python bench_pr157.py --shape 128 128
