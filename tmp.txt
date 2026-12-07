@@ -1,12 +1,49 @@
-cd /home/z30086261
-git init TileOPs-pr157
-git -C TileOPs-pr157 fetch --depth 1 \
-  https://github.com/yyttt6/TileOPs.git refs/pull/157/head
-git -C TileOPs-pr157 checkout --detach FETCH_HEAD
-git -C TileOPs-pr157 rev-parse --short HEAD
-
-python -m pip install --no-deps -e ./TileOPs-pr157
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# cd /home/z30086261
+ --no-deps -e ./TileOPs-pr157
 python -c 'from tileops.attention import DenseMHAFwdOp; print(DenseMHAFwdOp)'
 
 cd Q4-MHA
-python bench_pr157.py --shape 128 128
+python bench_pr157.py --shape 128 128(zwh) root@ubuntu162:/home/z30086261# git init TileOPs-pr157
+Initialized empty Git repository in /home/z30086261/TileOPs-pr157/.git/
+(zwh) root@ubuntu162:/home/z30086261# git -C TileOPs-pr157 fetch --depth 1 \
+>   https://github.com/yyttt6/TileOPs.git refs/pull/157/head
+remote: Enumerating objects: 1731, done.
+remote: Counting objects: 100% (1731/1731), done.
+remote: Compressing objects: 100% (1539/1539), done.
+remote: Total 1731 (delta 228), reused 978 (delta 183), pack-reused 0 (from 0)
+Receiving objects: 100% (1731/1731), 5.07 MiB | 642.00 KiB/s, done.
+Resolving deltas: 100% (228/228), done.
+From https://github.com/yyttt6/TileOPs
+ * branch            refs/pull/157/head -> FETCH_HEAD
+(zwh) root@ubuntu162:/home/z30086261# git -C TileOPs-pr157 checkout --detach FETCH_HEAD
+HEAD is now at 45c80eb Add dense noncausal MHA for Ascend 950
+(zwh) root@ubuntu162:/home/z30086261# git -C TileOPs-pr157 rev-parse --short HEAD
+45c80eb
+(zwh) root@ubuntu162:/home/z30086261# 
+(zwh) root@ubuntu162:/home/z30086261# python -m pip install --no-deps -e ./TileOPs-pr157
+Obtaining file:///home/z30086261/TileOPs-pr157
+  Installing build dependencies ... done
+  Checking if build backend supports build_editable ... done
+  Getting requirements to build editable ... done
+  Preparing editable metadata (pyproject.toml) ... done
+Building wheels for collected packages: tileops
+  Building editable for tileops (pyproject.toml) ... done
+  Created wheel for tileops: filename=tileops-0.0.1.dev1+g45c80eb49-0.editable-py3-none-any.whl size=7512 sha256=d337e56b49add1093e4b7d6c1646f8c6ebb682042ed9b45d08a083779c0f6227
+  Stored in directory: /tmp/pip-ephem-wheel-cache-qnhej7bg/wheels/ff/4f/be/931ca7e113064e5f2fcb2bb45a51f723736d11a58918a5e2ae
+Successfully built tileops
+Installing collected packages: tileops
+Successfully installed tileops-0.0.1.dev1+g45c80eb49
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+(zwh) root@ubuntu162:/home/z30086261# python -c 'from tileops.attention import DenseMHAFwdOp; print(DenseMHAFwdOp)'
+<class 'tileops._ops.attention.mha_dense.DenseMHAFwdOp'>
+(zwh) root@ubuntu162:/home/z30086261# 
+(zwh) root@ubuntu162:/home/z30086261# cd Q4-MHA
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# python bench_pr157.py --shape 128 128
+/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+{"device": "Ascend950PR_9579", "torch": "2.13.0+cpu", "torch_npu": "2.13.0", "tilelang": "0.1.15+cpu.gita7cb753d", "baseline": "cann_ops_transformer", "baseline_module": "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/cann_ops_transformer/ops/__init__.py", "timer": "msprof_detail", "rounds": 3, "tileops_warmup_repeat": [30, 500], "ascendc_warmup_repeat": [2, 5]}
+{"q_len": 128, "kv_len": 128, "samples_us": {"tileops": [4.149424, 4.1482600000000005, 4.164236], "ascendc": [6.635, 6.5122, 6.4798]}, "tileops_us": 4.149424, "ascendc_us": 6.5122, "speedup_ascendc_over_tileops": 1.5694226475771096}
