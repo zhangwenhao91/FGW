@@ -1,3 +1,9 @@
-cd /home/z30086261/Q4-MHA
-git pull origin main
-python -u bench_pr157_standalone.py --shape 128 128
+{"q_len": 128, "kv_len": 128, "samples_us": {"pr157_kernel": [4.149672, 4.150422, 4.165078], "ascendc": [6.6816, 6.6122, 6.4992]}, "pr157_kernel_us": 4.150422, "ascendc_us": 6.6122, "speedup_ascendc_over_pr157_kernel": 1.5931392036761562}
+{"q_len": 1024, "kv_len": 1024, "samples_us": {"pr157_kernel": [9.503834000000001, 9.506306, 9.516665999999999], "ascendc": [14.045, 13.109200000000001, 13.7902]}, "pr157_kernel_us": 9.506306, "ascendc_us": 13.7902, "speedup_ascendc_over_pr157_kernel": 1.4506370823745838}
+{"q_len": 4096, "kv_len": 4096, "samples_us": {"pr157_kernel": [33.870633999999995, 33.873636, 33.761396], "ascendc": [42.608599999999996, 42.106199999999994, 41.930800000000005]}, "pr157_kernel_us": 33.870633999999995, "ascendc_us": 42.106199999999994, "speedup_ascendc_over_pr157_kernel": 1.2431476777198798}
+{"q_len": 7168, "kv_len": 7168, "samples_us": {"pr157_kernel": [80.722868, 80.565094, 80.663728], "ascendc": [82.71860000000001, 81.9644, 82.6322]}, "pr157_kernel_us": 80.663728, "ascendc_us": 82.6322, "speedup_ascendc_over_pr157_kernel": 1.0244034344656126}
+{"q_len": 8192, "kv_len": 16384, "samples_us": {"pr157_kernel": [199.209732, 199.21806, 199.21739000000002], "ascendc": [209.1204, 208.8622, 208.9418]}, "pr157_kernel_us": 199.21739000000002, "ascendc_us": 208.9418, "speedup_ascendc_over_pr157_kernel": 1.0488130579363577}
+{"q_len": 32768, "kv_len": 32768, "samples_us": {"pr157_kernel": [1744.264792, 1742.770268, 1743.5932040000002], "ascendc": [1544.0321999999999, 1543.9598, 1545.3188]}, "pr157_kernel_us": 1743.5932040000002, "ascendc_us": 1544.0321999999999, "speedup_ascendc_over_pr157_kernel": 0.8855461219152582}
+{"q_len": 65536, "kv_len": 65536, "samples_us": {"pr157_kernel": [7343.88908, 7420.158796, 7426.3945140000005], "ascendc": [6108.5108, 6108.4674, 6112.9547999999995]}, "pr157_kernel_us": 7420.158796, "ascendc_us": 6108.5108, "speedup_ascendc_over_pr157_kernel": 0.8232318159138221}
+{"q_len": 4097, "kv_len": 4096, "samples_us": {"pr157_kernel": [36.05119199999999, 36.190118000000005, 36.022728], "ascendc": [42.4974, 42.451, 42.6678]}, "pr157_kernel_us": 36.05119199999999, "ascendc_us": 42.4974, "speedup_ascendc_over_pr157_kernel": 1.1788070696802482}
+{"q_len": 4097, "kv_len": 256, "samples_us": {"pr157_kernel": [10.080446, 9.99742, 10.106058], "ascendc": [11.0752, 11.1636, 10.762799999999999]}, "pr157_kernel_us": 10.080446, "ascendc_us": 11.0752, "speedup_ascendc_over_pr157_kernel": 1.0986815464315767}
