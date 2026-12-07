@@ -1,89 +1,76 @@
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# bash mha_cycle/run.sh 2>&1 | tee mha_cycle_npu.log
-In file included from /home/z30086261/Q4-MHA/mha_cycle/run.asc:1:
-/tmp/tmp.aZDAHVTf4u/kernel.h:157:11: warning: 'asc_mmad' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_mmad( __cc__ float* c_matrix, __ca__ bfloat16_t* a_matrix, __cb__ bfloat16_t* b_matrix, uint16_t m, uint16_t k, uint16_t n, asc_unit_flag_mode unit_flag_mode, bool k_direction_align, bool c_matrix_source, bool c_matrix_init_val) instead. [-Wdeprecated-declarations]
-          asc_mmad(((__cc__ float*)buf_dyn_l0c + ((((kv + 1) & 1) * 16384) + 32768)), ((__ca__ bfloat16_t*)buf_dyn_l0a + 16384), ((__cb__ bfloat16_t*)buf_dyn_l0b + 16384), 128, 128, 128, 0, 1, 0, (bool)1);
-          ^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/cube_compute/cube_compute.h:523:1: note: 'asc_mmad' has been explicitly marked deprecated here
-ASC_DEPRECATED(
-^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
-    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
-      ^
-In file included from /home/z30086261/Q4-MHA/mha_cycle/run.asc:1:
-/tmp/tmp.aZDAHVTf4u/kernel.h:196:11: warning: 'asc_mmad' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_mmad( __cc__ float* c_matrix, __ca__ bfloat16_t* a_matrix, __cb__ bfloat16_t* b_matrix, uint16_t m, uint16_t k, uint16_t n, asc_unit_flag_mode unit_flag_mode, bool k_direction_align, bool c_matrix_source, bool c_matrix_init_val) instead. [-Wdeprecated-declarations]
-          asc_mmad(((__cc__ float*)buf_dyn_l0c + ((kv & 1) * 16384)), ((__ca__ bfloat16_t*)buf_dyn_l0a), ((__cb__ bfloat16_t*)buf_dyn_l0b), 128, 128, 128, 0, 1, 0, (bool)1);
-          ^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/cube_compute/cube_compute.h:523:1: note: 'asc_mmad' has been explicitly marked deprecated here
-ASC_DEPRECATED(
-^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
-    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
-      ^
-2 warnings generated.
-In file included from /home/z30086261/Q4-MHA/mha_cycle/run.asc:1:
-/tmp/tmp.aZDAHVTf4u/kernel.h:157:11: warning: 'asc_mmad' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_mmad( __cc__ float* c_matrix, __ca__ bfloat16_t* a_matrix, __cb__ bfloat16_t* b_matrix, uint16_t m, uint16_t k, uint16_t n, asc_unit_flag_mode unit_flag_mode, bool k_direction_align, bool c_matrix_source, bool c_matrix_init_val) instead. [-Wdeprecated-declarations]
-          asc_mmad(((__cc__ float*)buf_dyn_l0c + ((((kv + 1) & 1) * 16384) + 32768)), ((__ca__ bfloat16_t*)buf_dyn_l0a + 16384), ((__cb__ bfloat16_t*)buf_dyn_l0b + 16384), 128, 128, 128, 0, 1, 0, (bool)1);
-          ^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/cube_compute/cube_compute.h:523:1: note: 'asc_mmad' has been explicitly marked deprecated here
-ASC_DEPRECATED(
-^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
-    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
-      ^
-In file included from /home/z30086261/Q4-MHA/mha_cycle/run.asc:1:
-/tmp/tmp.aZDAHVTf4u/kernel.h:196:11: warning: 'asc_mmad' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_mmad( __cc__ float* c_matrix, __ca__ bfloat16_t* a_matrix, __cb__ bfloat16_t* b_matrix, uint16_t m, uint16_t k, uint16_t n, asc_unit_flag_mode unit_flag_mode, bool k_direction_align, bool c_matrix_source, bool c_matrix_init_val) instead. [-Wdeprecated-declarations]
-          asc_mmad(((__cc__ float*)buf_dyn_l0c + ((kv & 1) * 16384)), ((__ca__ bfloat16_t*)buf_dyn_l0a), ((__cb__ bfloat16_t*)buf_dyn_l0b), 128, 128, 128, 0, 1, 0, (bool)1);
-          ^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/cube_compute/cube_compute.h:523:1: note: 'asc_mmad' has been explicitly marked deprecated here
-ASC_DEPRECATED(
-^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
-    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
-      ^
-2 warnings generated.
-In file included from /home/z30086261/Q4-MHA/mha_cycle/run.asc:1:
-/tmp/tmp.aZDAHVTf4u/kernel.h:175:11: warning: 'asc_mmad' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_mmad( __cc__ float* c_matrix, __ca__ bfloat16_t* a_matrix, __cb__ bfloat16_t* b_matrix, uint16_t m, uint16_t k, uint16_t n, asc_unit_flag_mode unit_flag_mode, bool k_direction_align, bool c_matrix_source, bool c_matrix_init_val) instead. [-Wdeprecated-declarations]
-          asc_mmad(((__cc__ float*)buf_dyn_l0c + (((kv & 1) * 16384) + 32768)), ((__ca__ bfloat16_t*)buf_dyn_l0a + 16384), ((__cb__ bfloat16_t*)buf_dyn_l0b + 16384), 128, 128, 128, 3, 1, 0, (bool)1);
-          ^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/cube_compute/cube_compute.h:523:1: note: 'asc_mmad' has been explicitly marked deprecated here
-ASC_DEPRECATED(
-^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
-    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
-      ^
-In file included from /home/z30086261/Q4-MHA/mha_cycle/run.asc:1:
-/tmp/tmp.aZDAHVTf4u/kernel.h:202:11: warning: 'asc_mmad' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_mmad( __cc__ float* c_matrix, __ca__ bfloat16_t* a_matrix, __cb__ bfloat16_t* b_matrix, uint16_t m, uint16_t k, uint16_t n, asc_unit_flag_mode unit_flag_mode, bool k_direction_align, bool c_matrix_source, bool c_matrix_init_val) instead. [-Wdeprecated-declarations]
-          asc_mmad(((__cc__ float*)buf_dyn_l0c + ((kv & 1) * 16384)), ((__ca__ bfloat16_t*)buf_dyn_l0a), ((__cb__ bfloat16_t*)buf_dyn_l0b), 128, 128, 128, 3, 1, 0, (bool)1);
-          ^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/cube_compute/cube_compute.h:523:1: note: 'asc_mmad' has been explicitly marked deprecated here
-ASC_DEPRECATED(
-^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
-    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
-      ^
-2 warnings generated.
-In file included from /home/z30086261/Q4-MHA/mha_cycle/run.asc:1:
-/tmp/tmp.aZDAHVTf4u/kernel.h:175:11: warning: 'asc_mmad' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_mmad( __cc__ float* c_matrix, __ca__ bfloat16_t* a_matrix, __cb__ bfloat16_t* b_matrix, uint16_t m, uint16_t k, uint16_t n, asc_unit_flag_mode unit_flag_mode, bool k_direction_align, bool c_matrix_source, bool c_matrix_init_val) instead. [-Wdeprecated-declarations]
-          asc_mmad(((__cc__ float*)buf_dyn_l0c + (((kv & 1) * 16384) + 32768)), ((__ca__ bfloat16_t*)buf_dyn_l0a + 16384), ((__cb__ bfloat16_t*)buf_dyn_l0b + 16384), 128, 128, 128, 3, 1, 0, (bool)1);
-          ^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/cube_compute/cube_compute.h:523:1: note: 'asc_mmad' has been explicitly marked deprecated here
-ASC_DEPRECATED(
-^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
-    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
-      ^
-In file included from /home/z30086261/Q4-MHA/mha_cycle/run.asc:1:
-/tmp/tmp.aZDAHVTf4u/kernel.h:202:11: warning: 'asc_mmad' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_mmad( __cc__ float* c_matrix, __ca__ bfloat16_t* a_matrix, __cb__ bfloat16_t* b_matrix, uint16_t m, uint16_t k, uint16_t n, asc_unit_flag_mode unit_flag_mode, bool k_direction_align, bool c_matrix_source, bool c_matrix_init_val) instead. [-Wdeprecated-declarations]
-          asc_mmad(((__cc__ float*)buf_dyn_l0c + ((kv & 1) * 16384)), ((__ca__ bfloat16_t*)buf_dyn_l0a), ((__cb__ bfloat16_t*)buf_dyn_l0b), 128, 128, 128, 3, 1, 0, (bool)1);
-          ^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/cube_compute/cube_compute.h:523:1: note: 'asc_mmad' has been explicitly marked deprecated here
-ASC_DEPRECATED(
-^
-/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
-    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
-      ^
-2 warnings generated.
-
 qkt
-Missing or invalid device cycle sample
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA#
+cycles=26560,27095,27135
+cycles=26579,27114,27154
+cycles=26563,27101,27140
+cycles=26560,27095,27136
+cycles=26562,27096,27136
+cycles=26553,27087,27127
+cycles=26521,27057,27096
+cycles=26569,27103,27143
+cycles=26582,27116,27156
+cycles=26584,27118,27158
+cycles=26563,27099,27139
+cycles=26558,27090,27133
+cycles=26600,27136,27176
+cycles=26604,27139,27180
+cycles=26568,27102,27142
+cycles=26555,27091,27131
+cycles=26580,27116,27155
+cycles=26567,27101,27142
+cycles=26572,27109,27150
+cycles=26566,27102,27142
+cycles=26544,27078,27118
+cycles=26566,27100,27139
+cycles=26590,27124,27164
+cycles=26609,27143,27183
+cycles=26575,27110,27150
+cycles=26596,27133,27173
+cycles=26555,27089,27128
+cycles=26607,27140,27181
+cycles=26490,27024,27065
+cycles=26542,27078,27118
+cycles=26566,27100,27140
+cycles=26558,27092,27133
+
+kqt
+cycles=24357,24887,24927
+cycles=24358,24895,24932
+cycles=24417,24954,24990
+cycles=24377,24914,24952
+cycles=24363,24898,24936
+cycles=24332,24869,24907
+cycles=24372,24902,24943
+cycles=24344,24883,24921
+cycles=24437,24941,25006
+cycles=24397,24927,24969
+cycles=24361,24900,24937
+cycles=24403,24904,24974
+cycles=24418,24954,24991
+cycles=24346,24882,24919
+cycles=24361,24861,24930
+cycles=24418,24955,24992
+cycles=24420,24949,24992
+cycles=24322,24861,24899
+cycles=24358,24887,24928
+cycles=24407,24907,24977
+cycles=24399,24938,24975
+cycles=24369,24870,24938
+cycles=24409,24946,24982
+cycles=24355,24891,24929
+cycles=24356,24885,24925
+cycles=24420,24922,24990
+cycles=24362,24898,24934
+cycles=24435,24964,25005
+cycles=24424,24960,24997
+cycles=24411,24947,24984
+cycles=24355,24885,24923
+cycles=24377,24915,24952
+qkt AIC: median=26566, range=26490-26609 cycles
+qkt AIV0: median=27101, range=27024-27143 cycles
+qkt AIV1: median=27141, range=27065-27183 cycles
+qkt block (max of subcores per launch): median=27141 cycles
+kqt AIC: median=24374.5, range=24322-24437 cycles
+kqt AIV0: median=24903, range=24861-24964 cycles
+kqt AIV1: median=24947.5, range=24899-25006 cycles
+kqt block (max of subcores per launch): median=24947.5 cycles
+Block speedup: 1.0879x
