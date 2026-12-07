@@ -1,11 +1,94 @@
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# bash softmax_cycle/run.sh /home/z30086261/Q4/third_party/tilelang-950 2>&1 | tee softmax_cycle_npu.log
-In file included from /home/z30086261/Q4-MHA/softmax_cycle/softmax-cycle.asc:5:
-/tmp/tmp.oZsuzLJBMf/softmax-vf.h:1:10: fatal error: 'tl_templates/ascend/common.h' file not found
-#include <tl_templates/ascend/common.h>
-         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
-In file included from /home/z30086261/Q4-MHA/softmax_cycle/softmax-cycle.asc:5:
-/tmp/tmp.oZsuzLJBMf/softmax-vf.h:1:10: fatal error: 'tl_templates/ascend/common.h' file not found
-#include <tl_templates/ascend/common.h>
-         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1 error generated.
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# bash softmax_cycle/run.sh 2>&1 | tee softmax_cycle_npu.log
+/home/z30086261/Q4-MHA/softmax_cycle/softmax-cycle.asc:18:5: warning: 'asc_copy_gm2ub_align' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_load_l2_cache_mode instead. [-Wdeprecated-declarations]
+    asc_copy_gm2ub_align(scratch, input, 1, kBytes, 0, 0, false, 0, 0, 0);
+    ^
+/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/vector_datamove/vector_datamove.h:389:1: note: 'asc_copy_gm2ub_align' has been explicitly marked deprecated here
+ASC_DEPRECATED(9.2.0, "2027/09/07", asc_load_l2_cache_mode)
+^
+/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
+    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
+      ^
+1 warning generated.
+/home/z30086261/Q4-MHA/softmax_cycle/softmax-cycle.asc:18:5: warning: 'asc_copy_gm2ub_align' is deprecated: Deprecated since 9.2.0, Will be removed after 2027/09/07, Use asc_load_l2_cache_mode instead. [-Wdeprecated-declarations]
+    asc_copy_gm2ub_align(scratch, input, 1, kBytes, 0, 0, false, 0, 0, 0);
+    ^
+/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/vector_datamove/vector_datamove.h:389:1: note: 'asc_copy_gm2ub_align' has been explicitly marked deprecated here
+ASC_DEPRECATED(9.2.0, "2027/09/07", asc_load_l2_cache_mode)
+^
+/home/CANN/9.3.0.weekly.20260930/cann-9.3.0/asc/include/c_api/defs/macro.h:15:7: note: expanded from macro 'ASC_DEPRECATED'
+    [[deprecated("Deprecated since " #version ", Will be removed after " removal_date ", Use " #replacement \
+      ^
+1 warning generated.
+
+qkt
+softmax_cycles=513
+softmax_cycles=512
+softmax_cycles=516
+softmax_cycles=512
+softmax_cycles=513
+softmax_cycles=513
+softmax_cycles=512
+softmax_cycles=513
+softmax_cycles=514
+softmax_cycles=512
+softmax_cycles=514
+softmax_cycles=511
+softmax_cycles=514
+softmax_cycles=511
+softmax_cycles=513
+softmax_cycles=509
+softmax_cycles=512
+softmax_cycles=509
+softmax_cycles=512
+softmax_cycles=509
+softmax_cycles=512
+softmax_cycles=509
+softmax_cycles=515
+softmax_cycles=510
+softmax_cycles=516
+softmax_cycles=511
+softmax_cycles=513
+softmax_cycles=512
+softmax_cycles=513
+softmax_cycles=512
+softmax_cycles=512
+softmax_cycles=511
+
+kqt
+softmax_cycles=425
+softmax_cycles=408
+softmax_cycles=425
+softmax_cycles=409
+softmax_cycles=424
+softmax_cycles=409
+softmax_cycles=424
+softmax_cycles=409
+softmax_cycles=426
+softmax_cycles=409
+softmax_cycles=424
+softmax_cycles=408
+softmax_cycles=424
+softmax_cycles=409
+softmax_cycles=424
+softmax_cycles=409
+softmax_cycles=424
+softmax_cycles=408
+softmax_cycles=425
+softmax_cycles=408
+softmax_cycles=424
+softmax_cycles=409
+softmax_cycles=424
+softmax_cycles=409
+softmax_cycles=424
+softmax_cycles=411
+softmax_cycles=427
+softmax_cycles=411
+softmax_cycles=427
+softmax_cycles=411
+softmax_cycles=424
+softmax_cycles=409
+qkt: median=512, range=509–516 cycles
+kqt: median=417.5, range=408–427 cycles
+KQt speedup: 1.2263x
+KQt cycle reduction: 18.46%
+(zwh) root@ubuntu162:/home/z30086261/Q4-MHA#
