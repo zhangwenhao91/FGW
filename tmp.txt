@@ -1,17 +1,6 @@
-(zwh) root@ubuntu162:/home/z30086261/Q4-MHA# python -u bench_pr157.py 2>&1 | tee bench_pr157_950pr.log
-/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
-  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
-/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
-  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
-/root/miniconda3/envs/zwh/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
-  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
-{"device": "Ascend950PR_9579", "torch": "2.13.0+cpu", "torch_npu": "2.13.0", "tilelang": "0.1.15+cpu.gita7cb753d", "baseline": "cann_ops_transformer", "baseline_module": "/root/miniconda3/envs/zwh/lib/python3.12/site-packages/cann_ops_transformer/ops/__init__.py", "timer": "msprof_detail", "rounds": 3, "tileops_warmup_repeat": [30, 500], "ascendc_warmup_repeat": [2, 5]}
-{"q_len": 128, "kv_len": 128, "samples_us": {"tileops": [4.151514, 4.155258, 4.158104000000001], "ascendc": [6.638, 6.5724, 6.4742]}, "tileops_us": 4.155258, "ascendc_us": 6.5724, "speedup_ascendc_over_tileops": 1.5817068398640952}
-{"q_len": 1024, "kv_len": 1024, "samples_us": {"tileops": [9.5094, 9.510584000000001, 9.509302], "ascendc": [13.966, 13.1822, 13.805200000000001]}, "tileops_us": 9.5094, "ascendc_us": 13.805200000000001, "speedup_ascendc_over_tileops": 1.451742486381896}
-{"q_len": 4096, "kv_len": 4096, "samples_us": {"tileops": [33.879993999999996, 33.857698, 33.768722000000004], "ascendc": [42.1686, 42.1142, 42.308]}, "tileops_us": 33.857698, "ascendc_us": 42.1686, "speedup_ascendc_over_tileops": 1.2454656545167364}
-{"q_len": 7168, "kv_len": 7168, "samples_us": {"tileops": [80.54822999999999, 80.495354, 80.671642], "ascendc": [82.52, 82.27980000000001, 82.7084]}, "tileops_us": 80.54822999999999, "ascendc_us": 82.52, "speedup_ascendc_over_tileops": 1.0244793709309317}
-{"q_len": 8192, "kv_len": 16384, "samples_us": {"tileops": [199.23506, 199.265986, 199.250352], "ascendc": [209.0094, 208.5548, 209.68779999999998]}, "tileops_us": 199.250352, "ascendc_us": 209.0094, "speedup_ascendc_over_tileops": 1.0489788243887268}
-{"q_len": 32768, "kv_len": 32768, "samples_us": {"tileops": [1744.9897959999998, 1747.307858, 1742.6568620000003], "ascendc": [1547.5498, 1547.179, 1547.0346000000002]}, "tileops_us": 1744.9897959999998, "ascendc_us": 1547.179, "speedup_ascendc_over_tileops": 0.8866407147747013}
-{"q_len": 65536, "kv_len": 65536, "samples_us": {"tileops": [7305.3341359999995, 7342.900654, 7439.86974], "ascendc": [6114.654, 6114.1934, 6110.602]}, "tileops_us": 7342.900654, "ascendc_us": 6114.1934, "speedup_ascendc_over_tileops": 0.832667318829832}
-{"q_len": 4097, "kv_len": 4096, "samples_us": {"tileops": [36.041816, 36.20423400000001, 36.034932], "ascendc": [42.175599999999996, 42.251400000000004, 42.1624]}, "tileops_us": 36.041816, "ascendc_us": 42.175599999999996, "speedup_ascendc_over_tileops": 1.1701852093135374}
-{"q_len": 4097, "kv_len": 256, "samples_us": {"tileops": [10.06682, 9.988843999999999, 10.109668], "ascendc": [11.5432, 11.0342, 10.997200000000001]}, "tileops_us": 10.06682, "ascendc_us": 11.0342, "speedup_ascendc_over_tileops": 1.0960958872811872}
+git fetch origin main
+git switch --detach e85368a
+set -o pipefail
+
+MHA_IMPL=pr2-updated PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
+  bash bench_ascendc.sh 2>&1 | tee bench_pr2_updated_all.log
