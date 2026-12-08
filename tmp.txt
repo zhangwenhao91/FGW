@@ -1,26 +1,5 @@
-(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA/tilelang-op-tests# conda activate zwh-aive
-(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA/tilelang-op-tests# cd /home/z30086261/Q4-MHA
-(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# git pull origin main
-remote: Enumerating objects: 4, done.
-remote: Counting objects: 100% (4/4), done.
-remote: Compressing objects: 100% (3/3), done.
-remote: Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
-Unpacking objects: 100% (3/3), 2.01 KiB | 2.01 MiB/s, done.
-From https://github.com/zhangwenhao91/Q4-MHA
- * branch            main       -> FETCH_HEAD
-   feaf314..7127694  main       -> origin/main
-Updating feaf314..7127694
-Fast-forward
- probe_mha_aive.py | 109 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 109 insertions(+)
- create mode 100644 probe_mha_aive.py
-(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# python -u probe_mha_aive.py --repo tilelang-op-tests --out aive-probe-01
-{"variant": "2stage-offset1-buffers2-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "aive_507015", "returncode": 1, "log": "/home/z30086261/Q4-MHA/aive-probe-01/2stage-offset1-buffers2-qversion0/pytest.log", "generated_source": true}
-{"variant": "2stage-offset1-buffers2-qversion1", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "aive_507015", "returncode": 1, "log": "/home/z30086261/Q4-MHA/aive-probe-01/2stage-offset1-buffers2-qversion1/pytest.log", "generated_source": true}
-{"variant": "2stage-offset1-buffers3-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "aive_507015", "returncode": 1, "log": "/home/z30086261/Q4-MHA/aive-probe-01/2stage-offset1-buffers3-qversion0/pytest.log", "generated_source": true}
-{"variant": "2stage-offset1-buffers3-qversion1", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "aive_507015", "returncode": 1, "log": "/home/z30086261/Q4-MHA/aive-probe-01/2stage-offset1-buffers3-qversion1/pytest.log", "generated_source": true}
-{"variant": "2stage-offset0-buffers2-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "passed", "returncode": 0, "log": "/home/z30086261/Q4-MHA/aive-probe-01/2stage-offset0-buffers2-qversion0/pytest.log", "generated_source": true}
-{"variant": "2stage-offset0-buffers2-qversion1", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "passed", "returncode": 0, "log": "/home/z30086261/Q4-MHA/aive-probe-01/2stage-offset0-buffers2-qversion1/pytest.log", "generated_source": true}
-{"variant": "2stage-offset0-buffers3-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "passed", "returncode": 0, "log": "/home/z30086261/Q4-MHA/aive-probe-01/2stage-offset0-buffers3-qversion0/pytest.log", "generated_source": true}
-{"variant": "2stage-offset0-buffers3-qversion1", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "passed", "returncode": 0, "log": "/home/z30086261/Q4-MHA/aive-probe-01/2stage-offset0-buffers3-qversion1/pytest.log", "generated_source": true}
-{"variant": "3stage-control", "source_revision": "155ca9b26a694087020cd83afb8c561ac927f368", "status": "passed", "returncode": 0, "log": "/home/z30086261/Q4-MHA/aive-probe-01/3stage-control/pytest.log", "generated_source": true}
+cd /home/z30086261/Q4-MHA
+diff -u \
+  aive-probe-01/2stage-offset0-buffers2-qversion0/generated.asc \
+  aive-probe-01/2stage-offset1-buffers2-qversion0/generated.asc \
+  > aive-probe-01/offset-only.diff
