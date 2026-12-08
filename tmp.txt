@@ -1,7 +1,46 @@
-for dir in aive-pc-tl015 aive-pc-01; do
-  echo "=== $dir ==="
-  d="$dir/2stage-offset1-buffers2-qversion0"
-  sed -n '/<main_kernel_mix_aic>:/,/<main_kernel_mix_aiv>:/p' "$d/kernel.sass" |
-    grep -iE '^[[:space:]]*(158|15c|160|164|168|16c|1b8|1bc|1c0):'
-  readelf -Wr "$d/kernel.aibin"
-done
+(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# for dir in aive-pc-tl015 aive-pc-01; do
+>   echo "=== $dir ==="
+>   d="$dir/2stage-offset1-buffers2-qversion0"
+>   sed -n '/<main_kernel_mix_aic>:/,/<main_kernel_mix_aiv>:/p' "$d/kernel.sass" |
+>     grep -iE '^[[:space:]]*(158|15c|160|164|168|16c|1b8|1bc|1c0):'
+>   readelf -Wr "$d/kernel.aibin"
+> done
+=== aive-pc-tl015 ===
+     158:				07320570	MOVI 		X25, #1392
+     15c:				07730000	MOVK 		X25, #0, #1
+     160:				07b30000	MOVK 		X25, #0, #2
+     164:				07f30000	MOVK 		X25, #0, #3
+     168:				02340880	MOV		X26, PC
+     16c:				00339d01	ADD.s64 	X25, X25, X26
+     1b8:				01999f80	LD.b32 		X12, [X25], X31, #0
+     1bc:				0298c980	SIGNEXT.s32 	X12, X12
+     1c0:				4002c000	JUMP 		X12
+
+There are no relocations in this file.
+=== aive-pc-01 ===
+     158:				07320000	MOVI 		X25, #0
+     15c:				07730000	MOVK 		X25, #0, #1
+     160:				07b30000	MOVK 		X25, #0, #2
+     164:				07f30000	MOVK 		X25, #0, #3
+     168:				02340880	MOV		X26, PC
+     16c:				00339d01	ADD.s64 	X25, X25, X26
+     1b8:				01999f80	LD.b32 		X12, [X25], X31, #0
+     1bc:				0298c980	SIGNEXT.s32 	X12, X12
+     1c0:				4002c000	JUMP 		X12
+
+Relocation section '.rela.text' at offset 0x890 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000158  000000040000015c unrecognized: 15c     0000000000000000 JTI0_0 + 0
+
+Relocation section '.rela.debug_frame' at offset 0xac0 contains 10 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+000000000000001c  0000001d00000102 unrecognized: 102     0000000000000000 <null> + 0
+0000000000000020  0000000200000101 unrecognized: 101     0000000000000000 <null> + 0
+0000000000000054  0000004900000102 unrecognized: 102     0000000000000038 <null> + 0
+0000000000000058  0000002900000101 unrecognized: 101     00000000000002a8 <null> + 0
+0000000000000074  0000004900000102 unrecognized: 102     0000000000000038 <null> + 0
+0000000000000078  0000002e00000101 unrecognized: 101     0000000000000644 <null> + 0
+0000000000000094  0000004900000102 unrecognized: 102     0000000000000038 <null> + 0
+0000000000000098  0000003000000101 unrecognized: 101     0000000000000678 <null> + 0
+00000000000000b4  0000004900000102 unrecognized: 102     0000000000000038 <null> + 0
+00000000000000b8  0000003100000101 unrecognized: 101     000000000000079c <null> + 0
