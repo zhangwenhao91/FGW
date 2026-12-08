@@ -1,1 +1,16 @@
-tilelang-0.1.16+d20261204.git197b311a-cp39-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+conda activate zwh-aive
+uname -m
+
+WHEEL='/home/z30086261/tilelang-0.1.16+d20261204.git197b311a-cp39-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl'
+sha256sum "$WHEEL"
+python -m pip install --no-deps --force-reinstall "$WHEEL"
+python -c 'import tilelang; print(tilelang.__version__, tilelang.__file__)'
+
+
+
+
+
+
+cd /home/z30086261/Q4-MHA
+TILELANG_DISABLE_CACHE=1 \
+  python -u bench_pr157_standalone.py --shape 128 128 --mha-repeat 5
