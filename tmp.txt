@@ -1,34 +1,19 @@
-(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# TILELANG_DISABLE_CACHE=1 python -u bench_pr157_standalone.py \
->   --no-jump-tables --mha-repeat 5 \
->   --shape 32768 32768 --shape 65536 65536
-/root/miniconda3/envs/zwh-aive/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
-  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
-/root/miniconda3/envs/zwh-aive/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
-  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
-/root/miniconda3/envs/zwh-aive/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
-  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
-{"device": "Ascend950PR_9579", "torch": "2.13.0+cpu", "torch_npu": "2.13.0", "tilelang": "0.1.16+d20261204.git197b311a", "baseline": "cann_ops_transformer", "baseline_module": "/root/miniconda3/envs/zwh-aive/lib/python3.12/site-packages/cann_ops_transformer/ops/__init__.py", "pr_revision": "45c80eb49ac775adc40d93107dd36e97f885092d", "cube_cores": 28, "no_jump_tables": true, "timer": "msprof_detail", "rounds": 3, "mha_warmup_repeat": [30, 5], "ascendc_warmup_repeat": [2, 5]}
-2026-12-08 10:59:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `partial` with `out_idx=None`
-[10:59:53] : Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
-[10:59:53] : Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
-[10:59:53] : Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
-[10:59:53] : Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
-[10:59:53] : Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
-[10:59:53] : Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
-[10:59:53] : Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
-2026-12-08 10:59:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `partial`
-2026-12-08 10:59:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `merge` with `out_idx=None`
-2026-12-08 10:59:59  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `merge`
-{"q_len": 32768, "kv_len": 32768, "samples_us": {"pr157_kernel": [1512.1806000000001, 1515.5102, 1516.2212], "ascendc": [1544.757, 1544.3908000000001, 1546.3102]}, "pr157_kernel_us": 1515.5102, "ascendc_us": 1544.757, "speedup_ascendc_over_pr157_kernel": 1.0192983194702352}
-2026-12-08 11:00:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `partial` with `out_idx=None`
-[11:00:07] : Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
-[11:00:07] : Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
-[11:00:07] : Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
-[11:00:07] : Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
-[11:00:07] : Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
-[11:00:07] : Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
-[11:00:07] : Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
-2026-12-08 11:00:11  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `partial`
-2026-12-08 11:00:11  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `merge` with `out_idx=None`
-2026-12-08 11:00:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `merge`
-{"q_len": 65536, "kv_len": 65536, "samples_us": {"pr157_kernel": [5983.2888, 5986.3504, 5986.8792], "ascendc": [6125.931, 6122.919, 6109.504400000001]}, "pr157_kernel_us": 5986.3504, "ascendc_us": 6122.919, "speedup_ascendc_over_pr157_kernel": 1.02281333214307}
+cd /home/z30086261/Q4-MHA
+git pull origin main
+
+src=$(mktemp -d /tmp/tileops-pr157.XXXXXX)
+git -C "$src" init -q
+git -C "$src" fetch --depth 1 https://github.com/yyttt6/TileOPs.git refs/pull/157/head
+git -C "$src" checkout --detach 6af01a1e543e4cc68bd7432fa735e7b23a59266f
+
+set -o pipefail
+for env in zwh zwh-aive; do
+  install_dir=$(mktemp -d "/tmp/tileops-157-${env}.XXXXXX")
+  conda run -n "$env" python -m pip install --no-deps --target "$install_dir" "$src" || continue
+
+  conda run --no-capture-output -n "$env" env \
+    PYTHONPATH="$install_dir${PYTHONPATH:+:$PYTHONPATH}" TILELANG_DISABLE_CACHE=1 \
+    python -u bench_pr157.py --rounds 3 --mha-repeat 5 --ascendc-repeat 5 \
+    2>&1 | tee "pr157-6af01a1-${env}.log"
+  echo "$env benchmark exit: $?"
+done
