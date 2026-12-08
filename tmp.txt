@@ -1,5 +1,34 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/Q4-MHA# python -u probe_mha_aive.py \
->   --repo tilelang-op-tests --out "$work/repro-linked" --pc-probe \
->   --legacy-device-link /home/CANN/9.3.0.weekly.20260930/cann-9.3.0/bin/ld.lld
-{"variant": "2stage-offset1-buffers2-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "passed", "returncode": 0, "log": "/home/z30086261/tilelang-main-WGLFXC/repro-linked/2stage-offset1-buffers2-qversion0/pytest.log", "no_jump_tables": false, "legacy_device_link": true, "generated_source": true, "device_binary": true, "aiv_pc_offsets": [], "core_dumps": [], "kernel.sass_returncode": 0, "kernel.elf.txt_returncode": 0}
-{"variant": "2stage-offset0-buffers2-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "passed", "returncode": 0, "log": "/home/z30086261/tilelang-main-WGLFXC/repro-linked/2stage-offset0-buffers2-qversion0/pytest.log", "no_jump_tables": false, "legacy_device_link": true, "generated_source": true, "device_binary": true, "aiv_pc_offsets": [], "core_dumps": [], "kernel.sass_returncode": 0, "kernel.elf.txt_returncode": 0}
+(
+  set -euo pipefail
+  cd /home/z30086261
+  work=$(mktemp -d "$PWD/tilelang-017-XXXXXX")
+  echo "构建及测试目录：$work"
+
+  conda create -y -p "$work/env" --clone zwh-aive
+  conda run -p "$work/env" bisheng --version | tee "$work/bisheng-version.txt"
+
+  git clone --branch release/v0.1.17 --single-branch \
+    https://github.com/tile-ai/tilelang.git "$work/src"
+  git -C "$work/src" checkout --detach 27bc6a44ca9399af68ffe25e0e560d7a7d6b2687
+  git -C "$work/src" submodule update --init --recursive
+
+  cd "$work/src"
+  conda run --no-capture-output -p "$work/env" env USE_ASCEND=ON USE_CUDA=OFF \
+    python -m pip wheel -v --no-deps . --wheel-dir "$work/wheels" \
+    2>&1 | tee "$work/build.log"
+
+  conda run -p "$work/env" python -m pip install \
+    --no-deps --force-reinstall "$work"/wheels/tilelang-*.whl
+
+  cd /home/z30086261/Q4-MHA
+  git pull origin main
+  conda run -p "$work/env" python -c \
+    'import torch, torch_npu, tilelang; print(tilelang.__version__, tilelang.__file__); assert "git27bc6a4" in tilelang.__version__; assert torch.npu.is_available()'
+
+  conda run --no-capture-output -p "$work/env" python -u probe_mha_aive.py \
+    --repo tilelang-op-tests --out "$work/repro-default" --pc-probe
+
+  conda run --no-capture-output -p "$work/env" python -u probe_mha_aive.py \
+    --repo tilelang-op-tests --out "$work/repro-linked" --pc-probe \
+    --legacy-device-link /home/CANN/9.3.0.weekly.20260930/cann-9.3.0/bin/ld.lld
+)
