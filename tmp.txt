@@ -1,3 +1,4 @@
-git pull origin main
-python -u probe_mha_aive.py --repo tilelang-op-tests \
-  --out aive-no-jump-tables-01 --pc-probe --no-jump-tables
+(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# python -u probe_mha_aive.py --repo tilelang-op-tests \
+>   --out aive-no-jump-tables-01 --pc-probe --no-jump-tables
+{"variant": "2stage-offset1-buffers2-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "passed", "returncode": 0, "log": "/home/z30086261/Q4-MHA/aive-no-jump-tables-01/2stage-offset1-buffers2-qversion0/pytest.log", "no_jump_tables": true, "generated_source": true, "device_binary": true, "aiv_pc_offsets": [], "core_dumps": [], "kernel.sass_returncode": 0, "kernel.elf.txt_returncode": 0}
+{"variant": "2stage-offset0-buffers2-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "passed", "returncode": 0, "log": "/home/z30086261/Q4-MHA/aive-no-jump-tables-01/2stage-offset0-buffers2-qversion0/pytest.log", "no_jump_tables": true, "generated_source": true, "device_binary": true, "aiv_pc_offsets": [], "core_dumps": [], "kernel.sass_returncode": 0, "kernel.elf.txt_returncode": 0}
