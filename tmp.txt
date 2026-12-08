@@ -1,36 +1,7 @@
-(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# for dir in aive-pc-tl015 aive-pc-01; do
->   echo "=== $dir ==="
->   f="$dir/2stage-offset1-buffers2-qversion0/kernel.sass"
->   sed -n '/<main_kernel_mix_aic>:/,/<main_kernel_mix_aiv>:/p' "$f" |
->     grep -nE -B 10 -A 3 '\bJUMP[[:space:]]+X[0-9]+'
-> done
-=== aive-pc-tl015 ===
-104-     198:				42422830	SET_INTRA_BLOCK.F 	X12 <main_kernel_mix_aic+0xa>
-105-     19c:				080ff00f	ADDI 	X7, X31, #15
-106-     1a0:				4242281c	SET_INTRA_BLOCK.F 	X7 <main_kernel_mix_aic+0xa>
-107-     1a4:				083ff001	ADDI 	X31, X31, #1
-108-     1a8:				0014a981	ADD.s64 	X10, X10, X19
-109-     1ac:				003bd701	ADD.s64 	X29, X29, X14
-110-     1b0:				0041f5be	CMP.GT.u64	X31, X11
-111-     1b4:				40200014	JUMPCI 		#516 <main_kernel_mix_aic+0x204>
-112-     1b8:				01999f80	LD.b32 		X12, [X25], X31, #0
-113-     1bc:				0298c980	SIGNEXT.s32 	X12, X12
-114:     1c0:				4002c000	JUMP 		X12
-115-     1c4:				02fe3900	MOV		MTE2_NZ_PARA, X3
-116-     1c8:				6b2e0291	MOV_OUT_TO_L1_MULTI_ND2NZ.b16 	[X23], [X0], X5, X4
-117-     1cc:				40a211e8	SET_FLAG.MTE2.MTE1  	X26 <main_kernel_mix_aic+0x4>
-=== aive-pc-01 ===
-104-     198:				42422830	SET_INTRA_BLOCK.F 	X12 <main_kernel_mix_aic+0xa>
-105-     19c:				080ff00f	ADDI 	X7, X31, #15
-106-     1a0:				4242281c	SET_INTRA_BLOCK.F 	X7 <main_kernel_mix_aic+0xa>
-107-     1a4:				083ff001	ADDI 	X31, X31, #1
-108-     1a8:				0014a981	ADD.s64 	X10, X10, X19
-109-     1ac:				003bd701	ADD.s64 	X29, X29, X14
-110-     1b0:				0041f5be	CMP.GT.u64	X31, X11
-111-     1b4:				40200014	JUMPCI 		#516 <main_kernel_mix_aic+0x204>
-112-     1b8:				01999f80	LD.b32 		X12, [X25], X31, #0
-113-     1bc:				0298c980	SIGNEXT.s32 	X12, X12
-114:     1c0:				4002c000	JUMP 		X12
-115-     1c4:				02fe3900	MOV		MTE2_NZ_PARA, X3
-116-     1c8:				6b2e0291	MOV_OUT_TO_L1_MULTI_ND2NZ.b16 	[X23], [X0], X5, X4
-117-     1cc:				40a211e8	SET_FLAG.MTE2.MTE1  	X26 <main_kernel_mix_aic+0x4>
+for dir in aive-pc-tl015 aive-pc-01; do
+  echo "=== $dir ==="
+  d="$dir/2stage-offset1-buffers2-qversion0"
+  sed -n '/<main_kernel_mix_aic>:/,/<main_kernel_mix_aiv>:/p' "$d/kernel.sass" |
+    grep -iE '^[[:space:]]*(158|15c|160|164|168|16c|1b8|1bc|1c0):'
+  readelf -Wr "$d/kernel.aibin"
+done
