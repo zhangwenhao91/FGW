@@ -1,6 +1,1 @@
-git fetch origin main
-git switch --detach feaf314
-set -o pipefail
-
-MHA_IMPL=pr2-updated MHA_DYNAMIC_LONG=1 PERF_ROUNDS=5 PERF_ASSERT_FASTER=0 \
-  bash bench_ascendc.sh -k 'q32768 or q65536' 2>&1 | tee bench_pr2_dynamic_long.log
+tilelang-0.1.16+d20261204.git197b311a-cp39-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
