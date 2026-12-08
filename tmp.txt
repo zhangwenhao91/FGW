@@ -1,32 +1,6 @@
-(msdebug) ascend info summary
-  CoreId  CoreType        PC         DeviceId    ChipType
- *   0       AIC    0x120049d053c0       0        A5
-     0       AIV    0x120041003644       0        A5
-     1       AIV    0x120041003644       0        A5
+dis -b -s 0x120041003624 -e 0x120041003674
 
-  Id           DataType                   MemType                     Addr                       Size             CoreId    CoreType    Dim
-   0    DEVICE_KERNEL_OBJECT                GM                   0x120041003000                  2124              NA          NA        NA
-   1          VF_STACK                      GM                   0x120041200000                 2424832            0          AIV        NA
-   2          VF_STACK                      GM                   0x120041450000                 2424832            1          AIV        NA
-   3            STACK                    GM/DCACHE               0xdffec0000000                  32768             0          AIC        NA
-   4            STACK                    GM/DCACHE               0xdffec0090000                  32768             0          AIV        NA
-   5            STACK                    GM/DCACHE               0xdffec0098000                  32768             1          AIV        NA
-   6            ARGS                     GM/DCACHE               0x12004c600798                   32               NA          NA        NA
-
-(msdebug) ascend info threads
-error: The ascend info threads command can only run on in simt kernel.
-(msdebug) d=aive-pc-01/2stage-offset1-buffers2-qversion0
-Ambiguous command 'd'. Possible matches:
-	diagnostics
-	disassemble
-	dwim-print
-	detach
-	di
-	dis
-	display
-	down
-(msdebug) grep -nEi 'pc start|current:|aivec|aicore|SU_ERROR|507015|errorStr' "$d/pytest.log"
-error: 'grep' is not a valid command.
-(msdebug) grep -nEi 'mix_aic|mix_aiv|\.text|entry' "$d/kernel.elf.txt" | head -n 60
-error: 'grep' is not a valid command.
-(msdebug)
+d=aive-pc-01/2stage-offset1-buffers2-qversion0
+grep -niE 'mix_aiv|mix_aic|\.text|entry' "$d/kernel.elf.txt" | head -n 60
+grep -niE -C 12 'mix_aiv|(^|[^[:xdigit:]])(0x)?0*(644|39c)([^[:xdigit:]]|$)' \
+  "$d/kernel.sass"
