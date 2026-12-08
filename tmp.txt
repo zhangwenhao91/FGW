@@ -1,4 +1,3 @@
-python -m pip install --no-deps --force-reinstall "$work"/wheels/tilelang-*.whl
-
-cd /home/z30086261/Q4-MHA
-python -c 'import torch, torch_npu, tilelang; print(tilelang.__version__, tilelang.__file__); print("NPU available:", torch.npu.is_available())'
+git pull origin main
+python -u probe_mha_aive.py \
+  --repo tilelang-op-tests --out "$work/repro-default" --pc-probe
