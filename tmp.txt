@@ -1,5 +1,3 @@
-(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# python -u probe_mha_aive.py \
->   --repo tilelang-op-tests --out aive-linked-runtime-01 --pc-probe \
->   --legacy-device-link /home/CANN/9.3.0.weekly.20260930/cann-9.3.0/bin/ld.lld
-{"variant": "2stage-offset1-buffers2-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "check_log", "returncode": 1, "log": "/home/z30086261/Q4-MHA/aive-linked-runtime-01/2stage-offset1-buffers2-qversion0/pytest.log", "no_jump_tables": false, "legacy_device_link": true, "generated_source": false, "device_binary": false, "aiv_pc_offsets": [], "core_dumps": []}
-{"variant": "2stage-offset0-buffers2-qversion0", "source_revision": "c132218c617270a224ece2769bef2319ab763f6b", "status": "check_log", "returncode": 1, "log": "/home/z30086261/Q4-MHA/aive-linked-runtime-01/2stage-offset0-buffers2-qversion0/pytest.log", "no_jump_tables": false, "legacy_device_link": true, "generated_source": false, "device_binary": false, "aiv_pc_offsets": [], "core_dumps": []}
+d=aive-linked-runtime-01/2stage-offset1-buffers2-qversion0
+tail -n 100 "$d/pytest.log"
+ls -lh "$d"
