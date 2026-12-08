@@ -1,17 +1,4 @@
-conda create -n zwh-tl-main --clone zwh-aive -y
-conda activate zwh-tl-main
+python -m pip install --no-deps --force-reinstall "$work"/wheels/tilelang-*.whl
 
-cd /home/z30086261
-work=$(mktemp -d "$PWD/tilelang-main-XXXXXX")
-git clone --branch main --single-branch https://github.com/tile-ai/tilelang.git "$work/src"
-cd "$work/src"
-
-git rev-parse HEAD | tee "$work/tilelang-commit.txt"
-git submodule update --init --recursive
-command -v bisheng
-bisheng --version | tee "$work/bisheng-version.txt"
-
-set -o pipefail
-USE_ASCEND=ON USE_CUDA=OFF \
-  python -m pip wheel -v --no-deps . --wheel-dir "$work/wheels" \
-  2>&1 | tee "$work/build.log"
+cd /home/z30086261/Q4-MHA
+python -c 'import torch, torch_npu, tilelang; print(tilelang.__version__, tilelang.__file__); print("NPU available:", torch.npu.is_available())'
