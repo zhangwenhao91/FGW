@@ -1,93 +1,12 @@
-(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA/tilelang-op-tests/mha# pytest -sv test_mha_baseline.py
-========================================================================================================================================================================== test session starts ==========================================================================================================================================================================
-platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh-aive/bin/python
-cachedir: .pytest_cache
-rootdir: /home/z30086261/Q4-MHA/tilelang-op-tests
-configfile: pytest.ini
-plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
-collected 8 items                                                                                                                                                                                                                                                                                                                                                       
+cd /home/z30086261/Q4-MHA/tilelang-op-tests
+git fetch origin mha-dense-v2
+git worktree add --detach ../mha-aive-2stage c132218
+git worktree add --detach ../mha-aive-3stage 155ca9b
 
-test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q128-k128] 
-[baseline] mha_fa_sta_q128-k128: q_len=128, kv_len=128, heads=1, D=128 (static compile)
-[compile] mha_static_q128-k128 编译 shape: q_len=128, kv_len=128, num_blocks=None ...
-2026-12-08 10:24:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-08 10:25:00  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-SKIPPED (flash_attn 运行失败 (平台不支持?): npuSynchronizeDevice:../torch_npu/csrc/core/npu/NPUStream.cpp:737 NPU function error: device error type 3, error code is 507015)
-test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] 
-[baseline] mha_fa_sta_q1024-k1024: q_len=1024, kv_len=1024, heads=1, D=128 (static compile)
-FAILED
-test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q4096-k4096] 
-[baseline] mha_fa_sta_q4096-k4096: q_len=4096, kv_len=4096, heads=1, D=128 (static compile)
-FAILED
-test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_sta_q7168-k7168] 
-[baseline] mha_fa_sta_q7168-k7168: q_len=7168, kv_len=7168, heads=1, D=128 (static compile)
-FAILED
-test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q4097-k4096] 
-[baseline] mha_fa_dyn_q4097-k4096: q_len=4097, kv_len=4096, heads=1, D=128 (dynamic compile)
-FAILED
-test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q8192-k16384] 
-[baseline] mha_fa_dyn_q8192-k16384: q_len=8192, kv_len=16384, heads=1, D=128 (dynamic compile)
-FAILED
-test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q32768-k32768] 
-[baseline] mha_fa_dyn_q32768-k32768: q_len=32768, kv_len=32768, heads=1, D=128 (dynamic compile)
-FAILED
-test_mha_baseline.py::test_mha_perf_vs_flashattn[mha_fa_dyn_q65536-k65536] 
-[baseline] mha_fa_dyn_q65536-k65536: q_len=65536, kv_len=65536, heads=1, D=128 (dynamic compile)
-FAILED
-
-=============================================================================================================================================================================== FAILURES ================================================================================================================================================================================
-__________________________________________________________________________________________________________________________________________________________ test_mha_perf_vs_flashattn[mha_fa_sta_q1024-k1024] ___________________________________________________________________________________________________________________________________________________________
-
-cfg = {'kv_len': 1024, 'q_len': 1024}, npu_device = device(type='npu')
-
-    @pytest.mark.parametrize("cfg", BASELINE_CASES, ids=[_case_id(c) for c in BASELINE_CASES])
-    def test_mha_perf_vs_flashattn(cfg, npu_device):
-        """MHA 性能: tilelang vs ops-transformer flash_attn.
-    
-        ratio > 1 表示 tilelang 更快; flash_attn 不支持时优雅 skip。
-        """
-        if os.environ.get("MHA_FA_BASELINE", "1") == "0":
-            pytest.skip("MHA_FA_BASELINE=0")
-        try:
-            flash_attn, flash_attn_metadata = _load_flash_attn()
-        except ImportError as exc:
-            pytest.skip(f"未安装 can_ops_transformer: {exc}")
-    
-        q_len, kv_len = cfg["q_len"], cfg["kv_len"]
-        dynamic = bool(cfg.get("dynamic", False))
-        # 静态校验: shape 满足 kernel 硬性约束与泛化规格范围
-        kernel_cfg = dict(dynamic=dynamic, shapes=[(q_len, kv_len)])
-        validate_case(kernel_cfg)
-        tag = _case_id(cfg)
-        scale = 1.0 / math.sqrt(HEAD_DIM)
-    
-        print(f"\n[baseline] {tag}: q_len={q_len}, kv_len={kv_len}, heads=1, D={HEAD_DIM}"
-              f" ({'dynamic' if dynamic else 'static'} compile)")
-    
->       (q_t, k_t, v_t), (q_bsnd, k_bsnd, v_bsnd) = _make_inputs(q_len, kv_len, npu_device)
-                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-test_mha_baseline.py:159: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-q_len = 1024, kv_len = 1024, device = device(type='npu'), seed = 20260808
-
-    def _make_inputs(q_len, kv_len, device, seed=20260808):
-        """同一份 BF16 输入 (规格 num_heads=1): tilelang 侧 [seq, D],
-        flash_attn 侧 BSND [B=1, S, 1, D]。同 seed 双侧一致。"""
-        g = torch.Generator(device="cpu")
-        g.manual_seed(seed)
-        q = (torch.randn(q_len, HEAD_DIM, generator=g) * 0.1).to(torch.bfloat16)
-        k = (torch.randn(kv_len, HEAD_DIM, generator=g) * 0.1).to(torch.bfloat16)
-        v = (torch.randn(kv_len, HEAD_DIM, generator=g) * 0.1).to(torch.bfloat16)
->       q_d = q.to(device)
-              ^^^^^^^^^^^^
-E       RuntimeError: copy_between_host_and_device_opapi:../torch_npu/csrc/aten/ops/op_api/CopyKernelOpApi.cpp:91 NPU function error: device error type 3, error code is 507015
-E       [ERROR] 2026-12-08-10:25:07 (PID:3860175, Device:0, RankID:-1) ERR00100 PTA call acl api failed
-E       [Error]: The aicore execution is abnormal. 
-E               Rectify the fault based on the error information in the ascend log.
-E       EE9999: Internal error!
-E       EE9999[PID: 3860175] 2026-12-08-10:25:07.616.884 (EE9999):  rtStreamSynchronize execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:76]
-E       TraceBack (most recent call last):
-
-test_mha_baseline.py:119: RuntimeError
+for checkout in ../mha-aive-2stage ../mha-aive-3stage; do
+  (
+    cd "$checkout" || exit 1
+    TILELANG_DISABLE_CACHE=1 python -m pytest -sv \
+      'mha/test_mha.py::test_mha_correctness[mha_static_q128-k128]'
+  )
+done
