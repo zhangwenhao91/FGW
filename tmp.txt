@@ -1,76 +1,10 @@
-原因分析 :
-原实现 的 Ascend MHA 前向算子按完整 Q tile 分配任务，每轮处理 KV 块时重复将同一 Q tile 搬入 L0。当 Q tile 数无法在 AIC 间均分时，最后一波任务的核利用率下降。首轮与 AscendC 对标时，8 个规格中有 6 个低于 `1.0×`。
+原实现按完整 Q tile 分配任务，并在处理每个 KV block 时将同一 Q tile 重复搬入 L0，增加了 KV 主循环内的搬运开销。当 Q tile 数无法均匀分配给 AIC 时，部分核会提前完成，算子耗时受工作量较大的核限制。
+
+PR #157 优化了 Ascend dense MHA 的内核数据流。分数矩阵改为计算 KQᵀ，使 Q tile 在整个 KV 循环期间驻留 L0B，由 K block 流式进入 L0A。向量侧按 query lane 执行 online softmax，使用四条独立累加链处理最大值和归一化分母，并将 BF16 概率直接写入 compact NZ，供后续 PV 矩阵乘法使用。KV 主循环采用两级流水。
+
+对 Q tile 数大于 AIC 数、无法整除且 KV > 256 的用例，将 (Q tile, KV block) 展平后按 AIC 划分连续任务区间，以减少核间负载差异。跨核拆分的 Q tile 先计算局部输出和 LSE，再按 LSE 加权归并。其他用例直接输出，避免引入中间缓冲和 merge 开销。
 
 
-
-最新优化版本 调整了 KV 循环的数据流和跨核调度。算子改为计算 `KQᵀ`，使 Q tile 驻留 L0B，沿 query 方向执行四路 softmax，将 BF16 概率直接写为 compact NZ，并采用两阶段流水。对需要拆分的输入，将 `(Q tile, KV block)` 展平后均分给 AIC，并对跨核的局部输出用 LSE 加权归并。小规格和可均分的完整 Q tile 直接输出。
-
-修改文件清单 :
-------软件问题单模板------------------
-【修订文件和Revision】
-上游基线为 https://github.com/tile-ai/tilelang PR #3896 的 `49a5122`。 PR #2 提交为 `e63d010`，目标分支为 `dangyw18/tilelang:mha-dynamic`。
-     文件路径及文件名                                                        revision
-examples/ascend/flash_attention/core.py                         e63d010
-examples/ascend/flash_attention/example_mha.py         e63d010
-处理意见 :
-【代码片段差异】修改内容见 PR #2 的 Files changed，包含相对基线的逐行增删标记。（https://github.com/dangyw18/tilelang/pull/2/files）
- 【代码修改部分是否有注释】是。源码注释说明了动态 workspace 形状绑定以及每个 Q tile 最多跨两个 AIC 的归并约束。问题单号、修改时间和修改人未写入源码注释，提交记录可在 PR 中核查。
- 【性能验证结果】 已在 Ascend 950 NPU 上与 AscendC 的 ops-transformer `flash_attn` 对标。双方使用同一份 BF16 输入，由 `msprof` 计时，每轮预热 2 次、测量 5 次，表中取 5 轮中位数。加速比最差为1.019×ASC。
-
-实现说明 :
-
-
-见附件
-
-测试建议 :
-1. 性能回归。在相同 NPU、CANN 和 TileLang 环境下，对上述 8 个规格复测。记录设备型号、软件版本、各轮延迟、中位数及未四舍五入的加速比。按原始中位延迟判断是否严格超过 `1.0×`，并单独复测接近阈值的 `7168 × 7168`。
-2. 精度回归。通过 PR #2 的 `compile_mha()` 入口覆盖 direct、partial + merge 和动态 Q 尾块。逐行比对 PyTorch SDPA，检查输出形状、FP32 类型和有限值。按 `max(abs(output - reference)) / max(abs(reference))` 计算相对误差，验收阈值为 `< 0.05`。
-3. 测试记录。归档原始性能和精度日志，记录 PR revision、输入规格、编译模式、延迟及误差数据。当前实测数据见下方测试报告和 PR 验证说明。 [PR #2 验证记录](https://github.com/dangyw18/tilelang/pull/2)
-开发人员测试报告 :
-【自验过程及结果】
-
- 已在 Ascend 950 上完成 8 组性能对照和 9 组精度回归。精度回归覆盖全部 8 个性能规格，并使用同一个动态 launcher 增测 `4097 × 256`。**9/9 通过**，所有规格均通过输出形状、FP32 类型和有限值检查。 [PR #2 精度验证记录](https://github.com/dangyw18/tilelang/pull/2)
-
-模式
-Q × KV
-最大绝对误差
-相对误差
-静态
-128 × 128
-0.00213909
-0.00304226
-静态
-1024 × 1024
-0.000845671
-0.00328018
-静态
-4096 × 4096
-0.000391476
-0.00256969
-静态
-7168 × 7168
-0.000406206
-0.00288857
-静态
-8192 × 16384
-0.000228964
-0.00360706
-静态
-32768 × 32768
-0.000168137
-0.00344345
-静态
-65536 × 65536
-0.000128169
-0.00369703
-动态
-4097 × 4096
-0.000372112
-0.00244258
-动态
-4097 × 256
-0.00192559
-0.00304290
-
-
-最大相对误差为 **0.3697%**，低于 **5%** 的验收阈值
+PR #157 文件	核心改动
+src/tileops/_kernels/ascend/attention/_mha_query_lanes.py	KQᵀ、Q 驻留 L0B、query-lane softmax、compact NZ 和两级 KV 流水
+src/tileops/_kernels/ascend/attention/mha_dense.py	direct / split-KV 的选择、按形状编译，以及跨核结果的 LSE merge
