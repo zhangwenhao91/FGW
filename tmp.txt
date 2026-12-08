@@ -1,3 +1,2 @@
-git pull origin main
-python -u probe_mha_aive.py \
-  --repo tilelang-op-tests --out "$work/repro-default" --pc-probe
+d="$work/repro-default/2stage-offset1-buffers2-qversion0"
+readelf -hWr "$d/kernel.aibin"
