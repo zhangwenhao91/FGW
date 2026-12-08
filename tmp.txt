@@ -1,11 +1,29 @@
-cd /home/z30086261/Q4-MHA
-d=aive-pc-01/2stage-offset1-buffers2-qversion0
-core=$(find "$d/core-dump" -type f -name '*.core' -print -quit)
-msdebug --core "$core"
+(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# cd /home/z30086261/Q4-MHA
+(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# d=aive-pc-01/2stage-offset1-buffers2-qversion0
+(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# core=$(find "$d/core-dump" -type f -name '*.core' -print -quit)
+(zwh-aive) root@ubuntu162:/home/z30086261/Q4-MHA# msdebug --core "$core"
+=================================================================
+                   >>>>>   MindStudio   <<<<<
+    THE END-TO-END TOOLCHAIN TO UNLEASH HUAWEI ASCEND COMPUTE
+=================================================================
 
-
-
-ascend info cores
-bt
-register read PC
-dis -b -p -c 12
+msdebug 26.2.0 (d88bdb8d66db24e2645adeaaeb4ad735e5a308a7)
+(msdebug) target create --core "aive-pc-01/2stage-offset1-buffers2-qversion0/core-dump/extra-info/data-dump/0/main_kernel_mix_aic.47.8.20261208104432863.core"
+Core file '/home/z30086261/Q4-MHA/aive-pc-01/2stage-offset1-buffers2-qversion0/core-dump/extra-info/data-dump/0/main_kernel_mix_aic.47.8.20261208104432863.core' (hiipu64) was loaded.
+[Switching to focus on Kernel main_kernel, CoreId 0, Type aic]
+* thread #1, stop reason = SU_ERROR
+    frame #0: 0x0000120049d053c0
+error: addr is not in range, please check command: ascend info summary
+Cannot read termcap database;
+using dumb terminal settings.
+(msdebug) ascend info cores
+error: Failed to get ascend info, reason: error: elf-core does not support get ascend device info.
+(msdebug) bt
+* thread #1, stop reason = SU_ERROR
+  * frame #0: 0x0000120049d053c0
+(msdebug) register read PC
+                            PC = 0x0000120049d053c0
+(msdebug) dis -b -p -c 12
+error: addr is not in range, please check command: ascend info summary
+error: Failed to disassemble memory at 0x120049d053c0.
+(msdebug)
