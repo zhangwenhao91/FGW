@@ -1,46 +1,12 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/Q4-MHA# cat pr42-accuracy.log 
-============================= test session starts ==============================
-platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh-tl-main/bin/python
-cachedir: .pytest_cache
-rootdir: /home/z30086261/tilelang-asc/examples
-configfile: pytest.ini
-plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
-collecting ... collected 5 items
+conda activate zwh-tl-main
+cd /home/z30086261/Q4-MHA
+set -o pipefail
 
-../tilelang-asc/examples/ascend/flash_attention/test_mha.py::test_max_relative_error[actual0-expected0-0.0] PASSED
-../tilelang-asc/examples/ascend/flash_attention/test_mha.py::test_max_relative_error[actual1-expected1-inf] PASSED
-../tilelang-asc/examples/ascend/flash_attention/test_mha.py::test_max_relative_error[actual2-expected2-0.25] PASSED
-../tilelang-asc/examples/ascend/flash_attention/test_mha.py::test_mha[static] [15:36:23] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
-[15:36:23] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
-[15:36:23] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
-[15:36:23] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
-[15:36:23] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
-[15:36:23] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
-[15:36:23] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
-2026-12-09 15:36:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `partial` with `out_idx=None`
-2026-12-09 15:36:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `partial`
-2026-12-09 15:36:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `merge` with `out_idx=None`
-2026-12-09 15:36:30  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `merge`
-PASSED
-../tilelang-asc/examples/ascend/flash_attention/test_mha.py::test_mha[dynamic] [15:36:42] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
-[15:36:42] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
-[15:36:42] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
-[15:36:42] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
-[15:36:42] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
-[15:36:42] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
-[15:36:42] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
-2026-12-09 15:36:30  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-09 15:36:33  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-2026-12-09 15:36:34  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `partial` with `out_idx=None`
-2026-12-09 15:37:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `partial`
-2026-12-09 15:37:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `merge` with `out_idx=None`
-2026-12-09 15:37:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `merge`
-PASSED
+git -C ../tilelang-asc log -1 --oneline
+ASCEND_NPU_ARCH=dav-3510 TILELANG_DISABLE_CACHE=1 \
+  python -u bench_tilelang_asc_pr42.py \
+  --tilelang-asc ../tilelang-asc \
+  --warmup 2 --repeat 5 --rounds 5 \
+  2>&1 | tee pr42-ascendc-perf-rerun.log
 
-=============================== warnings summary ===============================
-ascend/flash_attention/test_mha.py: 22 warnings
-  /root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
-    deprecated_warning(method_name, new_method_name, phaseout_version)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================== 5 passed, 22 warnings in 60.79s (0:01:00) ===================
+grep '"speedup_ascendc_over_pr42"' pr42-ascendc-perf-rerun.log
