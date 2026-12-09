@@ -1,7 +1,4 @@
-cd /home/z30086261/Q4-MHA
-git pull --ff-only origin main
-
-ASCEND_NPU_ARCH=dav-3510 TILELANG_DISABLE_CACHE=1 \
-  python -u bench_tilelang_asc_pr42.py \
-  --tilelang-asc ../tilelang-asc-pr42 \
-  2>&1 | tee pr42-ascendc-perf.log
+(zwh-tl-main) root@ubuntu162:/home/z30086261/tilelang-asc# git pull
+Already up to date.
+(zwh-tl-main) root@ubuntu162:/home/z30086261/tilelang-asc# git fetch origin refs/pull/42/head
+fatal: couldn't find remote ref refs/pull/42/head
