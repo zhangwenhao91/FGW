@@ -1,5 +1,11 @@
-cd /home/z30086261/tilelang-asc
-git remote -v
-git fetch https://github.com/yangsichan/tilelang-asc.git refs/pull/42/head &&
-  git switch --detach FETCH_HEAD &&
-  git log -1 --oneline
+export ASCEND_NPU_ARCH=dav-3510
+export TILELANG_DISABLE_CACHE=1
+set -o pipefail
+
+python -m pytest -sv examples/ascend/flash_attention/test_mha.py \
+  2>&1 | tee pr42-accuracy.log
+
+cd /home/z30086261/Q4-MHA
+git pull --ff-only origin main
+python -u bench_tilelang_asc_pr42.py --tilelang-asc ../tilelang-asc \
+  2>&1 | tee pr42-ascendc-perf.log
