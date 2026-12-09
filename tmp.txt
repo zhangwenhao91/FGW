@@ -1,11 +1,92 @@
-export ASCEND_NPU_ARCH=dav-3510
-export TILELANG_DISABLE_CACHE=1
-set -o pipefail
+(zwh-tl-main) root@ubuntu162:/home/z30086261/tilelang-asc# git fetch https://github.com/yangsichan/tilelang-asc.git refs/pull/42/head &&
+>   git switch --detach FETCH_HEAD &&
+>   git log -1 --oneline
+remote: Enumerating objects: 9, done.
+remote: Counting objects: 100% (4/4), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 9 (delta 2), reused 2 (delta 2), pack-reused 5 (from 1)
+Unpacking objects: 100% (9/9), 13.18 KiB | 435.00 KiB/s, done.
+From https://github.com/yangsichan/tilelang-asc
+ * branch              refs/pull/42/head -> FETCH_HEAD
+HEAD is now at 2b8f4191 [Ascend] Optimize MHA forward and support dynamic Q/KV lengths
+2b8f4191 (HEAD) [Ascend] Optimize MHA forward and support dynamic Q/KV lengths
+(zwh-tl-main) root@ubuntu162:/home/z30086261/tilelang-asc# 
+(zwh-tl-main) root@ubuntu162:/home/z30086261/tilelang-asc# set -o pipefail
+(zwh-tl-main) root@ubuntu162:/home/z30086261/tilelang-asc# python -m pytest -sv examples/ascend/flash_attention/test_mha.py \
+>   2>&1 | tee pr42-accuracy.log
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- /root/miniconda3/envs/zwh-tl-main/bin/python
+cachedir: .pytest_cache
+rootdir: /home/z30086261/tilelang-asc/examples
+configfile: pytest.ini
+plugins: xdist-3.6.1, repeat-0.9.4, anyio-4.16.0
+collecting ... collected 0 items / 1 error
+INTERNALERROR> Traceback (most recent call last):
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/_pytest/main.py", line 289, in wrap_session
+INTERNALERROR>     session.exitstatus = doit(config, session) or 0
+INTERNALERROR>                          ^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/_pytest/main.py", line 342, in _main
+INTERNALERROR>     config.hook.pytest_collection(session=session)
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+INTERNALERROR>     return self._hookexec(
+INTERNALERROR>            ^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/_pytest/logging.py", line 788, in pytest_collection
+INTERNALERROR>     return (yield)
+INTERNALERROR>             ^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/_pytest/warnings.py", line 99, in pytest_collection
+INTERNALERROR>     return (yield)
+INTERNALERROR>             ^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1450, in pytest_collection
+INTERNALERROR>     return (yield)
+INTERNALERROR>             ^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/_pytest/main.py", line 353, in pytest_collection
+INTERNALERROR>     session.perform_collect()
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/_pytest/main.py", line 816, in perform_collect
+INTERNALERROR>     hook.pytest_collection_modifyitems(
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+INTERNALERROR>     return self._hookexec(
+INTERNALERROR>            ^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+INTERNALERROR>     raise exception
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/_pytest/cacheprovider.py", line 443, in pytest_collection_modifyitems
+INTERNALERROR>     res = yield
+INTERNALERROR>           ^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+INTERNALERROR>     teardown.throw(exception)
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/_pytest/cacheprovider.py", line 373, in pytest_collection_modifyitems
+INTERNALERROR>     res = yield
+INTERNALERROR>           ^^^^^
+INTERNALERROR>   File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>           ^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/home/z30086261/tilelang-asc/examples/conftest.py", line 51, in pytest_collection_modifyitems
+INTERNALERROR>     import tilelang.testing
+INTERNALERROR>   File "/home/z30086261/tilelang-asc/tilelang/__init__.py", line 100, in <module>
+INTERNALERROR>     from .env import env as env  # noqa: F401
+INTERNALERROR>     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR>   File "/home/z30086261/tilelang-asc/tilelang/env.py", line 96, in <module>
+INTERNALERROR>     assert TL_LIBS and all(os.path.exists(i) for i in TL_LIBS), f"tilelang lib root do not exists: {TL_LIBS}"
+INTERNALERROR>            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+INTERNALERROR> AssertionError: tilelang lib root do not exists: ['/home/z30086261/tilelang-asc/build/lib', '/home/z30086261/tilelang-asc/build/tvm']
 
-python -m pytest -sv examples/ascend/flash_attention/test_mha.py \
-  2>&1 | tee pr42-accuracy.log
-
-cd /home/z30086261/Q4-MHA
-git pull --ff-only origin main
-python -u bench_tilelang_asc_pr42.py --tilelang-asc ../tilelang-asc \
-  2>&1 | tee pr42-ascendc-perf.log
+=============================== 1 error in 0.03s ===============================
+(zwh-tl-main) root@ubuntu162:/home/z30086261/tilelang-asc#
