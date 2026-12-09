@@ -1,10 +1,1 @@
-原实现按完整 Q tile 分配任务，并在处理每个 KV block 时将同一 Q tile 重复搬入 L0，增加了 KV 主循环内的搬运开销。当 Q tile 数无法均匀分配给 AIC 时，部分核会提前完成，算子耗时受工作量较大的核限制。
-
-PR #157 优化了 Ascend dense MHA 的内核数据流。分数矩阵改为计算 KQᵀ，使 Q tile 在整个 KV 循环期间驻留 L0B，由 K block 流式进入 L0A。向量侧按 query lane 执行 online softmax，使用四条独立累加链处理最大值和归一化分母，并将 BF16 概率直接写入 compact NZ，供后续 PV 矩阵乘法使用。KV 主循环采用两级流水。
-
-对 Q tile 数大于 AIC 数、无法整除且 KV > 256 的用例，将 (Q tile, KV block) 展平后按 AIC 划分连续任务区间，以减少核间负载差异。跨核拆分的 Q tile 先计算局部输出和 LSE，再按 LSE 加权归并。其他用例直接输出，避免引入中间缓冲和 merge 开销。
-
-
-PR #157 文件	核心改动
-src/tileops/_kernels/ascend/attention/_mha_query_lanes.py	KQᵀ、Q 驻留 L0B、query-lane softmax、compact NZ 和两级 KV 流水
-src/tileops/_kernels/ascend/attention/mha_dense.py	direct / split-KV 的选择、按形状编译，以及跨核结果的 LSE merge
+4f6fec4b-fccf-4656-be2b-dcca43f78c
