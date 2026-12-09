@@ -1,4 +1,5 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/tilelang-asc# git pull
-Already up to date.
-(zwh-tl-main) root@ubuntu162:/home/z30086261/tilelang-asc# git fetch origin refs/pull/42/head
-fatal: couldn't find remote ref refs/pull/42/head
+cd /home/z30086261/tilelang-asc
+git remote -v
+git fetch https://github.com/yangsichan/tilelang-asc.git refs/pull/42/head &&
+  git switch --detach FETCH_HEAD &&
+  git log -1 --oneline
