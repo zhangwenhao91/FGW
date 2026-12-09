@@ -1,9 +1,8 @@
+conda activate zwh-tl-main
 cd /home/z30086261/Q4-MHA
-git pull --ff-only origin main
 set -o pipefail
 
-ASCEND_NPU_ARCH=dav-3510 TILELANG_DISABLE_CACHE=1 \
-  python -u bench_tilelang_asc_pr42.py \
-  --tilelang-asc ../tilelang-asc \
-  --warmup 2 --repeat 5 --rounds 5 \
-  2>&1 | tee pr42-ascendc-perf-rerun-8cases.log
+git -C ../tilelang-asc fetch https://github.com/yangsichan/tilelang-asc.git refs/pull/42/head &&
+git -C ../tilelang-asc switch --detach 2fd15b81517ace76719cc30761f0412c79b62fe4 &&
+git -C ../tilelang-asc log -1 --oneline &&
+git pull --ff-only origin main
