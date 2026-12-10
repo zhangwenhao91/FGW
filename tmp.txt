@@ -1,10 +1,12 @@
-python - <<'PY'
-import json
-from pathlib import Path
-
-for variant in ("p2", "p3"):
-    path = Path(f"local-profile-{variant}/raw/cube_wait_mapping.json")
-    waits = json.loads(path.read_text(encoding="utf-8"))["trace_waits"]
-    count = sum(row["count"] for row in waits if row["pc"] is not None)
-    print(f"{variant}: {count}")
-PY
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python - <<'PY'
+> import json
+> from pathlib import Path
+> 
+> for variant in ("p2", "p3"):
+>     path = Path(f"local-profile-{variant}/raw/cube_wait_mapping.json")
+>     waits = json.loads(path.read_text(encoding="utf-8"))["trace_waits"]
+>     count = sum(row["count"] for row in waits if row["pc"] is not None)
+>     print(f"{variant}: {count}")
+> PY
+p2: 427
+p3: 306
