@@ -1,2 +1,12 @@
-find local-profile-cube-stages-window8/raw/p2 -type f \
-  \( -name trace.json -o -name trace.json.gz \) -print
+python - <<'PY'
+import json
+import shutil
+from pathlib import Path
+from diagnose_cube_stages import capture
+
+msprof = shutil.which("msprof")
+if not msprof:
+    raise SystemExit("msprof is missing from PATH")
+raw = Path("local-profile-cube-stages-window8-p2-retry/raw/p2").resolve()
+print(json.dumps(capture(msprof, raw, 2, 12, 8), indent=2))
+PY
