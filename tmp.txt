@@ -1,4 +1,38 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261# git clone https://github.com/zhangwenhao91/ascend950-mha-fp16.git
-Cloning into 'ascend950-mha-fp16'...
-remote: Repository not found.
-fatal: repository 'https://github.com/zhangwenhao91/ascend950-mha-fp16.git/' not found
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python -m pytest -q -s test_mha_fp16.py 
+2026-12-10 14:50:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 14:50:23  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+PASS static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
+.2026-12-10 14:50:24  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 14:50:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+PASS dynamic q=4096 kv=128 max_abs=0.000298679 rel=0.000312408 limit=0.05
+PASS dynamic q=4097 kv=128 max_abs=0.000324726 rel=0.000334359 limit=0.05
+PASS dynamic q=4097 kv=256 max_abs=0.000258803 rel=0.000261485 limit=0.05
+.
+=========================================================================================================================================================================== warnings summary ============================================================================================================================================================================
+test_mha_fp16.py::test_mha_fp16[static]
+test_mha_fp16.py::test_mha_fp16[static]
+test_mha_fp16.py::test_mha_fp16[static]
+test_mha_fp16.py::test_mha_fp16[static]
+test_mha_fp16.py::test_mha_fp16[dynamic]
+test_mha_fp16.py::test_mha_fp16[dynamic]
+test_mha_fp16.py::test_mha_fp16[dynamic]
+test_mha_fp16.py::test_mha_fp16[dynamic]
+  /root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 8 warnings in 9.67s
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python test_mha_fp16.py --benchmark
+2026-12-10 14:53:05  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 14:53:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+PASS static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
+BASELINE static q=4096 kv=4096 latency_us=54.632
+2026-12-10 14:53:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 14:53:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+PASS dynamic q=4096 kv=128 max_abs=0.000298679 rel=0.000312408 limit=0.05
+BASELINE dynamic q=4096 kv=128 latency_us=9.083
+PASS dynamic q=4097 kv=128 max_abs=0.000324726 rel=0.000334359 limit=0.05
+BASELINE dynamic q=4097 kv=128 latency_us=9.006
+PASS dynamic q=4097 kv=256 max_abs=0.000258803 rel=0.000261485 limit=0.05
+BASELINE dynamic q=4097 kv=256 latency_us=10.385
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16#
