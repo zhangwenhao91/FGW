@@ -1,4 +1,12 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# find local-profile-p2/raw local-profile-p3/raw -type f \
->   \( -name '*.o' -o -name '*.elf' -o -name '*.so' -o -name '*.cubin' \) -print
-local-profile-p2/raw/OPPROF_20261210163735_PICGGDVKJMKHSPSG/dump/aicore_binary.o
-local-profile-p3/raw/OPPROF_20261210163913_UGULSFNGIZBCHAAC/dump/aicore_binary.o
+for v in p2 p3; do
+  raw="local-profile-$v/raw"
+  obj=$(find "$raw" -name aicore_binary.o -print -quit)
+  printf '\n%s\n' "$v"
+  python -c '
+import json, sys
+rows = json.load(open(sys.argv[1]))["trace_waits"]
+pcs = dict.fromkeys(row["pc"] for row in rows if row["pc"] is not None)
+print("\n".join(list(pcs)[:8]))
+' "$raw/cube_wait_mapping.json" |
+    llvm-symbolizer --obj="$obj" --inlines
+done
