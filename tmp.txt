@@ -1,20 +1,20 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_p_ub_depth.py 
-2026-12-10 19:51:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 19:51:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-2026-12-10 19:51:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 19:51:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-Generated code audit files: /home/z30086261/ascend950-mha-fp16/local-profile-p-ub-audit-llpb5ij8
-AUDIT PASS ub_slots=2,3 l1_slots=2,2 handoff_schedule_or_sync_changed=True
-PASS ub2_l1_2 static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-PASS ub3_l1_2 static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_v_l0_transpose.py 
+2026-12-10 19:55:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 19:55:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-12-10 19:55:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 19:55:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+V_GM_TO_L1 p2 copy_modes=dn2nz
+V_GM_TO_L1 p2_v_transpose_l0 copy_modes=nd2nz
+PASS p2 static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
+PASS p2_v_transpose_l0 static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
 TIMING static q=4096 kv=4096 backend=msprof_detail warmup=30 repeat=500
-PAIR 01 AB ub2_l1_2_us=52.303 ub3_l1_2_us=52.274 speedup=1.0006x
-PAIR 02 BA ub2_l1_2_us=52.291 ub3_l1_2_us=52.312 speedup=0.9996x
-PAIR 03 AB ub2_l1_2_us=52.300 ub3_l1_2_us=52.317 speedup=0.9997x
-PAIR 04 BA ub2_l1_2_us=52.308 ub3_l1_2_us=52.283 speedup=1.0005x
-PAIR 05 AB ub2_l1_2_us=52.288 ub3_l1_2_us=52.329 speedup=0.9992x
-PAIR 06 BA ub2_l1_2_us=52.330 ub3_l1_2_us=52.324 speedup=1.0001x
-PAIR 07 AB ub2_l1_2_us=52.313 ub3_l1_2_us=52.288 speedup=1.0005x
-PAIR 08 BA ub2_l1_2_us=52.273 ub3_l1_2_us=52.291 speedup=0.9997x
-SUMMARY pairs=8 baseline_median_us=52.301 candidate_median_us=52.302 paired_median_speedup=0.9999x paired_median_latency_reduction_pct=-0.01
-PERF FAIL latency_reduction_pct=-0.01 minimum_pct=2.00
+PAIR 01 AB p2_us=52.244 p2_v_transpose_l0_us=52.258 speedup=0.9997x
+PAIR 02 BA p2_us=52.260 p2_v_transpose_l0_us=52.265 speedup=0.9999x
+PAIR 03 AB p2_us=52.326 p2_v_transpose_l0_us=52.280 speedup=1.0009x
+PAIR 04 BA p2_us=52.258 p2_v_transpose_l0_us=52.248 speedup=1.0002x
+PAIR 05 AB p2_us=52.324 p2_v_transpose_l0_us=52.288 speedup=1.0007x
+PAIR 06 BA p2_us=52.287 p2_v_transpose_l0_us=52.272 speedup=1.0003x
+PAIR 07 AB p2_us=52.296 p2_v_transpose_l0_us=52.223 speedup=1.0014x
+PAIR 08 BA p2_us=52.287 p2_v_transpose_l0_us=52.224 speedup=1.0012x
+SUMMARY pairs=8 baseline_median_us=52.287 candidate_median_us=52.261 paired_median_speedup=1.0005x paired_median_latency_reduction_pct=0.05
+PERF FAIL latency_reduction_pct=0.05 minimum_pct=2.00
