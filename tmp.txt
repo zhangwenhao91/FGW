@@ -1,12 +1,1 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_cube_stages.py --pv-ready --output local-profile-p2-pv-ready
-unsupported_generated_schedule
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-p2-pv-ready/summary.json 
-{
-  "variant": "p2",
-  "logical_kv_window": {
-    "first_tile": 12,
-    "tile_count": 8
-  },
-  "measurement": "instrumented_mte1_wait_regions",
-  "status": "unsupported_generated_schedule"
-}
+grep -E '^ValueError:' local-profile-p2-pv-ready/raw/p2/msprof.log | tail -n 1
