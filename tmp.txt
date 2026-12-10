@@ -1,50 +1,59 @@
-p2
+python - <<'PY'
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
 
-tl_kernel.asc:0:0
+from analyze_cube_waits import inspect_source, normalize_pc
+from diagnose_static_overlap import trace_events
 
+for variant in ("p2", "p3"):
+    raw = Path(f"local-profile-{variant}/raw")
+    objects = list(raw.rglob("aicore_binary.o"))
+    traces = list(raw.rglob("trace.json")) + list(raw.rglob("trace.json.gz"))
+    if len(objects) != 1 or len(traces) != 1:
+        raise SystemExit(f"{variant}: 需要恰好一个设备对象和一份 trace")
 
-tl_kernel.asc:0:0
+    source = raw / "tl_kernel.asc"
+    _, sites, _ = inspect_source(
+        source.read_text(encoding="utf-8").splitlines(), set(), set()
+    )
+    if set(sites.values()) != {"QK", "PV"}:
+        raise SystemExit(f"{variant}: 生成代码中未能确认 QK/PV 的 MMAD 行")
 
+    pcs = Counter()
+    for event in trace_events(traces[0]):
+        if event.get("ph") == "X" and str(event.get("name", "")).upper().startswith("MMAD"):
+            pc = normalize_pc(event.get("args", {}).get("pc_addr"))
+            if pc is not None:
+                pcs[pc] += 1
 
-tl_kernel.asc:0:0
+    counts = Counter()
+    for pc, count in pcs.items():
+        try:
+            result = subprocess.run(
+                ["llvm-symbolizer", f"--obj={objects[0]}", "--inlines", pc],
+                capture_output=True, text=True, check=True,
+            )
+        except (OSError, subprocess.CalledProcessError):
+            raise SystemExit(f"{variant}: llvm-symbolizer 执行失败") from None
 
+        phases = set()
+        has_line_zero = False
+        for frame in result.stdout.splitlines():
+            match = re.fullmatch(r"(.+?):(\d+):(\d+)", frame.strip())
+            if not match:
+                continue
+            filename, line, _ = match.groups()
+            line = int(line)
+            has_line_zero |= line == 0
+            if Path(filename).name == source.name and line in sites:
+                phases.add(sites[line])
 
-tl_kernel.asc:0:0
+        if len(phases) == 1:
+            counts[phases.pop()] += count
+        elif not phases and has_line_zero:
+            counts["line0"] += count
 
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
-
-
-p3
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
-
-
-tl_kernel.asc:0:0
+    print(f"{variant} QK={counts['QK']} PV={counts['PV']} line0={counts['line0']}")
+PY
