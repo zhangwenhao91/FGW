@@ -1,45 +1,12 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python - <<'PY'
-> import json
-> import shutil
-> from pathlib import Path
-> from diagnose_cube_stages import capture
-> 
-> msprof = shutil.which("msprof")
-> if not msprof:
->     raise SystemExit("msprof is missing from PATH")
-> raw = Path("local-profile-cube-stages-window8-p2-retry2/raw/p2").resolve()
-> print(json.dumps(capture(msprof, raw, 2, 12, 8), indent=2))
-> PY
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_cube_stages.py --pv-ready --output local-profile-p2-pv-ready
+unsupported_generated_schedule
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-p2-pv-ready/summary.json 
 {
-  "status": "ok",
-  "cube_tracks_with_regions": 6,
-  "complete_cube_tracks": 6,
-  "expected_regions_per_phase_window_per_track": 8,
-  "phases": {
-    "QK": {
-      "dependency_wait": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": 0.094242,
-        "max_total_us_per_complete_track": 0.112727
-      },
-      "mmad": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": 2.612727,
-        "max_total_us_per_complete_track": 2.654545
-      }
-    },
-    "PV": {
-      "dependency_wait": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": 0.061818,
-        "max_total_us_per_complete_track": 0.102424
-      },
-      "mmad": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": 2.575152,
-        "max_total_us_per_complete_track": 2.617576
-      }
-    }
-  }
+  "variant": "p2",
+  "logical_kv_window": {
+    "first_tile": 12,
+    "tile_count": 8
+  },
+  "measurement": "instrumented_mte1_wait_regions",
+  "status": "unsupported_generated_schedule"
 }
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16#
