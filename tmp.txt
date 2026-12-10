@@ -1,61 +1,17 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_defaults.py 
-2026-12-10 15:44:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 15:44:22  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-2026-12-10 15:44:22  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 15:44:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-PASS baseline static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-PASS default static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-2026-12-10 15:44:26  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 15:44:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-2026-12-10 15:44:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 15:44:32  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-PASS baseline dynamic q=4096 kv=128 max_abs=0.000298679 rel=0.000312408 limit=0.05
-PASS default dynamic q=4096 kv=128 max_abs=0.000298679 rel=0.000312408 limit=0.05
-PASS baseline dynamic q=4097 kv=128 max_abs=0.000324726 rel=0.000334359 limit=0.05
-PASS default dynamic q=4097 kv=128 max_abs=0.000324726 rel=0.000334359 limit=0.05
-PASS baseline dynamic q=4097 kv=256 max_abs=0.000258803 rel=0.000261485 limit=0.05
-PASS default dynamic q=4097 kv=256 max_abs=0.000258803 rel=0.000261485 limit=0.05
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_early_v.py 
+2026-12-10 15:54:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 15:54:45  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-12-10 15:54:45  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 15:54:48  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+PASS resident_q static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
+PASS early_v static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
 TIMING static q=4096 kv=4096 backend=msprof_detail warmup=30 repeat=500
-PAIR 01 AB baseline_us=54.525 default_us=53.330 speedup=1.0224x
-PAIR 02 BA baseline_us=54.537 default_us=53.356 speedup=1.0221x
-PAIR 03 AB baseline_us=54.433 default_us=53.326 speedup=1.0208x
-PAIR 04 BA baseline_us=54.522 default_us=53.375 speedup=1.0215x
-PAIR 05 AB baseline_us=54.451 default_us=53.348 speedup=1.0207x
-PAIR 06 BA baseline_us=54.492 default_us=53.369 speedup=1.0210x
-PAIR 07 AB baseline_us=54.457 default_us=53.338 speedup=1.0210x
-PAIR 08 BA baseline_us=54.562 default_us=53.379 speedup=1.0221x
-SUMMARY pairs=8 baseline_median_us=54.507 candidate_median_us=53.352 paired_median_speedup=1.0213x paired_median_latency_reduction_pct=2.08
-TIMING dynamic q=4096 kv=128 backend=msprof_detail warmup=30 repeat=500
-PAIR 01 AB baseline_us=9.111 default_us=9.132 speedup=0.9977x
-PAIR 02 BA baseline_us=9.103 default_us=9.119 speedup=0.9982x
-PAIR 03 AB baseline_us=9.108 default_us=9.142 speedup=0.9962x
-PAIR 04 BA baseline_us=9.122 default_us=9.108 speedup=1.0016x
-PAIR 05 AB baseline_us=9.131 default_us=9.116 speedup=1.0016x
-PAIR 06 BA baseline_us=9.120 default_us=9.117 speedup=1.0004x
-PAIR 07 AB baseline_us=9.131 default_us=9.121 speedup=1.0010x
-PAIR 08 BA baseline_us=9.113 default_us=9.127 speedup=0.9985x
-SUMMARY pairs=8 baseline_median_us=9.116 candidate_median_us=9.120 paired_median_speedup=0.9994x paired_median_latency_reduction_pct=-0.06
-TIMING dynamic q=4097 kv=128 backend=msprof_detail warmup=30 repeat=500
-PAIR 01 AB baseline_us=8.961 default_us=8.985 speedup=0.9974x
-PAIR 02 BA baseline_us=8.968 default_us=8.976 speedup=0.9991x
-PAIR 03 AB baseline_us=8.976 default_us=8.970 speedup=1.0006x
-PAIR 04 BA baseline_us=8.995 default_us=8.960 speedup=1.0039x
-PAIR 05 AB baseline_us=8.988 default_us=8.961 speedup=1.0030x
-PAIR 06 BA baseline_us=8.977 default_us=8.977 speedup=1.0001x
-PAIR 07 AB baseline_us=8.953 default_us=8.990 speedup=0.9959x
-PAIR 08 BA baseline_us=8.967 default_us=8.995 speedup=0.9969x
-SUMMARY pairs=8 baseline_median_us=8.972 candidate_median_us=8.976 paired_median_speedup=0.9996x paired_median_latency_reduction_pct=-0.04
-TIMING dynamic q=4097 kv=256 backend=msprof_detail warmup=30 repeat=500
-PAIR 01 AB baseline_us=10.398 default_us=10.394 speedup=1.0003x
-PAIR 02 BA baseline_us=10.424 default_us=10.393 speedup=1.0030x
-PAIR 03 AB baseline_us=10.409 default_us=10.408 speedup=1.0001x
-PAIR 04 BA baseline_us=10.409 default_us=10.408 speedup=1.0001x
-PAIR 05 AB baseline_us=10.381 default_us=10.404 speedup=0.9977x
-PAIR 06 BA baseline_us=10.392 default_us=10.407 speedup=0.9986x
-PAIR 07 AB baseline_us=10.415 default_us=10.393 speedup=1.0021x
-PAIR 08 BA baseline_us=10.421 default_us=10.393 speedup=1.0027x
-SUMMARY pairs=8 baseline_median_us=10.409 candidate_median_us=10.399 paired_median_speedup=1.0002x paired_median_latency_reduction_pct=0.02
-PERF PASS static q=4096 kv=4096 latency_reduction_pct=2.08 minimum_pct=2.00
-PERF PASS dynamic q=4096 kv=128 latency_reduction_pct=-0.06 minimum_pct=-2.00
-PERF PASS dynamic q=4097 kv=128 latency_reduction_pct=-0.04 minimum_pct=-2.00
-PERF PASS dynamic q=4097 kv=256 latency_reduction_pct=0.02 minimum_pct=-2.00
+PAIR 01 AB resident_q_us=53.492 early_v_us=53.825 speedup=0.9938x
+PAIR 02 BA resident_q_us=53.475 early_v_us=53.788 speedup=0.9942x
+PAIR 03 AB resident_q_us=53.510 early_v_us=53.787 speedup=0.9948x
+PAIR 04 BA resident_q_us=53.498 early_v_us=53.789 speedup=0.9946x
+PAIR 05 AB resident_q_us=53.501 early_v_us=53.758 speedup=0.9952x
+PAIR 06 BA resident_q_us=53.504 early_v_us=53.746 speedup=0.9955x
+PAIR 07 AB resident_q_us=53.501 early_v_us=53.836 speedup=0.9938x
+PAIR 08 BA resident_q_us=53.523 early_v_us=53.852 speedup=0.9939x
+SUMMARY pairs=8 baseline_median_us=53.501 candidate_median_us=53.788 paired_median_speedup=0.9944x paired_median_latency_reduction_pct=-0.56
