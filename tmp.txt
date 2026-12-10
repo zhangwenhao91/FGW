@@ -1,2 +1,3 @@
-p2 QK=0 PV=0 line0=282
-p3 QK=0 PV=0 line0=268
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_cube_stages.py 
+p2: ok
+p3: no_complete_cube_tracks
