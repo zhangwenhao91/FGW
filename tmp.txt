@@ -1,18 +1,100 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_p_buffer_depth.py 
-2026-12-10 16:34:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 16:34:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-2026-12-10 16:34:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 16:34:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-PASS p_buffers_2 static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-PASS p_buffers_3 static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-TIMING static q=4096 kv=4096 backend=msprof_detail warmup=30 repeat=500
-PAIR 01 AB p_buffers_2_us=52.309 p_buffers_3_us=53.862 speedup=0.9712x
-PAIR 02 BA p_buffers_2_us=52.270 p_buffers_3_us=53.822 speedup=0.9712x
-PAIR 03 AB p_buffers_2_us=52.277 p_buffers_3_us=53.850 speedup=0.9708x
-PAIR 04 BA p_buffers_2_us=52.299 p_buffers_3_us=53.846 speedup=0.9713x
-PAIR 05 AB p_buffers_2_us=52.343 p_buffers_3_us=53.859 speedup=0.9719x
-PAIR 06 BA p_buffers_2_us=52.254 p_buffers_3_us=53.826 speedup=0.9708x
-PAIR 07 AB p_buffers_2_us=52.277 p_buffers_3_us=53.850 speedup=0.9708x
-PAIR 08 BA p_buffers_2_us=52.280 p_buffers_3_us=53.830 speedup=0.9712x
-SUMMARY pairs=8 baseline_median_us=52.279 candidate_median_us=53.848 paired_median_speedup=0.9712x paired_median_latency_reduction_pct=-2.97
-PERF FAIL latency_reduction_pct=-2.97 minimum_pct=2.00
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-p2/summary.json 
+{
+  "case": "static_4096_4096_fp16_3stage",
+  "scope": "sampled_tracks_global_time_union",
+  "possible_truncation": false,
+  "instruction_counts": {
+    "MTE2": 312,
+    "CUBE": 282,
+    "VECTOR": 859,
+    "K": 0,
+    "V": 0,
+    "unattributed": 312
+  },
+  "tracks_seen": {
+    "MTE2": 6,
+    "CUBE": 6,
+    "VECTOR": 12
+  },
+  "observed_wait_instruction_intervals": {
+    "MTE2": {
+      "tracks_with_wait_events": 6,
+      "median_us": 14.88394,
+      "max_us": 24.941212
+    },
+    "CUBE": {
+      "tracks_with_wait_events": 6,
+      "median_us": 28.291212,
+      "max_us": 33.264848
+    },
+    "VECTOR": {
+      "tracks_with_wait_events": 12,
+      "median_us": 33.419091,
+      "max_us": 43.60182
+    }
+  },
+  "all_mte2_observed": {
+    "transfer_active_us": 37.742428,
+    "overlap_cube_us": 36.713944,
+    "overlap_vector_us": 36.773943,
+    "overlap_either_compute_us": 37.246065,
+    "uncovered_transfer_us": 0.496364
+  },
+  "mte2_outside_cube_per_trace_process_us": {
+    "count": 6,
+    "median": 5.418483999999999,
+    "max": 8.519392
+  },
+  "status": "kv_source_mapping_required",
+  "variant": "resident_q_p2"
+}
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-p3/summary.json 
+{
+  "case": "static_4096_4096_fp16_3stage",
+  "scope": "sampled_tracks_global_time_union",
+  "possible_truncation": false,
+  "instruction_counts": {
+    "MTE2": 302,
+    "CUBE": 268,
+    "VECTOR": 912,
+    "K": 0,
+    "V": 0,
+    "unattributed": 302
+  },
+  "tracks_seen": {
+    "MTE2": 6,
+    "CUBE": 6,
+    "VECTOR": 12
+  },
+  "observed_wait_instruction_intervals": {
+    "MTE2": {
+      "tracks_with_wait_events": 6,
+      "median_us": 1.535455,
+      "max_us": 30.451516
+    },
+    "CUBE": {
+      "tracks_with_wait_events": 6,
+      "median_us": 29.746059,
+      "max_us": 37.025457
+    },
+    "VECTOR": {
+      "tracks_with_wait_events": 12,
+      "median_us": 15.063939,
+      "max_us": 42.531516
+    }
+  },
+  "all_mte2_observed": {
+    "transfer_active_us": 34.838789,
+    "overlap_cube_us": 33.914549,
+    "overlap_vector_us": 33.701216,
+    "overlap_either_compute_us": 34.569092,
+    "uncovered_transfer_us": 0.269697
+  },
+  "mte2_outside_cube_per_trace_process_us": {
+    "count": 6,
+    "median": 6.271209000000001,
+    "max": 7.333334
+  },
+  "status": "kv_source_mapping_required",
+  "variant": "resident_q_p3"
+}
