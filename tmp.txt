@@ -1,27 +1,14 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16/local-profile-cube-stages-window8-p2-retry/raw/p2/OPPROF_20261210191353_ZIWYHRFIWNLRHGXL# grep -Ein 'error|failed|exception|traceback|callback|matched|not found|no kernel|compile' \
->   ../msprof.log | tail -n 30
-10:2026-12-10 19:13:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `mha_cube_stages` with `out_idx=-1`
-11:Traceback (most recent call last):
-18:    kernel = compile_mha(
-20:  File "/home/z30086261/ascend950-mha-fp16/test_mha_fp16.py", line 42, in compile_mha
-21:    return tilelang.compile(
-23:  File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/tilelang/jit/__init__.py", line 165, in compile
-33:    adapter = self._compile_and_create_adapter(func, out_idx)
-35:  File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/tilelang/jit/kernel.py", line 285, in _compile_and_create_adapter
-36:    self.artifact = self._compile_artifact(tilelang_func, pass_configs, compile_metadata)
-38:  File "/root/miniconda3/envs/zwh-tl-main/lib/python3.12/site-packages/tilelang/jit/kernel.py", line 326, in _compile_artifact
-45:    codegen_mod = device_codegen(device_mod, context) if enable_device_compile else device_codegen_without_compile(device_mod, context)
-48:    return context.codegen_device(device_mod, compile_device=True)
-51:    return self.module.codegen_device(mod, self.target, compile_device=compile_device)
-54:    return self.get_device_codegen(target).lower(mod, target, compile_device=compile_device)
-73:  File "<unknown>", line 0, in TVMFFIPyCallback(void*, TVMFFIAny const*, int, TVMFFIAny*)
-74:  File "<unknown>", line 0, in TVMFFIPyCallManager::ForwardPyErrorToFFI()
-75:  File "<unknown>", line 0, in TVMFFICyErrorSetRaisedFromPyError(_object*)
-83:    raise ValueError("Could not verify a 32-tile schedule guard around MMAD")
-85:ValueError: Could not verify a 32-tile schedule guard around MMAD
-86:[ERROR] 2026-12-10-19:13:57 (PID:2825731, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
-88:[ERROR] Get profiling data failed.
-90:[WARN]  Running task failed, data parsing start
-91:[WARN]  No profiling data matched --kernel-name=mha_cube_stages. All kernels were filtered out or no matching dump was generated. Please confirm the kernel name or wildcard pattern.
-92:[WARN]  Profiling results are empty. No kernel profiling data was generated. Please check the dump output.
-93:[ERROR] Profiling data parse failed. Please check
+cd /home/z30086261/ascend950-mha-fp16
+git pull --ff-only
+python - <<'PY'
+import json
+import shutil
+from pathlib import Path
+from diagnose_cube_stages import capture
+
+msprof = shutil.which("msprof")
+if not msprof:
+    raise SystemExit("msprof is missing from PATH")
+raw = Path("local-profile-cube-stages-window8-p2-retry2/raw/p2").resolve()
+print(json.dumps(capture(msprof, raw, 2, 12, 8), indent=2))
+PY
