@@ -1,7 +1,4 @@
-probe=$(mktemp /tmp/pr42-short-kv-XXXXXX.py)
-sed 's/(4097, 4096),/(4097, 256),/' bench_tilelang_asc_pr42.py > "$probe"
-
-python -u "$probe" \
-  --tilelang-asc ../tilelang-asc \
-  --shape 4097 256 --warmup 2 --repeat 5 --rounds 5 \
-  2>&1 | tee pr42-ascendc-perf-2fd15b8-4097x256.log
+(zwh-tl-main) root@ubuntu162:/home/z30086261# git clone https://github.com/zhangwenhao91/ascend950-mha-fp16.git
+Cloning into 'ascend950-mha-fp16'...
+remote: Repository not found.
+fatal: repository 'https://github.com/zhangwenhao91/ascend950-mha-fp16.git/' not found
