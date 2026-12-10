@@ -1,11 +1,21 @@
-python - <<'PY'
-import json
-from pathlib import Path
-
-data = json.loads(Path("local-profile-cube-stages/summary.json").read_text())
-for variant, result in data["variants"].items():
-    print(variant, result["status"], "complete_tracks=", result["complete_cube_tracks"])
-    for phase, windows in result["phases"].items():
-        for kind, stats in windows.items():
-            print(phase, kind, "regions=", stats["regions_seen"])
-PY
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python - <<'PY'
+> import json
+> from pathlib import Path
+> 
+> data = json.loads(Path("local-profile-cube-stages/summary.json").read_text())
+> for variant, result in data["variants"].items():
+>     print(variant, result["status"], "complete_tracks=", result["complete_cube_tracks"])
+>     for phase, windows in result["phases"].items():
+>         for kind, stats in windows.items():
+>             print(phase, kind, "regions=", stats["regions_seen"])
+> PY
+p2 ok complete_tracks= 1
+QK dependency_wait regions= 190
+QK mmad regions= 187
+PV dependency_wait regions= 192
+PV mmad regions= 192
+p3 no_complete_cube_tracks complete_tracks= 0
+QK dependency_wait regions= 218
+QK mmad regions= 215
+PV dependency_wait regions= 224
+PV mmad regions= 223
