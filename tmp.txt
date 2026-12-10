@@ -1,28 +1,17 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_v_transpose.py 
-2026-12-10 15:22:50  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 15:22:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-2026-12-10 15:22:53  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 15:22:56  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_q_residency.py 
+2026-12-10 15:35:03  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 15:35:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-12-10 15:35:06  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 15:35:08  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
 PASS baseline static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-PASS candidate_pretransposed static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-PASS candidate_with_transpose static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-KERNEL_ONLY static q=4096 kv=4096 backend=msprof_detail
-PAIR 01 AB baseline_kernel_us=54.611 candidate_kernel_us=53.845 speedup=1.0142x
-PAIR 02 BA baseline_kernel_us=54.585 candidate_kernel_us=53.812 speedup=1.0144x
-PAIR 03 AB baseline_kernel_us=54.619 candidate_kernel_us=53.853 speedup=1.0142x
-PAIR 04 BA baseline_kernel_us=54.621 candidate_kernel_us=53.800 speedup=1.0153x
-PAIR 05 AB baseline_kernel_us=54.626 candidate_kernel_us=53.823 speedup=1.0149x
-PAIR 06 BA baseline_kernel_us=54.645 candidate_kernel_us=53.864 speedup=1.0145x
-PAIR 07 AB baseline_kernel_us=54.680 candidate_kernel_us=53.873 speedup=1.0150x
-PAIR 08 BA baseline_kernel_us=54.600 candidate_kernel_us=53.847 speedup=1.0140x
-SUMMARY pairs=8 baseline_median_us=54.620 candidate_median_us=53.846 paired_median_speedup=1.0144x paired_median_latency_reduction_pct=1.42
-END_TO_END static q=4096 kv=4096 backend=synchronized_host_wall
-PAIR 01 AB baseline_e2e_us=60.555 candidate_with_transpose_e2e_us=92.266 speedup=0.6563x
-PAIR 02 BA baseline_e2e_us=60.043 candidate_with_transpose_e2e_us=92.089 speedup=0.6520x
-PAIR 03 AB baseline_e2e_us=60.154 candidate_with_transpose_e2e_us=98.072 speedup=0.6134x
-PAIR 04 BA baseline_e2e_us=60.124 candidate_with_transpose_e2e_us=92.020 speedup=0.6534x
-PAIR 05 AB baseline_e2e_us=60.123 candidate_with_transpose_e2e_us=91.887 speedup=0.6543x
-PAIR 06 BA baseline_e2e_us=60.168 candidate_with_transpose_e2e_us=91.862 speedup=0.6550x
-PAIR 07 AB baseline_e2e_us=60.097 candidate_with_transpose_e2e_us=91.986 speedup=0.6533x
-PAIR 08 BA baseline_e2e_us=60.126 candidate_with_transpose_e2e_us=91.735 speedup=0.6554x
-SUMMARY pairs=8 baseline_median_us=60.125 candidate_median_us=92.003 paired_median_speedup=0.6538x paired_median_latency_reduction_pct=-52.94
+PASS resident_q static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
+TIMING static q=4096 kv=4096 backend=msprof_detail warmup=30 repeat=500
+PAIR 01 AB baseline_us=54.662 resident_q_us=53.462 speedup=1.0224x
+PAIR 02 BA baseline_us=54.587 resident_q_us=53.444 speedup=1.0214x
+PAIR 03 AB baseline_us=54.578 resident_q_us=53.453 speedup=1.0210x
+PAIR 04 BA baseline_us=54.575 resident_q_us=53.451 speedup=1.0210x
+PAIR 05 AB baseline_us=54.597 resident_q_us=53.454 speedup=1.0214x
+PAIR 06 BA baseline_us=54.586 resident_q_us=53.447 speedup=1.0213x
+PAIR 07 AB baseline_us=54.708 resident_q_us=53.427 speedup=1.0240x
+PAIR 08 BA baseline_us=54.585 resident_q_us=53.475 speedup=1.0207x
+SUMMARY pairs=8 baseline_median_us=54.587 candidate_median_us=53.452 paired_median_speedup=1.0213x paired_median_latency_reduction_pct=2.09
