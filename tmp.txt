@@ -1,18 +1,25 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_q_tile.py 
-2026-12-10 19:59:01  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 19:59:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-2026-12-10 19:59:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 19:59:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-PASS p2_q128 static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-PASS p2_q64 static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-TIMING static q=4096 kv=4096 backend=msprof_detail warmup=30 repeat=500
-PAIR 01 AB p2_q128_us=52.327 p2_q64_us=64.981 speedup=0.8053x
-PAIR 02 BA p2_q128_us=52.338 p2_q64_us=65.020 speedup=0.8050x
-PAIR 03 AB p2_q128_us=52.291 p2_q64_us=65.008 speedup=0.8044x
-PAIR 04 BA p2_q128_us=52.306 p2_q64_us=64.920 speedup=0.8057x
-PAIR 05 AB p2_q128_us=52.329 p2_q64_us=65.037 speedup=0.8046x
-PAIR 06 BA p2_q128_us=52.301 p2_q64_us=65.062 speedup=0.8039x
-PAIR 07 AB p2_q128_us=52.330 p2_q64_us=65.024 speedup=0.8048x
-PAIR 08 BA p2_q128_us=52.355 p2_q64_us=64.914 speedup=0.8065x
-SUMMARY pairs=8 baseline_median_us=52.328 candidate_median_us=65.014 paired_median_speedup=0.8049x paired_median_latency_reduction_pct=-24.24
-PERF FAIL latency_reduction_pct=-24.24 minimum_pct=2.00
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_auto_balance.py 
+2026-12-10 20:12:17  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 20:12:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-12-10 20:12:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main_with_lse` with `out_idx=[3, 4]`
+[20:12:22] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
+[20:12:22] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage S_ub uses a non-affine loop nest.
+[20:12:22] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
+[20:12:22] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
+[20:12:22] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
+[20:12:22] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage O_tmp_ub uses a non-affine loop nest.
+2026-12-10 20:12:26  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main_with_lse`
+DISPATCH cube_cores=28 route=selective_tail_split
+PASS p2 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
+PASS auto max_abs=5.30928e-05 rel=0.000348228 limit=0.05
+TIMING static q=4096 kv=4096 backend=synchronized_host_wall merge=included
+PAIR 01 AB p2_us=61.132 auto_us=72.465 speedup=0.8436x
+PAIR 02 BA p2_us=57.590 auto_us=66.484 speedup=0.8662x
+PAIR 03 AB p2_us=57.584 auto_us=66.006 speedup=0.8724x
+PAIR 04 BA p2_us=57.854 auto_us=66.049 speedup=0.8759x
+PAIR 05 AB p2_us=57.834 auto_us=65.837 speedup=0.8784x
+PAIR 06 BA p2_us=57.901 auto_us=65.942 speedup=0.8781x
+PAIR 07 AB p2_us=57.861 auto_us=65.793 speedup=0.8794x
+PAIR 08 BA p2_us=57.824 auto_us=65.808 speedup=0.8787x
+SUMMARY pairs=8 baseline_median_us=57.844 candidate_median_us=65.974 paired_median_speedup=0.8770x paired_median_latency_reduction_pct=-14.03
+PERF FAIL latency_reduction_pct=-14.03 minimum_pct=2.00
