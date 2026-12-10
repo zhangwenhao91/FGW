@@ -1,2 +1,30 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# grep -E '^ValueError:' local-profile-p2-pv-ready/raw/p2/msprof.log | tail -n 1
-ValueError: Could not identify the MTE1 readiness wait for P
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_cube_stages.py --pv-ready --output local-profile-p2-pv-ready-retry
+ok
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-p2-pv-ready-retry/summary.json 
+{
+  "variant": "p2",
+  "logical_kv_window": {
+    "first_tile": 12,
+    "tile_count": 8
+  },
+  "measurement": "instrumented_mte1_wait_regions",
+  "status": "ok",
+  "mte1_tracks_with_regions": 6,
+  "complete_mte1_tracks": 5,
+  "phases": {
+    "P": {
+      "readiness_wait": {
+        "regions_seen": 56,
+        "median_total_us_per_complete_track": 0.052121,
+        "max_total_us_per_complete_track": 0.081818
+      }
+    },
+    "V": {
+      "readiness_wait": {
+        "regions_seen": 56,
+        "median_total_us_per_complete_track": 0.033939,
+        "max_total_us_per_complete_track": 0.033939
+      }
+    }
+  }
+}
