@@ -1,2 +1,4 @@
-find local-profile-p2/raw local-profile-p3/raw -type f \
-  \( -name '*.o' -o -name '*.elf' -o -name '*.so' -o -name '*.cubin' \) -print
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# find local-profile-p2/raw local-profile-p3/raw -type f \
+>   \( -name '*.o' -o -name '*.elf' -o -name '*.so' -o -name '*.cubin' \) -print
+local-profile-p2/raw/OPPROF_20261210163735_PICGGDVKJMKHSPSG/dump/aicore_binary.o
+local-profile-p3/raw/OPPROF_20261210163913_UGULSFNGIZBCHAAC/dump/aicore_binary.o
