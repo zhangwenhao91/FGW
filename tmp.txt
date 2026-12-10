@@ -1,21 +1,49 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python - <<'PY'
-> import json
-> from pathlib import Path
-> 
-> data = json.loads(Path("local-profile-cube-stages/summary.json").read_text())
-> for variant, result in data["variants"].items():
->     print(variant, result["status"], "complete_tracks=", result["complete_cube_tracks"])
->     for phase, windows in result["phases"].items():
->         for kind, stats in windows.items():
->             print(phase, kind, "regions=", stats["regions_seen"])
-> PY
-p2 ok complete_tracks= 1
-QK dependency_wait regions= 190
-QK mmad regions= 187
-PV dependency_wait regions= 192
-PV mmad regions= 192
-p3 no_complete_cube_tracks complete_tracks= 0
-QK dependency_wait regions= 218
-QK mmad regions= 215
-PV dependency_wait regions= 224
-PV mmad regions= 223
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_cube_stages.py --output local-profile-cube-stages-window8
+p2: missing_or_ambiguous_trace
+p3: ok
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-cube-stages-window8/summary.json 
+{
+  "case": "static_4096_4096_fp16",
+  "measurement": "instrumented_cube_regions",
+  "logical_kv_window": {
+    "first_tile": 12,
+    "tile_count": 8
+  },
+  "variants": {
+    "p2": {
+      "status": "missing_or_ambiguous_trace"
+    },
+    "p3": {
+      "status": "ok",
+      "cube_tracks_with_regions": 6,
+      "complete_cube_tracks": 6,
+      "expected_regions_per_phase_window_per_track": 8,
+      "phases": {
+        "QK": {
+          "dependency_wait": {
+            "regions_seen": 48,
+            "median_total_us_per_complete_track": 0.004848,
+            "max_total_us_per_complete_track": 0.004848
+          },
+          "mmad": {
+            "regions_seen": 48,
+            "median_total_us_per_complete_track": 2.487273,
+            "max_total_us_per_complete_track": 2.487273
+          }
+        },
+        "PV": {
+          "dependency_wait": {
+            "regions_seen": 48,
+            "median_total_us_per_complete_track": 0.78303,
+            "max_total_us_per_complete_track": 0.876364
+          },
+          "mmad": {
+            "regions_seen": 48,
+            "median_total_us_per_complete_track": 2.612727,
+            "max_total_us_per_complete_track": 2.612727
+          }
+        }
+      }
+    }
+  }
+}
