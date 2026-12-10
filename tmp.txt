@@ -1,1 +1,2 @@
-grep -E '^ValueError:' local-profile-p2-pv-ready/raw/p2/msprof.log | tail -n 1
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# grep -E '^ValueError:' local-profile-p2-pv-ready/raw/p2/msprof.log | tail -n 1
+ValueError: Could not identify the MTE1 readiness wait for P
