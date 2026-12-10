@@ -1,18 +1,18 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_fused_softmax.py 
-2026-12-10 16:22:36  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 16:22:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-2026-12-10 16:22:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 16:22:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_p_buffer.py 
+2026-12-10 16:27:04  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 16:27:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-12-10 16:27:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
+2026-12-10 16:27:10  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
 PASS resident_q static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
-PASS fused_softmax static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
+PASS double_buffer_p static q=4096 kv=4096 max_abs=5.53131e-05 rel=0.00036279 limit=0.05
 TIMING static q=4096 kv=4096 backend=msprof_detail warmup=30 repeat=500
-PAIR 01 AB resident_q_us=53.492 fused_softmax_us=55.103 speedup=0.9708x
-PAIR 02 BA resident_q_us=53.497 fused_softmax_us=55.054 speedup=0.9717x
-PAIR 03 AB resident_q_us=53.501 fused_softmax_us=55.358 speedup=0.9665x
-PAIR 04 BA resident_q_us=53.500 fused_softmax_us=55.066 speedup=0.9716x
-PAIR 05 AB resident_q_us=53.495 fused_softmax_us=55.086 speedup=0.9711x
-PAIR 06 BA resident_q_us=53.493 fused_softmax_us=55.073 speedup=0.9713x
-PAIR 07 AB resident_q_us=53.512 fused_softmax_us=55.083 speedup=0.9715x
-PAIR 08 BA resident_q_us=53.513 fused_softmax_us=55.057 speedup=0.9720x
-SUMMARY pairs=8 baseline_median_us=53.498 candidate_median_us=55.078 paired_median_speedup=0.9714x paired_median_latency_reduction_pct=-2.95
-PERF FAIL latency_reduction_pct=-2.95 minimum_pct=2.00
+PAIR 01 AB resident_q_us=53.357 double_buffer_p_us=52.313 speedup=1.0200x
+PAIR 02 BA resident_q_us=53.322 double_buffer_p_us=52.278 speedup=1.0200x
+PAIR 03 AB resident_q_us=53.347 double_buffer_p_us=52.259 speedup=1.0208x
+PAIR 04 BA resident_q_us=53.340 double_buffer_p_us=52.304 speedup=1.0198x
+PAIR 05 AB resident_q_us=53.337 double_buffer_p_us=52.293 speedup=1.0200x
+PAIR 06 BA resident_q_us=53.340 double_buffer_p_us=52.290 speedup=1.0201x
+PAIR 07 AB resident_q_us=54.347 double_buffer_p_us=52.277 speedup=1.0396x
+PAIR 08 BA resident_q_us=53.359 double_buffer_p_us=52.243 speedup=1.0213x
+SUMMARY pairs=8 baseline_median_us=53.344 candidate_median_us=52.284 paired_median_speedup=1.0200x paired_median_latency_reduction_pct=1.96
+PERF FAIL latency_reduction_pct=1.96 minimum_pct=2.00
