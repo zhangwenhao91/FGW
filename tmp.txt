@@ -1,100 +1,76 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-p2/summary.json 
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-cube-waits/summary.json 
 {
-  "case": "static_4096_4096_fp16_3stage",
-  "scope": "sampled_tracks_global_time_union",
-  "possible_truncation": false,
-  "instruction_counts": {
-    "MTE2": 312,
-    "CUBE": 282,
-    "VECTOR": 859,
-    "K": 0,
-    "V": 0,
-    "unattributed": 312
-  },
-  "tracks_seen": {
-    "MTE2": 6,
-    "CUBE": 6,
-    "VECTOR": 12
-  },
-  "observed_wait_instruction_intervals": {
-    "MTE2": {
-      "tracks_with_wait_events": 6,
-      "median_us": 14.88394,
-      "max_us": 24.941212
+  "case": "static_4096_4096",
+  "captures": [
+    {
+      "variant": "resident_q_p2",
+      "status": "source_or_pc_mapping_required",
+      "source_mmad_sites": {
+        "QK": 1,
+        "PV": 1
+      },
+      "possible_truncation": false,
+      "cube_tracks": 6,
+      "attribution_counts": {
+        "source_frame": 0,
+        "reviewed_pc_map": 0,
+        "unattributed": 427
+      },
+      "wait_intervals_by_phase": {
+        "QK": {
+          "event_count": 0,
+          "tracks_with_events": 0,
+          "median_observed_us": null,
+          "max_observed_us": null
+        },
+        "PV": {
+          "event_count": 0,
+          "tracks_with_events": 0,
+          "median_observed_us": null,
+          "max_observed_us": null
+        },
+        "unattributed": {
+          "event_count": 427,
+          "tracks_with_events": 6,
+          "median_observed_us": 28.291212,
+          "max_observed_us": 33.264848
+        }
+      }
     },
-    "CUBE": {
-      "tracks_with_wait_events": 6,
-      "median_us": 28.291212,
-      "max_us": 33.264848
-    },
-    "VECTOR": {
-      "tracks_with_wait_events": 12,
-      "median_us": 33.419091,
-      "max_us": 43.60182
+    {
+      "variant": "resident_q_p3",
+      "status": "source_or_pc_mapping_required",
+      "source_mmad_sites": {
+        "QK": 1,
+        "PV": 1
+      },
+      "possible_truncation": false,
+      "cube_tracks": 6,
+      "attribution_counts": {
+        "source_frame": 0,
+        "reviewed_pc_map": 0,
+        "unattributed": 306
+      },
+      "wait_intervals_by_phase": {
+        "QK": {
+          "event_count": 0,
+          "tracks_with_events": 0,
+          "median_observed_us": null,
+          "max_observed_us": null
+        },
+        "PV": {
+          "event_count": 0,
+          "tracks_with_events": 0,
+          "median_observed_us": null,
+          "max_observed_us": null
+        },
+        "unattributed": {
+          "event_count": 306,
+          "tracks_with_events": 6,
+          "median_observed_us": 29.746059,
+          "max_observed_us": 37.025457
+        }
+      }
     }
-  },
-  "all_mte2_observed": {
-    "transfer_active_us": 37.742428,
-    "overlap_cube_us": 36.713944,
-    "overlap_vector_us": 36.773943,
-    "overlap_either_compute_us": 37.246065,
-    "uncovered_transfer_us": 0.496364
-  },
-  "mte2_outside_cube_per_trace_process_us": {
-    "count": 6,
-    "median": 5.418483999999999,
-    "max": 8.519392
-  },
-  "status": "kv_source_mapping_required",
-  "variant": "resident_q_p2"
-}
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-p3/summary.json 
-{
-  "case": "static_4096_4096_fp16_3stage",
-  "scope": "sampled_tracks_global_time_union",
-  "possible_truncation": false,
-  "instruction_counts": {
-    "MTE2": 302,
-    "CUBE": 268,
-    "VECTOR": 912,
-    "K": 0,
-    "V": 0,
-    "unattributed": 302
-  },
-  "tracks_seen": {
-    "MTE2": 6,
-    "CUBE": 6,
-    "VECTOR": 12
-  },
-  "observed_wait_instruction_intervals": {
-    "MTE2": {
-      "tracks_with_wait_events": 6,
-      "median_us": 1.535455,
-      "max_us": 30.451516
-    },
-    "CUBE": {
-      "tracks_with_wait_events": 6,
-      "median_us": 29.746059,
-      "max_us": 37.025457
-    },
-    "VECTOR": {
-      "tracks_with_wait_events": 12,
-      "median_us": 15.063939,
-      "max_us": 42.531516
-    }
-  },
-  "all_mte2_observed": {
-    "transfer_active_us": 34.838789,
-    "overlap_cube_us": 33.914549,
-    "overlap_vector_us": 33.701216,
-    "overlap_either_compute_us": 34.569092,
-    "uncovered_transfer_us": 0.269697
-  },
-  "mte2_outside_cube_per_trace_process_us": {
-    "count": 6,
-    "median": 6.271209000000001,
-    "max": 7.333334
-  },
-  "status": "kv_source_mapping_required",
-  "variant": "resident_q_p3"
+  ]
 }
