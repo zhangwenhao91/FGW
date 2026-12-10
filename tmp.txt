@@ -1,3 +1,11 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_cube_stages.py 
-p2: ok
-p3: no_complete_cube_tracks
+python - <<'PY'
+import json
+from pathlib import Path
+
+data = json.loads(Path("local-profile-cube-stages/summary.json").read_text())
+for variant, result in data["variants"].items():
+    print(variant, result["status"], "complete_tracks=", result["complete_cube_tracks"])
+    for phase, windows in result["phases"].items():
+        for kind, stats in windows.items():
+            print(phase, kind, "regions=", stats["regions_seen"])
+PY
