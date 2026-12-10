@@ -1,12 +1,29 @@
-python - <<'PY'
-import json
-import shutil
-from pathlib import Path
-from diagnose_cube_stages import capture
-
-msprof = shutil.which("msprof")
-if not msprof:
-    raise SystemExit("msprof is missing from PATH")
-raw = Path("local-profile-cube-stages-window8-p2-retry/raw/p2").resolve()
-print(json.dumps(capture(msprof, raw, 2, 12, 8), indent=2))
-PY
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# find local-profile-cube-stages-window8/raw/p2 -type f \
+>   \( -name trace.json -o -name trace.json.gz \) -print
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python - <<'PY'
+> import json
+> import shutil
+> from pathlib import Path
+> from diagnose_cube_stages import capture
+> 
+> msprof = shutil.which("msprof")
+> if not msprof:
+>     raise SystemExit("msprof is missing from PATH")
+> raw = Path("local-profile-cube-stages-window8-p2-retry/raw/p2").resolve()
+> print(json.dumps(capture(msprof, raw, 2, 12, 8), indent=2))
+> PY
+{
+  "status": "missing_or_ambiguous_trace"
+}
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cd local-profile-cube-stages-window8-p2-retry/raw/p2/
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16/local-profile-cube-stages-window8-p2-retry/raw/p2# ll
+total 20
+drwx------ 3 root root 4096 Dec 10 19:13 ./
+drwxr-xr-x 3 root root 4096 Dec 10 19:13 ../
+-rw-r--r-- 1 root root 6952 Dec 10 19:13 msprof.log
+drwxr-x--- 2 root root 4096 Dec 10 19:13 OPPROF_20261210191353_ZIWYHRFIWNLRHGXL/
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16/local-profile-cube-stages-window8-p2-retry/raw/p2# cd OPPROF_20261210191353_ZIWYHRFIWNLRHGXL/
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16/local-profile-cube-stages-window8-p2-retry/raw/p2/OPPROF_20261210191353_ZIWYHRFIWNLRHGXL# ll
+total 8
+drwxr-x--- 2 root root 4096 Dec 10 19:13 ./
+drwx------ 3 root root 4096 Dec 10 19:13 ../
