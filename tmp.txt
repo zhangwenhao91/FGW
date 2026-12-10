@@ -1,17 +1,29 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_stages.py 
-2026-12-10 15:09:09  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 15:09:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-2026-12-10 15:09:12  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=-1`
-2026-12-10 15:09:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
-PASS baseline_3stage dynamic q=4097 kv=256 max_abs=0.00022912 rel=0.000363188 limit=0.05
-PASS candidate_2stage dynamic q=4097 kv=256 max_abs=0.00022912 rel=0.000363188 limit=0.05
-TIMING dynamic q=4097 kv=256 backend=msprof_detail warmup=30 repeat=500
-PAIR 01 AB baseline_3stage_us=10.377 candidate_2stage_us=10.486 speedup=0.9896x
-PAIR 02 BA baseline_3stage_us=10.378 candidate_2stage_us=10.465 speedup=0.9917x
-PAIR 03 AB baseline_3stage_us=10.415 candidate_2stage_us=10.454 speedup=0.9963x
-PAIR 04 BA baseline_3stage_us=10.404 candidate_2stage_us=10.466 speedup=0.9940x
-PAIR 05 AB baseline_3stage_us=10.402 candidate_2stage_us=10.462 speedup=0.9943x
-PAIR 06 BA baseline_3stage_us=10.406 candidate_2stage_us=10.463 speedup=0.9945x
-PAIR 07 AB baseline_3stage_us=10.357 candidate_2stage_us=10.481 speedup=0.9881x
-PAIR 08 BA baseline_3stage_us=10.377 candidate_2stage_us=10.461 speedup=0.9919x
-SUMMARY pairs=8 baseline_median_us=10.390 candidate_median_us=10.464 paired_median_speedup=0.9930x paired_median_latency_reduction_pct=-0.71
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_static_overlap.py 
+kv_source_mapping_required: summary.json written in the output directory
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-overlap/summary.json 
+{
+  "case": "static_4096_4096_fp16_3stage",
+  "scope": "sampled_tracks_global_time_union",
+  "possible_truncation": false,
+  "instruction_counts": {
+    "MTE2": 246,
+    "CUBE": 275,
+    "VECTOR": 876,
+    "K": 0,
+    "V": 0,
+    "unattributed": 246
+  },
+  "tracks_seen": {
+    "MTE2": 6,
+    "CUBE": 6,
+    "VECTOR": 12
+  },
+  "all_mte2_observed": {
+    "transfer_active_us": 36.690303,
+    "overlap_cube_us": 35.108489,
+    "overlap_vector_us": 36.267273,
+    "overlap_either_compute_us": 36.267273,
+    "uncovered_transfer_us": 0.42303
+  },
+  "status": "kv_source_mapping_required"
+}
