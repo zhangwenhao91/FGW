@@ -1,5 +1,14 @@
-for v in p2 p3; do
-  printf '%s ' "$v"
-  jq '[.trace_waits[] | select(.pc != null) | .count] | add // 0' \
-    "local-profile-$v/raw/cube_wait_mapping.json"
-done
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# for v in p2 p3; do
+>   printf '%s ' "$v"
+>   jq '[.trace_waits[] | select(.pc != null) | .count] | add // 0' \
+>     "local-profile-$v/raw/cube_wait_mapping.json"
+> done
+p2 
+Command 'jq' not found, but can be installed with:
+
+apt install jq
+
+p3 
+Command 'jq' not found, but can be installed with:
+
+apt install jq
