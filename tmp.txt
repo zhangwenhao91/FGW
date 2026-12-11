@@ -1,101 +1,14 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-64k-pv-split-head-audit-pass/summary.json 
-{
-  "case": "dynamic_65536_65536_fp16",
-  "measurement": "forward_cube_occurrence_window",
-  "first_occurrence": 12,
-  "occurrence_count": 8,
-  "status": "no_complete_cube_tracks",
-  "cube_tracks_with_regions": 6,
-  "complete_cube_tracks": 0,
-  "expected_regions_per_phase_window_per_track": 8,
-  "phases": {
-    "QK": {
-      "dependency_wait": {
-        "regions_seen": 39,
-        "median_total_us_per_complete_track": null,
-        "max_total_us_per_complete_track": null
-      },
-      "mmad": {
-        "regions_seen": 39,
-        "median_total_us_per_complete_track": null,
-        "max_total_us_per_complete_track": null
-      }
-    },
-    "PV": {
-      "mmad": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": null,
-        "max_total_us_per_complete_track": null
-      },
-      "fix_to_cube_wait": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": null,
-        "max_total_us_per_complete_track": null
-      },
-      "mte1_to_cube_wait": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": null,
-        "max_total_us_per_complete_track": null
-      }
-    },
-    "PV_high": {
-      "mmad": {
-        "regions_seen": 39,
-        "median_total_us_per_complete_track": null,
-        "max_total_us_per_complete_track": null
-      },
-      "fix_to_cube_wait": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": null,
-        "max_total_us_per_complete_track": null
-      },
-      "mte1_to_cube_wait": {
-        "regions_seen": 46,
-        "median_total_us_per_complete_track": null,
-        "max_total_us_per_complete_track": null
-      }
-    }
-  }
-}
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-64k-pv-bashline/summary.json 
-{
-  "case": "dynamic_65536_65536_fp16",
-  "measurement": "forward_cube_occurrence_window",
-  "first_occurrence": 12,
-  "occurrence_count": 8,
-  "status": "ok",
-  "cube_tracks_with_regions": 6,
-  "complete_cube_tracks": 5,
-  "expected_regions_per_phase_window_per_track": 8,
-  "phases": {
-    "QK": {
-      "dependency_wait": {
-        "regions_seen": 47,
-        "median_total_us_per_complete_track": 0.004848,
-        "max_total_us_per_complete_track": 0.004848
-      },
-      "mmad": {
-        "regions_seen": 47,
-        "median_total_us_per_complete_track": 2.487273,
-        "max_total_us_per_complete_track": 2.487273
-      }
-    },
-    "PV": {
-      "mmad": {
-        "regions_seen": 47,
-        "median_total_us_per_complete_track": 2.612727,
-        "max_total_us_per_complete_track": 2.707273
-      },
-      "fix_to_cube_wait": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": 0.004848,
-        "max_total_us_per_complete_track": 0.004848
-      },
-      "mte1_to_cube_wait": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": 0.725455,
-        "max_total_us_per_complete_track": 0.859394
-      }
-    }
-  }
-}
+for start in 12 16; do
+  python diagnose_cube_stages.py --long-forward \
+    --window-start "$start" --window-tiles 4 \
+    --output "local-profile-64k-baseline-w${start}-n4"
+
+  python diagnose_cube_stages.py --long-forward --split-pv-head \
+    --window-start "$start" --window-tiles 4 \
+    --output "local-profile-64k-split-pv-w${start}-n4"
+done
+
+for start in 12 16; do
+  cat "local-profile-64k-baseline-w${start}-n4/summary.json"
+  cat "local-profile-64k-split-pv-w${start}-n4/summary.json"
+done
