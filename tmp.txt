@@ -1,6 +1,12 @@
-for start in 12 16; do
-  raw="local-profile-64k-p-producer-w${start}-n4/raw/forward"
-  printf '\n=== window %s ===\n' "$start"
-  grep -E '^[[:space:]]*(ValueError|StopIteration|KeyError|AssertionError):' \
-    "$raw/msprof.log" | tail -n 5
-done
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# for start in 12 16; do
+>   raw="local-profile-64k-p-producer-w${start}-n4/raw/forward"
+>   printf '\n=== window %s ===\n' "$start"
+>   grep -E '^[[:space:]]*(ValueError|StopIteration|KeyError|AssertionError):' \
+>     "$raw/msprof.log" | tail -n 5
+> done
+
+=== window 12 ===
+ValueError: Expected a single P UB-to-L1 ready producer
+
+=== window 16 ===
+ValueError: Expected a single P UB-to-L1 ready producer
