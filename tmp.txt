@@ -1,12 +1,9 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# for start in 12 16; do
->   raw="local-profile-64k-p-producer-w${start}-n4/raw/forward"
->   printf '\n=== window %s ===\n' "$start"
->   grep -E '^[[:space:]]*(ValueError|StopIteration|KeyError|AssertionError):' \
->     "$raw/msprof.log" | tail -n 5
-> done
+git pull --ff-only
 
-=== window 12 ===
-ValueError: Expected a single P UB-to-L1 ready producer
-
-=== window 16 ===
-ValueError: Expected a single P UB-to-L1 ready producer
+for start in 12 16; do
+  output="local-profile-64k-p-producer-retry-w${start}-n4"
+  python diagnose_cube_stages.py --long-forward --split-pv-head \
+    --independent-low-reuse --p-producer \
+    --window-start "$start" --window-tiles 4 --output "$output"
+  cat "$output/summary.json"
+done
