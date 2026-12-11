@@ -1,50 +1,6 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# for start in 12 16; do
->   cube="local-profile-64k-independent-cube-w${start}-n4"
->   mte1="local-profile-64k-independent-mte1-w${start}-n4"
-> 
->   python diagnose_cube_stages.py --long-forward --split-pv-head \
->     --independent-low-reuse --window-start "$start" --window-tiles 4 \
->     --output "$cube"
-> 
->   python diagnose_cube_stages.py --long-forward --split-pv-head --pv-ready \
->     --independent-low-reuse --window-start "$start" --window-tiles 4 \
->     --output "$mte1"
-> 
->   cat "$cube/summary.json" "$mte1/summary.json"
-> done
-missing_or_ambiguous_trace
-missing_or_ambiguous_trace
-{
-  "case": "dynamic_65536_65536_fp16",
-  "measurement": "forward_cube_occurrence_window",
-  "first_occurrence": 12,
-  "occurrence_count": 4,
-  "status": "missing_or_ambiguous_trace",
-  "independent_low_reuse": true
-}
-{
-  "case": "dynamic_65536_65536_fp16",
-  "measurement": "forward_pv_mte1_occurrence_window",
-  "first_occurrence": 12,
-  "occurrence_count": 4,
-  "status": "missing_or_ambiguous_trace",
-  "independent_low_reuse": true
-}
-missing_or_ambiguous_trace
-missing_or_ambiguous_trace
-{
-  "case": "dynamic_65536_65536_fp16",
-  "measurement": "forward_cube_occurrence_window",
-  "first_occurrence": 16,
-  "occurrence_count": 4,
-  "status": "missing_or_ambiguous_trace",
-  "independent_low_reuse": true
-}
-{
-  "case": "dynamic_65536_65536_fp16",
-  "measurement": "forward_pv_mte1_occurrence_window",
-  "first_occurrence": 16,
-  "occurrence_count": 4,
-  "status": "missing_or_ambiguous_trace",
-  "independent_low_reuse": true
-}
+for kind in cube mte1; do
+  raw="local-profile-64k-independent-${kind}-w12-n4/raw/forward"
+  printf '\n=== %s ===\n' "$kind"
+  find "$raw" -type f \( -name trace.json -o -name trace.json.gz \) -print
+  tail -n 45 "$raw/msprof.log"
+done
