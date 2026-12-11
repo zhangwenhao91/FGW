@@ -1,24 +1,58 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_direct_full_q.py 
-2026-12-11 11:01:32  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main_with_lse` with `out_idx=[3, 4]`
-[11:01:35] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
-[11:01:35] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
-[11:01:35] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
-[11:01:35] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
-[11:01:35] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
-[11:01:35] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
-2026-12-11 11:01:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main_with_lse`
-2026-12-11 11:01:40  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `merge` with `out_idx=None`
-2026-12-11 11:01:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `merge`
-PASS accepted_default static q=4096 kv=4096 max_abs=5.23925e-05 rel=0.000343634 limit=0.05
-PASS direct_full_q static q=4096 kv=4096 max_abs=5.23925e-05 rel=0.000343634 limit=0.05
-TIMING cube_cores=28 direct_q_tiles=8 merged_q_tiles=24 backend=synchronized_host_wall merge=included
-PAIR 01 AB accepted_default_us=45.087 direct_full_q_us=43.318 speedup=1.0408x
-PAIR 02 BA accepted_default_us=43.809 direct_full_q_us=42.987 speedup=1.0191x
-PAIR 03 AB accepted_default_us=43.750 direct_full_q_us=43.002 speedup=1.0174x
-PAIR 04 BA accepted_default_us=44.259 direct_full_q_us=42.960 speedup=1.0302x
-PAIR 05 AB accepted_default_us=48.942 direct_full_q_us=43.023 speedup=1.1376x
-PAIR 06 BA accepted_default_us=44.355 direct_full_q_us=42.924 speedup=1.0333x
-PAIR 07 AB accepted_default_us=45.033 direct_full_q_us=44.521 speedup=1.0115x
-PAIR 08 BA accepted_default_us=45.656 direct_full_q_us=44.667 speedup=1.0221x
-SUMMARY pairs=8 baseline_median_us=44.694 candidate_median_us=43.012 paired_median_speedup=1.0262x paired_median_latency_reduction_pct=2.55
-PERF PASS latency_reduction_pct=2.55 minimum_pct=2.00
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_defaults.py 
+DISPATCH static q=4096 kv=4096 cube_cores=28 route=pr42_direct_full_q
+PASS baseline static q=4096 kv=4096 max_abs=5.23925e-05 rel=0.000343634 limit=0.05
+PASS default static q=4096 kv=4096 max_abs=5.23925e-05 rel=0.000343634 limit=0.05
+DISPATCH dynamic q=4096 kv=128 cube_cores=28 route=whole_q
+PASS baseline dynamic q=4096 kv=128 max_abs=0.000298679 rel=0.000312408 limit=0.05
+2026-12-11 11:05:42  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:494): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+PASS default dynamic q=4096 kv=128 max_abs=0.000298679 rel=0.000312408 limit=0.05
+DISPATCH dynamic q=4097 kv=128 cube_cores=28 route=whole_q
+PASS baseline dynamic q=4097 kv=128 max_abs=0.000324726 rel=0.000334359 limit=0.05
+PASS default dynamic q=4097 kv=128 max_abs=0.000324726 rel=0.000334359 limit=0.05
+DISPATCH dynamic q=4097 kv=256 cube_cores=28 route=whole_q
+PASS baseline dynamic q=4097 kv=256 max_abs=0.000258803 rel=0.000261485 limit=0.05
+PASS default dynamic q=4097 kv=256 max_abs=0.000258803 rel=0.000261485 limit=0.05
+TIMING static q=4096 kv=4096 backend=synchronized_host_wall merge=included warmup=30 repeat=500
+PAIR 01 AB baseline_us=45.735 default_us=44.902 speedup=1.0185x
+PAIR 02 BA baseline_us=45.183 default_us=44.866 speedup=1.0071x
+PAIR 03 AB baseline_us=45.177 default_us=44.798 speedup=1.0085x
+PAIR 04 BA baseline_us=45.526 default_us=44.733 speedup=1.0177x
+PAIR 05 AB baseline_us=45.494 default_us=44.771 speedup=1.0162x
+PAIR 06 BA baseline_us=45.093 default_us=44.737 speedup=1.0079x
+PAIR 07 AB baseline_us=45.088 default_us=45.432 speedup=0.9924x
+PAIR 08 BA baseline_us=46.168 default_us=45.564 speedup=1.0133x
+SUMMARY pairs=8 baseline_median_us=45.339 candidate_median_us=44.832 paired_median_speedup=1.0109x paired_median_latency_reduction_pct=1.07
+TIMING dynamic q=4096 kv=128 backend=synchronized_host_wall merge=included warmup=30 repeat=500
+PAIR 01 AB baseline_us=16.289 default_us=16.551 speedup=0.9842x
+PAIR 02 BA baseline_us=16.296 default_us=16.565 speedup=0.9837x
+PAIR 03 AB baseline_us=16.316 default_us=16.569 speedup=0.9847x
+PAIR 04 BA baseline_us=16.334 default_us=16.571 speedup=0.9857x
+PAIR 05 AB baseline_us=16.300 default_us=16.589 speedup=0.9825x
+PAIR 06 BA baseline_us=16.261 default_us=16.529 speedup=0.9837x
+PAIR 07 AB baseline_us=16.306 default_us=16.538 speedup=0.9860x
+PAIR 08 BA baseline_us=16.272 default_us=16.601 speedup=0.9802x
+SUMMARY pairs=8 baseline_median_us=16.298 candidate_median_us=16.567 paired_median_speedup=0.9840x paired_median_latency_reduction_pct=-1.63
+TIMING dynamic q=4097 kv=128 backend=synchronized_host_wall merge=included warmup=30 repeat=500
+PAIR 01 AB baseline_us=16.251 default_us=16.513 speedup=0.9841x
+PAIR 02 BA baseline_us=16.292 default_us=16.499 speedup=0.9875x
+PAIR 03 AB baseline_us=16.284 default_us=16.473 speedup=0.9885x
+PAIR 04 BA baseline_us=16.245 default_us=16.506 speedup=0.9842x
+PAIR 05 AB baseline_us=16.305 default_us=16.535 speedup=0.9861x
+PAIR 06 BA baseline_us=16.257 default_us=16.516 speedup=0.9843x
+PAIR 07 AB baseline_us=16.198 default_us=16.514 speedup=0.9809x
+PAIR 08 BA baseline_us=16.247 default_us=16.465 speedup=0.9868x
+SUMMARY pairs=8 baseline_median_us=16.254 candidate_median_us=16.509 paired_median_speedup=0.9852x paired_median_latency_reduction_pct=-1.50
+TIMING dynamic q=4097 kv=256 backend=synchronized_host_wall merge=included warmup=30 repeat=500
+PAIR 01 AB baseline_us=18.021 default_us=18.183 speedup=0.9911x
+PAIR 02 BA baseline_us=17.930 default_us=18.117 speedup=0.9897x
+PAIR 03 AB baseline_us=17.928 default_us=18.147 speedup=0.9879x
+PAIR 04 BA baseline_us=17.937 default_us=18.235 speedup=0.9836x
+PAIR 05 AB baseline_us=17.891 default_us=18.218 speedup=0.9821x
+PAIR 06 BA baseline_us=17.866 default_us=18.205 speedup=0.9814x
+PAIR 07 AB baseline_us=17.917 default_us=18.151 speedup=0.9871x
+PAIR 08 BA baseline_us=17.915 default_us=18.157 speedup=0.9867x
+SUMMARY pairs=8 baseline_median_us=17.923 candidate_median_us=18.170 paired_median_speedup=0.9869x paired_median_latency_reduction_pct=-1.33
+PERF FAIL static q=4096 kv=4096 latency_reduction_pct=1.07 minimum_pct=2.00
+PERF PASS dynamic q=4096 kv=128 latency_reduction_pct=-1.63 minimum_pct=-2.00
+PERF PASS dynamic q=4097 kv=128 latency_reduction_pct=-1.50 minimum_pct=-2.00
+PERF PASS dynamic q=4097 kv=256 latency_reduction_pct=-1.33 minimum_pct=-2.00
