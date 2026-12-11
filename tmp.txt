@@ -1,6 +1,100 @@
-for kind in cube mte1; do
-  raw="local-profile-64k-independent-${kind}-w12-n4/raw/forward"
-  printf '\n=== %s ===\n' "$kind"
-  find "$raw" -type f \( -name trace.json -o -name trace.json.gz \) -print
-  tail -n 45 "$raw/msprof.log"
-done
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# for kind in cube mte1; do
+>   raw="local-profile-64k-independent-${kind}-w12-n4/raw/forward"
+>   printf '\n=== %s ===\n' "$kind"
+>   find "$raw" -type f \( -name trace.json -o -name trace.json.gz \) -print
+>   tail -n 45 "$raw/msprof.log"
+> done
+
+=== cube ===
+For details, see the troubleshooting document on the Ascend official website. Search for the keyword "AI Core Error".[FUNC:PrintDavidCoreInfo][FILE:device_error_proc_c.cc][LINE:721]
+       An error occurs on the device(chipId:0, dieId:0), the serial number is 120, the error is aivec error, core id is 62, error code = 0, dump info: pc start: 0x1200410114b0, current: 0x120041012684, sc error info: 0xffffffffffff, su error info: 0xf36775c73cb299ff,0xddfdf9dfd800bebf, mte error info: 0xed9cdeff0006f793, vec error info: 0x7dab69200031d83e, cube error info: 0, l1 error info: 0, aic error mask: 0x80395856, para base: 0x12004c600798, mte error: 0, aic cond: 0.
+The extend info: errcode:(0) errorStr: timeout or trap error. subErrType: 0x4.
+For details, see the troubleshooting document on the Ascend official website. Search for the keyword "AI Core Error".[FUNC:PrintDavidCoreInfo][FILE:device_error_proc_c.cc][LINE:721]
+       An error occurs on the device(chipId:0, dieId:0), the serial number is 120, the error is aivec error, core id is 63, error code = 0, dump info: pc start: 0x1200410114b0, current: 0x120041011e14, sc error info: 0xffffffffffff, su error info: 0xbd7feb7e2170aafd,0xf5f3effc08007cbe, mte error info: 0xaf94de7d0003f58b, vec error info: 0x6bab69200031d83e, cube error info: 0, l1 error info: 0, aic error mask: 0x80395856, para base: 0x12004c600798, mte error: 0, aic cond: 0.
+The extend info: errcode:(0) errorStr: timeout or trap error. subErrType: 0x4.
+For details, see the troubleshooting document on the Ascend official website. Search for the keyword "AI Core Error".[FUNC:PrintDavidCoreInfo][FILE:device_error_proc_c.cc][LINE:721]
+       An error occurred in the kernel task, retCode=0x26, [aicore exception].[FUNC:PreCheckTaskErr][FILE:davinci_kernel_task.cc][LINE:1030]
+       rtStreamSynchronize execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:76]
+       Failed to check task send status, stream_id=57, retCode=0x7150026.[FUNC:StreamLaunchKernelV2][FILE:aix_starsv2.cc][LINE:611]
+       rtsLaunchKernelWithHostArgs execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:76]
+
+[ERROR] 2026-12-11-16:06:09 (PID:396510, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+[WARN]  Child process exited with return value 1
+[ERROR] Get profiling data failed.
+[WARN]  Profiling running finished. May cause generating performance files to fail.
+[WARN]  Running task failed, data parsing start
+[INFO]  Start analyze kernel on device: device4, kernel: mha_cube_stages_kernel, name is: 0
+[WARN]  Access [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-cube-w12-n4/raw/forward/OPPROF_20261211160421_FFBCSJDPQCEZCUWG/device4/mha_cube_stages_kernel/0/dump/op_basic_info.txt] failed. Maybe do not contain this file or it is not readable. Please check.
+[WARN]  Failed to analyze op basic info
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-cube-w12-n4/raw/forward/OPPROF_20261211160421_FFBCSJDPQCEZCUWG/device4/mha_cube_stages_kernel/0/dump/DeviceProf1.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [l2cache,occupancy,roofline] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-cube-w12-n4/raw/forward/OPPROF_20261211160421_FFBCSJDPQCEZCUWG/device4/mha_cube_stages_kernel/0/dump/DeviceProf2.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [arithmeticutilization,l2cache,memory,occupancy,pipeutilization,resourceconflictratio,roofline] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-cube-w12-n4/raw/forward/OPPROF_20261211160421_FFBCSJDPQCEZCUWG/device4/mha_cube_stages_kernel/0/dump/DeviceProf3.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [memory,memoryl0,memoryub,occupancy,pipeutilization,roofline] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-cube-w12-n4/raw/forward/OPPROF_20261211160421_FFBCSJDPQCEZCUWG/device4/mha_cube_stages_kernel/0/dump/DeviceProf4.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [memory,memoryl0,memoryub,pipeutilization,roofline] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-cube-w12-n4/raw/forward/OPPROF_20261211160421_FFBCSJDPQCEZCUWG/device4/mha_cube_stages_kernel/0/dump/DeviceProf5.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [pipeutilization,resourceconflictratio] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-cube-w12-n4/raw/forward/OPPROF_20261211160421_FFBCSJDPQCEZCUWG/device4/mha_cube_stages_kernel/0/dump/DeviceProf6.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [arithmeticutilization,memory,occupancy,pipeutilization] failed to be collected.
+[WARN]  Failed to analyze metric data.
+[WARN]  Access [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-cube-w12-n4/raw/forward/OPPROF_20261211160421_FFBCSJDPQCEZCUWG/device4/mha_cube_stages_kernel/0/dump/duration.bin] failed. Maybe do not contain this file or it is not readable. Please check.
+[INFO]  Operator Basic Information:
+
+	Op Name: 
+	Op Type: vector
+	Task Duration(us): 0.000000
+	Block Dim: 
+	Mix Block Dim: 
+	Device Id: 
+	Pid: 
+	Current Freq: 
+	Rated Freq: 
+
+[ERROR] Analyzing kernel data failed, device: device4, kernel: mha_cube_stages_kernel, name is: 0
+[INFO]  Profiling results saved in /home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-cube-w12-n4/raw/forward/OPPROF_20261211160421_FFBCSJDPQCEZCUWG
+[WARN]  Profiling kernels result is: 0 success, 1 failed. Please check
+[ERROR] Profiling data parse failed. Please check
+[INFO]  Op profiling finish. Welcome to next use.
+
+=== mte1 ===
+For details, see the troubleshooting document on the Ascend official website. Search for the keyword "AI Core Error".[FUNC:PrintDavidCoreInfo][FILE:device_error_proc_c.cc][LINE:721]
+       An error occurs on the device(chipId:0, dieId:0), the serial number is 122, the error is aivec error, core id is 62, error code = 0, dump info: pc start: 0x1200410113b0, current: 0x120041012584, sc error info: 0xffffffffffff, su error info: 0xf36775c73cb299ff,0xddfdf9dfd800bebf, mte error info: 0xed9cdeff0006f793, vec error info: 0x7dab69200031d83e, cube error info: 0, l1 error info: 0, aic error mask: 0x80395856, para base: 0x12004c600798, mte error: 0, aic cond: 0.
+The extend info: errcode:(0) errorStr: timeout or trap error. subErrType: 0x4.
+For details, see the troubleshooting document on the Ascend official website. Search for the keyword "AI Core Error".[FUNC:PrintDavidCoreInfo][FILE:device_error_proc_c.cc][LINE:721]
+       An error occurs on the device(chipId:0, dieId:0), the serial number is 122, the error is aivec error, core id is 63, error code = 0, dump info: pc start: 0x1200410113b0, current: 0x120041011d14, sc error info: 0xffffffffffff, su error info: 0xbd7feb7e2170aafd,0xf5f3effc08007cbe, mte error info: 0xaf94de7d0003f58b, vec error info: 0x6bab69200031d83e, cube error info: 0, l1 error info: 0, aic error mask: 0x80395856, para base: 0x12004c600798, mte error: 0, aic cond: 0.
+The extend info: errcode:(0) errorStr: timeout or trap error. subErrType: 0x4.
+For details, see the troubleshooting document on the Ascend official website. Search for the keyword "AI Core Error".[FUNC:PrintDavidCoreInfo][FILE:device_error_proc_c.cc][LINE:721]
+       An error occurred in the kernel task, retCode=0x26, [aicore exception].[FUNC:PreCheckTaskErr][FILE:davinci_kernel_task.cc][LINE:1030]
+       rtStreamSynchronize execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:76]
+       Failed to check task send status, stream_id=54, retCode=0x7150026.[FUNC:StreamLaunchKernelV2][FILE:aix_starsv2.cc][LINE:611]
+       rtsLaunchKernelWithHostArgs execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:76]
+
+[ERROR] 2026-12-11-16:07:59 (PID:401395, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+[WARN]  Child process exited with return value 1
+[ERROR] Get profiling data failed.
+[WARN]  Profiling running finished. May cause generating performance files to fail.
+[WARN]  Running task failed, data parsing start
+[INFO]  Start analyze kernel on device: device4, kernel: mha_cube_stages_kernel, name is: 0
+[WARN]  Access [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-mte1-w12-n4/raw/forward/OPPROF_20261211160611_MWCPCOFOXYGMMACJ/device4/mha_cube_stages_kernel/0/dump/op_basic_info.txt] failed. Maybe do not contain this file or it is not readable. Please check.
+[WARN]  Failed to analyze op basic info
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-mte1-w12-n4/raw/forward/OPPROF_20261211160611_MWCPCOFOXYGMMACJ/device4/mha_cube_stages_kernel/0/dump/DeviceProf1.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [l2cache,occupancy,roofline] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-mte1-w12-n4/raw/forward/OPPROF_20261211160611_MWCPCOFOXYGMMACJ/device4/mha_cube_stages_kernel/0/dump/DeviceProf2.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [arithmeticutilization,l2cache,memory,occupancy,pipeutilization,resourceconflictratio,roofline] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-mte1-w12-n4/raw/forward/OPPROF_20261211160611_MWCPCOFOXYGMMACJ/device4/mha_cube_stages_kernel/0/dump/DeviceProf3.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [memory,memoryl0,memoryub,occupancy,pipeutilization,roofline] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-mte1-w12-n4/raw/forward/OPPROF_20261211160611_MWCPCOFOXYGMMACJ/device4/mha_cube_stages_kernel/0/dump/DeviceProf4.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [memory,memoryl0,memoryub,pipeutilization,roofline] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-mte1-w12-n4/raw/forward/OPPROF_20261211160611_MWCPCOFOXYGMMACJ/device4/mha_cube_stages_kernel/0/dump/DeviceProf5.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [pipeutilization,resourceconflictratio] failed to be collected.
+[WARN]  Access profiling data file [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-mte1-w12-n4/raw/forward/OPPROF_20261211160611_MWCPCOFOXYGMMACJ/device4/mha_cube_stages_kernel/0/dump/DeviceProf6.bin] failed, maybe do not contain this file or it is not readable. Some indicators of [arithmeticutilization,memory,occupancy,pipeutilization] failed to be collected.
+[WARN]  Failed to analyze metric data.
+[WARN]  Access [/home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-mte1-w12-n4/raw/forward/OPPROF_20261211160611_MWCPCOFOXYGMMACJ/device4/mha_cube_stages_kernel/0/dump/duration.bin] failed. Maybe do not contain this file or it is not readable. Please check.
+[INFO]  Operator Basic Information:
+
+	Op Name: 
+	Op Type: vector
+	Task Duration(us): 0.000000
+	Block Dim: 
+	Mix Block Dim: 
+	Device Id: 
+	Pid: 
+	Current Freq: 
+	Rated Freq: 
+
+[ERROR] Analyzing kernel data failed, device: device4, kernel: mha_cube_stages_kernel, name is: 0
+[INFO]  Profiling results saved in /home/z30086261/ascend950-mha-fp16/local-profile-64k-independent-mte1-w12-n4/raw/forward/OPPROF_20261211160611_MWCPCOFOXYGMMACJ
+[WARN]  Profiling kernels result is: 0 success, 1 failed. Please check
+[ERROR] Profiling data parse failed. Please check
+[INFO]  Op profiling finish. Welcome to next use.
