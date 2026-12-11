@@ -1,12 +1,9 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# for start in 12 16; do
->   log="local-profile-64k-p-producer-retry-w${start}-n4/raw/forward/msprof.log"
->   printf '\n=== window %s ===\n' "$start"
->   grep -E '^[[:space:]]*(ValueError|StopIteration|KeyError|AssertionError):' "$log" | tail -n 1
-> done
+git pull --ff-only
 
-=== window 12 ===
-ValueError: Expected one P UB-to-L1 copy/ready pair matched by consumer flags, found 2
-
-=== window 16 ===
-ValueError: Expected one P UB-to-L1 copy/ready pair matched by consumer flags, found 2
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16#
+for start in 12 16; do
+  output="local-profile-64k-p-producer-ring-w${start}-n4"
+  python diagnose_cube_stages.py --long-forward --split-pv-head \
+    --independent-low-reuse --p-producer \
+    --window-start "$start" --window-tiles 4 --output "$output"
+  cat "$output/summary.json"
+done
