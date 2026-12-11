@@ -1,8 +1,1 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-cube-64k/summary.json 
-{
-  "case": "dynamic_65536_65536_fp16",
-  "measurement": "forward_cube_occurrence_window",
-  "first_occurrence": 12,
-  "occurrence_count": 8,
-  "status": "unsupported_generated_schedule"
-}
+grep -E '^ValueError:' local-profile-cube-64k/raw/forward/msprof.log | tail -n 1
