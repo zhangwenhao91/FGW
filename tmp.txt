@@ -1,113 +1,46 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_cann.py 
-CASE q=4096 kv=4096 cube_cores=28 route=pr42_direct_full_q
-PASS CANN match q=4096 kv=4096 max_abs=5.23925e-05 rel=0.000343634 limit=0.05
-PASS CANN sampled SDPA q=4096 kv=4096 max_abs=3.30582e-05 rel=0.000324374 limit=0.05
-PASS default sampled SDPA q=4096 kv=4096 max_abs=1.68113e-05 rel=0.000164956 limit=0.05
-TIMING q=4096 kv=4096 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=83.485 default_us=45.770 speedup=1.8240x
-PAIR 02 BA cann_us=83.220 default_us=45.825 speedup=1.8160x
-PAIR 03 AB cann_us=81.582 default_us=45.703 speedup=1.7851x
-PAIR 04 BA cann_us=81.145 default_us=45.806 speedup=1.7715x
-PAIR 05 AB cann_us=81.600 default_us=45.669 speedup=1.7868x
-PAIR 06 BA cann_us=82.949 default_us=45.722 speedup=1.8142x
-PAIR 07 AB cann_us=82.766 default_us=45.769 speedup=1.8083x
-PAIR 08 BA cann_us=82.585 default_us=45.668 speedup=1.8084x
-SUMMARY pairs=8 baseline_median_us=82.675 candidate_median_us=45.745 paired_median_speedup=1.8084x paired_median_latency_reduction_pct=44.70
-CASE q=4096 kv=128 cube_cores=28 route=whole_q
-PASS CANN match q=4096 kv=128 max_abs=0.000244021 rel=0.000255238 limit=0.05
-PASS CANN sampled SDPA q=4096 kv=128 max_abs=0.00027442 rel=0.000542188 limit=0.05
-PASS default sampled SDPA q=4096 kv=128 max_abs=8.03471e-05 rel=0.000158747 limit=0.05
-TIMING q=4096 kv=128 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=53.150 default_us=18.689 speedup=2.8439x
-PAIR 02 BA cann_us=46.220 default_us=17.966 speedup=2.5727x
-PAIR 03 AB cann_us=46.096 default_us=18.001 speedup=2.5607x
-PAIR 04 BA cann_us=46.641 default_us=17.830 speedup=2.6159x
-PAIR 05 AB cann_us=45.645 default_us=17.925 speedup=2.5464x
-PAIR 06 BA cann_us=46.168 default_us=17.789 speedup=2.5952x
-PAIR 07 AB cann_us=46.100 default_us=17.732 speedup=2.5998x
-PAIR 08 BA cann_us=46.156 default_us=17.767 speedup=2.5978x
-SUMMARY pairs=8 baseline_median_us=46.162 candidate_median_us=17.878 paired_median_speedup=2.5965x paired_median_latency_reduction_pct=61.49
-CASE q=4097 kv=128 cube_cores=28 route=whole_q
-PASS CANN match q=4097 kv=128 max_abs=0.000244021 rel=0.000255238 limit=0.05
-PASS CANN sampled SDPA q=4097 kv=128 max_abs=0.00027442 rel=0.000542188 limit=0.05
-PASS default sampled SDPA q=4097 kv=128 max_abs=8.03471e-05 rel=0.000158747 limit=0.05
-TIMING q=4097 kv=128 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=53.633 default_us=18.559 speedup=2.8899x
-PAIR 02 BA cann_us=44.438 default_us=17.864 speedup=2.4876x
-PAIR 03 AB cann_us=45.095 default_us=17.784 speedup=2.5357x
-PAIR 04 BA cann_us=44.939 default_us=17.732 speedup=2.5343x
-PAIR 05 AB cann_us=44.596 default_us=17.652 speedup=2.5264x
-PAIR 06 BA cann_us=44.931 default_us=17.857 speedup=2.5161x
-PAIR 07 AB cann_us=44.965 default_us=17.754 speedup=2.5326x
-PAIR 08 BA cann_us=45.169 default_us=17.788 speedup=2.5393x
-SUMMARY pairs=8 baseline_median_us=44.952 candidate_median_us=17.786 paired_median_speedup=2.5335x paired_median_latency_reduction_pct=60.53
-CASE q=4097 kv=256 cube_cores=28 route=whole_q
-PASS CANN match q=4097 kv=256 max_abs=0.00022912 rel=0.000363188 limit=0.05
-PASS CANN sampled SDPA q=4097 kv=256 max_abs=0.000115067 rel=0.000325287 limit=0.05
-PASS default sampled SDPA q=4097 kv=256 max_abs=6.18622e-05 rel=0.000174881 limit=0.05
-TIMING q=4097 kv=256 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=51.076 default_us=20.484 speedup=2.4935x
-PAIR 02 BA cann_us=43.958 default_us=19.468 speedup=2.2579x
-PAIR 03 AB cann_us=44.115 default_us=19.854 speedup=2.2220x
-PAIR 04 BA cann_us=46.479 default_us=19.781 speedup=2.3496x
-PAIR 05 AB cann_us=47.322 default_us=19.759 speedup=2.3950x
-PAIR 06 BA cann_us=48.104 default_us=19.847 speedup=2.4238x
-PAIR 07 AB cann_us=46.696 default_us=19.831 speedup=2.3547x
-PAIR 08 BA cann_us=46.493 default_us=19.638 speedup=2.3675x
-SUMMARY pairs=8 baseline_median_us=46.595 candidate_median_us=19.806 paired_median_speedup=2.3611x paired_median_latency_reduction_pct=57.65
-CASE q=8192 kv=8192 cube_cores=28 route=pr42_contiguous
-PASS CANN match q=8192 kv=8192 max_abs=3.6791e-05 rel=0.0002898 limit=0.05
-PASS CANN sampled SDPA q=8192 kv=8192 max_abs=1.92448e-05 rel=0.000276166 limit=0.05
-PASS default sampled SDPA q=8192 kv=8192 max_abs=1.21086e-05 rel=0.00017376 limit=0.05
-TIMING q=8192 kv=8192 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=168.745 default_us=132.867 speedup=1.2700x
-PAIR 02 BA cann_us=166.867 default_us=132.763 speedup=1.2569x
-PAIR 03 AB cann_us=166.557 default_us=132.498 speedup=1.2571x
-PAIR 04 BA cann_us=167.862 default_us=132.805 speedup=1.2640x
-PAIR 05 AB cann_us=166.843 default_us=132.670 speedup=1.2576x
-PAIR 06 BA cann_us=166.342 default_us=132.323 speedup=1.2571x
-PAIR 07 AB cann_us=166.843 default_us=132.624 speedup=1.2580x
-PAIR 08 BA cann_us=168.237 default_us=132.881 speedup=1.2661x
-SUMMARY pairs=8 baseline_median_us=166.855 candidate_median_us=132.717 paired_median_speedup=1.2578x paired_median_latency_reduction_pct=20.50
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_cann.py --profile-long
 CASE q=16384 kv=16384 cube_cores=28 route=pr42_contiguous
 PASS CANN match q=16384 kv=16384 max_abs=2.95714e-05 rel=0.000388219 limit=0.05
 PASS CANN sampled SDPA q=16384 kv=16384 max_abs=1.53817e-05 rel=0.000366548 limit=0.05
 PASS default sampled SDPA q=16384 kv=16384 max_abs=7.65733e-06 rel=0.000182475 limit=0.05
 TIMING q=16384 kv=16384 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=485.948 default_us=593.282 speedup=0.8191x
-PAIR 02 BA cann_us=577.419 default_us=601.325 speedup=0.9602x
-PAIR 03 AB cann_us=608.851 default_us=576.831 speedup=1.0555x
-PAIR 04 BA cann_us=608.258 default_us=607.794 speedup=1.0008x
-PAIR 05 AB cann_us=625.983 default_us=593.687 speedup=1.0544x
-PAIR 06 BA cann_us=571.234 default_us=652.091 speedup=0.8760x
-PAIR 07 AB cann_us=632.349 default_us=572.717 speedup=1.1041x
-PAIR 08 BA cann_us=564.951 default_us=615.537 speedup=0.9178x
-SUMMARY pairs=8 baseline_median_us=592.838 candidate_median_us=597.506 paired_median_speedup=0.9805x paired_median_latency_reduction_pct=-2.03
+PAIR 01 AB cann_us=461.686 default_us=476.029 speedup=0.9699x
+PAIR 02 BA cann_us=478.887 default_us=475.361 speedup=1.0074x
+PAIR 03 AB cann_us=511.738 default_us=638.806 speedup=0.8011x
+PAIR 04 BA cann_us=567.429 default_us=577.624 speedup=0.9824x
+PAIR 05 AB cann_us=609.847 default_us=601.987 speedup=1.0131x
+PAIR 06 BA cann_us=553.114 default_us=600.796 speedup=0.9206x
+PAIR 07 AB cann_us=599.312 default_us=625.271 speedup=0.9585x
+PAIR 08 BA cann_us=558.809 default_us=585.627 speedup=0.9542x
+SUMMARY pairs=8 baseline_median_us=555.961 candidate_median_us=593.211 paired_median_speedup=0.9642x paired_median_latency_reduction_pct=-3.72
+DEVICE_PROFILE {"q": 16384, "kv": 16384, "repeat": 10, "cann": {"device_task_sum_median_us": 432.6372, "pipe_ratio_medians": {"aic_mad": 0.9658919731518183, "aic_scalar": 0.6283901147932419, "aic_mte1": 0.6551726655927803, "aic_mte2": 0.8978678590991864, "aic_fixpipe": 0.9121875018073345, "aiv_vec": 0.8369062348387937, "aiv_scalar": 0.48029132999512075, "aiv_mte2": 0.0013745008355264812, "aiv_mte3": 0.40731667850775666}}, "default": {"device_task_sum_median_us": 437.45175, "pipe_ratio_medians": {"aic_mad": 0.8951457331806969, "aic_scalar": 0.19963356104440266, "aic_mte1": 0.3993154716845433, "aic_mte2": 0.7254063326275206, "aic_fixpipe": 0.8675705868729783, "aiv_vec": 0.8866095023276814, "aiv_scalar": 0.09272094591549004, "aiv_mte2": 0.004047497843412559, "aiv_mte3": 0.5150689386045899}}}
 CASE q=32768 kv=32768 cube_cores=28 route=pr42_contiguous
 PASS CANN match q=32768 kv=32768 max_abs=1.65775e-05 rel=0.00033845 limit=0.05
 PASS CANN sampled SDPA q=32768 kv=32768 max_abs=1.0414e-05 rel=0.000381823 limit=0.05
 PASS default sampled SDPA q=32768 kv=32768 max_abs=5.68846e-06 rel=0.000208563 limit=0.05
 TIMING q=32768 kv=32768 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=2350.731 default_us=2408.489 speedup=0.9760x
-PAIR 02 BA cann_us=2359.839 default_us=2396.784 speedup=0.9846x
-PAIR 03 AB cann_us=2418.501 default_us=2402.350 speedup=1.0067x
-PAIR 04 BA cann_us=2417.123 default_us=2402.910 speedup=1.0059x
-PAIR 05 AB cann_us=2397.203 default_us=2297.997 speedup=1.0432x
-PAIR 06 BA cann_us=2376.652 default_us=2423.767 speedup=0.9806x
-PAIR 07 AB cann_us=2400.380 default_us=2416.182 speedup=0.9935x
-PAIR 08 BA cann_us=2389.401 default_us=2390.764 speedup=0.9994x
-SUMMARY pairs=8 baseline_median_us=2393.302 candidate_median_us=2402.630 paired_median_speedup=0.9964x paired_median_latency_reduction_pct=-0.36
+PAIR 01 AB cann_us=1846.980 default_us=2394.754 speedup=0.7713x
+PAIR 02 BA cann_us=2377.306 default_us=2342.109 speedup=1.0150x
+PAIR 03 AB cann_us=2431.572 default_us=2437.411 speedup=0.9976x
+PAIR 04 BA cann_us=2428.411 default_us=2400.585 speedup=1.0116x
+PAIR 05 AB cann_us=2347.057 default_us=2416.919 speedup=0.9711x
+PAIR 06 BA cann_us=2467.446 default_us=2459.585 speedup=1.0032x
+PAIR 07 AB cann_us=2417.129 default_us=2418.036 speedup=0.9996x
+PAIR 08 BA cann_us=2471.146 default_us=2449.208 speedup=1.0090x
+SUMMARY pairs=8 baseline_median_us=2422.770 candidate_median_us=2417.478 paired_median_speedup=1.0014x paired_median_latency_reduction_pct=0.14
+DEVICE_PROFILE {"q": 32768, "kv": 32768, "repeat": 10, "cann": {"device_task_sum_median_us": 1686.5279, "pipe_ratio_medians": {"aic_mad": 0.9845431260381071, "aic_scalar": 0.6382433571703865, "aic_mte1": 0.6621773049944077, "aic_mte2": 0.8846878628678552, "aic_fixpipe": 0.9472426317263389, "aiv_vec": 0.85465365613403, "aiv_scalar": 0.48089351459583346, "aiv_mte2": 0.00038127335460831093, "aiv_mte3": 0.4143579356653371}}, "default": {"device_task_sum_median_us": 1719.2838, "pipe_ratio_medians": {"aic_mad": 0.9044219329275716, "aic_scalar": 0.1995668094157733, "aic_mte1": 0.404979891774471, "aic_mte2": 0.728891336200562, "aic_fixpipe": 0.88100318582456, "aiv_vec": 0.9021210988358986, "aiv_scalar": 0.08903116796652963, "aiv_mte2": 0.0018506488031912352, "aiv_mte3": 0.5233103443366962}}}
 CASE q=65536 kv=65536 cube_cores=28 route=pr42_contiguous
 PASS CANN match q=65536 kv=65536 max_abs=1.20252e-05 rel=0.000346259 limit=0.05
 PASS CANN sampled SDPA q=65536 kv=65536 max_abs=9.08226e-06 rel=0.000392634 limit=0.05
 PASS default sampled SDPA q=65536 kv=65536 max_abs=4.85894e-06 rel=0.000210056 limit=0.05
 TIMING q=65536 kv=65536 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=9096.849 default_us=9625.080 speedup=0.9451x
-PAIR 02 BA cann_us=9140.582 default_us=9650.355 speedup=0.9472x
-PAIR 03 AB cann_us=9144.543 default_us=9711.489 speedup=0.9416x
-PAIR 04 BA cann_us=9226.746 default_us=9701.700 speedup=0.9510x
-PAIR 05 AB cann_us=9220.289 default_us=9744.175 speedup=0.9462x
-PAIR 06 BA cann_us=9181.428 default_us=9777.762 speedup=0.9390x
-PAIR 07 AB cann_us=9222.290 default_us=9805.663 speedup=0.9405x
-PAIR 08 BA cann_us=9231.880 default_us=9783.224 speedup=0.9436x
-SUMMARY pairs=8 baseline_median_us=9200.858 candidate_median_us=9727.832 paired_median_speedup=0.9444x paired_median_latency_reduction_pct=-5.89
+PAIR 01 AB cann_us=8829.362 default_us=9619.089 speedup=0.9179x
+PAIR 02 BA cann_us=9148.040 default_us=9678.919 speedup=0.9452x
+PAIR 03 AB cann_us=9211.916 default_us=9713.255 speedup=0.9484x
+PAIR 04 BA cann_us=9228.475 default_us=9732.003 speedup=0.9483x
+PAIR 05 AB cann_us=9254.611 default_us=9792.730 speedup=0.9450x
+PAIR 06 BA cann_us=9318.071 default_us=9809.339 speedup=0.9499x
+PAIR 07 AB cann_us=9265.925 default_us=9803.004 speedup=0.9452x
+PAIR 08 BA cann_us=9278.574 default_us=9881.654 speedup=0.9390x
+SUMMARY pairs=8 baseline_median_us=9241.543 candidate_median_us=9762.366 paired_median_speedup=0.9452x paired_median_latency_reduction_pct=-5.80
+DEVICE_PROFILE {"q": 65536, "kv": 65536, "repeat": 10, "cann": {"device_task_sum_median_us": 6838.87335, "pipe_ratio_medians": {"aic_mad": 0.9890801164545816, "aic_scalar": 0.6413031650511993, "aic_mte1": 0.663226237809995, "aic_mte2": 0.8742547921136485, "aic_fixpipe": 0.9565843871549446, "aiv_vec": 0.8600226891449583, "aiv_scalar": 0.4803008439347293, "aiv_mte2": 9.738013125040493e-05, "aiv_mte3": 0.41512003963617083}}, "default": {"device_task_sum_median_us": 7228.58035, "pipe_ratio_medians": {"aic_mad": 0.9044636006118467, "aic_scalar": 0.19947853566164925, "aic_mte1": 0.4113872375863624, "aic_mte2": 0.7251788284858097, "aic_fixpipe": 0.8816170986366008, "aiv_vec": 0.9077185395802523, "aiv_scalar": 0.08768328201541326, "aiv_mte2": 0.000950411028728003, "aiv_mte3": 0.5241314911725001}}}
