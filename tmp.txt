@@ -1,2 +1,39 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# grep -E '^ValueError:' local-profile-cube-64k/raw/forward/msprof.log | tail -n 1
-ValueError: No contiguous Cube dependency waits found for PV
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_cube_stages.py --long-forward --output local-profile-cube-64k-retry
+partial_dependency_attribution
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-cube-64k-retry/summary.json 
+{
+  "case": "dynamic_65536_65536_fp16",
+  "measurement": "forward_cube_occurrence_window",
+  "first_occurrence": 12,
+  "occurrence_count": 8,
+  "status": "partial_dependency_attribution",
+  "cube_tracks_with_regions": 6,
+  "complete_cube_tracks": 6,
+  "expected_regions_per_phase_window_per_track": 8,
+  "phases": {
+    "QK": {
+      "dependency_wait": {
+        "regions_seen": 0,
+        "median_total_us_per_complete_track": null,
+        "max_total_us_per_complete_track": null
+      },
+      "mmad": {
+        "regions_seen": 48,
+        "median_total_us_per_complete_track": 2.487273,
+        "max_total_us_per_complete_track": 2.487273
+      }
+    },
+    "PV": {
+      "dependency_wait": {
+        "regions_seen": 0,
+        "median_total_us_per_complete_track": null,
+        "max_total_us_per_complete_track": null
+      },
+      "mmad": {
+        "regions_seen": 48,
+        "median_total_us_per_complete_track": 2.72,
+        "max_total_us_per_complete_track": 2.830909
+      }
+    }
+  }
+}
