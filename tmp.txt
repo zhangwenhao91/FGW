@@ -1,4 +1,6 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-cube-64k-waits/summary.json                                                                                                                                                                                
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_cube_stages.py --long-forward --output local-profile-cube-64k-pv-split
+ok
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-cube-64k-pv-split/summary.json 
 {
   "case": "dynamic_65536_65536_fp16",
   "measurement": "forward_cube_occurrence_window",
@@ -6,31 +8,36 @@
   "occurrence_count": 8,
   "status": "ok",
   "cube_tracks_with_regions": 6,
-  "complete_cube_tracks": 6,
+  "complete_cube_tracks": 5,
   "expected_regions_per_phase_window_per_track": 8,
   "phases": {
     "QK": {
       "dependency_wait": {
-        "regions_seen": 48,
+        "regions_seen": 47,
         "median_total_us_per_complete_track": 0.004848,
         "max_total_us_per_complete_track": 0.004848
       },
       "mmad": {
-        "regions_seen": 48,
+        "regions_seen": 47,
         "median_total_us_per_complete_track": 2.487273,
         "max_total_us_per_complete_track": 2.487273
       }
     },
     "PV": {
-      "dependency_wait": {
-        "regions_seen": 48,
-        "median_total_us_per_complete_track": 0.530909,
-        "max_total_us_per_complete_track": 0.646667
-      },
       "mmad": {
+        "regions_seen": 47,
+        "median_total_us_per_complete_track": 2.612727,
+        "max_total_us_per_complete_track": 2.705455
+      },
+      "fix_to_cube_wait": {
         "regions_seen": 48,
-        "median_total_us_per_complete_track": 2.738788,
-        "max_total_us_per_complete_track": 2.742424
+        "median_total_us_per_complete_track": 0.004848,
+        "max_total_us_per_complete_track": 0.004848
+      },
+      "mte1_to_cube_wait": {
+        "regions_seen": 48,
+        "median_total_us_per_complete_track": 0.753939,
+        "max_total_us_per_complete_track": 0.839394
       }
     }
   }
