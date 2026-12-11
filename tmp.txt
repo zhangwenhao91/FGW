@@ -1,44 +1,37 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python diagnose_cube_stages.py --long-forward --output local-profile-cube-64k-pv-split
-ok
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-cube-64k-pv-split/summary.json 
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# cat local-profile-cube-64k-pv-mte1/summary.json 
 {
   "case": "dynamic_65536_65536_fp16",
-  "measurement": "forward_cube_occurrence_window",
+  "measurement": "forward_pv_mte1_occurrence_window",
   "first_occurrence": 12,
   "occurrence_count": 8,
   "status": "ok",
-  "cube_tracks_with_regions": 6,
-  "complete_cube_tracks": 5,
-  "expected_regions_per_phase_window_per_track": 8,
+  "mte1_tracks_with_regions": 6,
+  "complete_mte1_tracks": 6,
   "phases": {
-    "QK": {
-      "dependency_wait": {
-        "regions_seen": 47,
-        "median_total_us_per_complete_track": 0.004848,
-        "max_total_us_per_complete_track": 0.004848
+    "P": {
+      "readiness_wait": {
+        "regions_seen": 48,
+        "median_total_us_per_complete_track": 0.033939,
+        "max_total_us_per_complete_track": 0.053939
       },
-      "mmad": {
-        "regions_seen": 47,
-        "median_total_us_per_complete_track": 2.487273,
-        "max_total_us_per_complete_track": 2.487273
+      "l1_to_l0": {
+        "regions_seen": 48,
+        "median_total_us_per_complete_track": 0.844545,
+        "max_total_us_per_complete_track": 0.864848
       }
     },
-    "PV": {
-      "mmad": {
-        "regions_seen": 47,
-        "median_total_us_per_complete_track": 2.612727,
-        "max_total_us_per_complete_track": 2.705455
-      },
-      "fix_to_cube_wait": {
+    "V": {
+      "readiness_wait": {
         "regions_seen": 48,
-        "median_total_us_per_complete_track": 0.004848,
-        "max_total_us_per_complete_track": 0.004848
+        "median_total_us_per_complete_track": 0.033939,
+        "max_total_us_per_complete_track": 0.033939
       },
-      "mte1_to_cube_wait": {
+      "l1_to_l0": {
         "regions_seen": 48,
-        "median_total_us_per_complete_track": 0.753939,
-        "max_total_us_per_complete_track": 0.839394
+        "median_total_us_per_complete_track": 0.847576,
+        "max_total_us_per_complete_track": 0.900606
       }
     }
-  }
+  },
+  "pv_cube_signal_producer": "V"
 }
