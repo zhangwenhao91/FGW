@@ -1,9 +1,52 @@
-git pull --ff-only
-
-for start in 12 16; do
-  output="local-profile-64k-p-producer-ring-w${start}-n4"
-  python diagnose_cube_stages.py --long-forward --split-pv-head \
-    --independent-low-reuse --p-producer \
-    --window-start "$start" --window-tiles 4 --output "$output"
-  cat "$output/summary.json"
-done
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# git pull --ff-only
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (1/1), done.
+remote: Total 3 (delta 2), reused 3 (delta 2), pack-reused 0 (from 0)
+Unpacking objects: 100% (3/3), 836 bytes | 836.00 KiB/s, done.
+From https://github.com/zhangwenhao91/ascend950-mha-fp16
+   b2f0d4d..aaa5912  main       -> origin/main
+Updating b2f0d4d..aaa5912
+Fast-forward
+ diagnose_cube_stages.py | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# 
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# for start in 12 16; do
+>   output="local-profile-64k-p-producer-ring-w${start}-n4"
+>   python diagnose_cube_stages.py --long-forward --split-pv-head \
+>     --independent-low-reuse --p-producer \
+>     --window-start "$start" --window-tiles 4 --output "$output"
+>   cat "$output/summary.json"
+> done
+no_complete_p_producer_pairs
+{
+  "case": "dynamic_65536_65536_fp16",
+  "measurement": "forward_p_producer_occurrence_window",
+  "first_occurrence": 12,
+  "occurrence_count": 4,
+  "status": "no_complete_p_producer_pairs",
+  "processes_with_regions": 6,
+  "complete_producer_pairs": 0,
+  "regions_seen": {
+    "softmax": 48,
+    "ub_to_l1": 48
+  },
+  "phases": {},
+  "independent_low_reuse": true
+}
+no_complete_p_producer_pairs
+{
+  "case": "dynamic_65536_65536_fp16",
+  "measurement": "forward_p_producer_occurrence_window",
+  "first_occurrence": 16,
+  "occurrence_count": 4,
+  "status": "no_complete_p_producer_pairs",
+  "processes_with_regions": 6,
+  "complete_producer_pairs": 0,
+  "regions_seen": {
+    "softmax": 48,
+    "ub_to_l1": 48
+  },
+  "phases": {},
+  "independent_low_reuse": true
+}
