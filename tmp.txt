@@ -1,46 +1,71 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_cann.py --profile-long
-CASE q=16384 kv=16384 cube_cores=28 route=pr42_contiguous
-PASS CANN match q=16384 kv=16384 max_abs=2.95714e-05 rel=0.000388219 limit=0.05
-PASS CANN sampled SDPA q=16384 kv=16384 max_abs=1.53817e-05 rel=0.000366548 limit=0.05
-PASS default sampled SDPA q=16384 kv=16384 max_abs=7.65733e-06 rel=0.000182475 limit=0.05
-TIMING q=16384 kv=16384 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=461.686 default_us=476.029 speedup=0.9699x
-PAIR 02 BA cann_us=478.887 default_us=475.361 speedup=1.0074x
-PAIR 03 AB cann_us=511.738 default_us=638.806 speedup=0.8011x
-PAIR 04 BA cann_us=567.429 default_us=577.624 speedup=0.9824x
-PAIR 05 AB cann_us=609.847 default_us=601.987 speedup=1.0131x
-PAIR 06 BA cann_us=553.114 default_us=600.796 speedup=0.9206x
-PAIR 07 AB cann_us=599.312 default_us=625.271 speedup=0.9585x
-PAIR 08 BA cann_us=558.809 default_us=585.627 speedup=0.9542x
-SUMMARY pairs=8 baseline_median_us=555.961 candidate_median_us=593.211 paired_median_speedup=0.9642x paired_median_latency_reduction_pct=-3.72
-DEVICE_PROFILE {"q": 16384, "kv": 16384, "repeat": 10, "cann": {"device_task_sum_median_us": 432.6372, "pipe_ratio_medians": {"aic_mad": 0.9658919731518183, "aic_scalar": 0.6283901147932419, "aic_mte1": 0.6551726655927803, "aic_mte2": 0.8978678590991864, "aic_fixpipe": 0.9121875018073345, "aiv_vec": 0.8369062348387937, "aiv_scalar": 0.48029132999512075, "aiv_mte2": 0.0013745008355264812, "aiv_mte3": 0.40731667850775666}}, "default": {"device_task_sum_median_us": 437.45175, "pipe_ratio_medians": {"aic_mad": 0.8951457331806969, "aic_scalar": 0.19963356104440266, "aic_mte1": 0.3993154716845433, "aic_mte2": 0.7254063326275206, "aic_fixpipe": 0.8675705868729783, "aiv_vec": 0.8866095023276814, "aiv_scalar": 0.09272094591549004, "aiv_mte2": 0.004047497843412559, "aiv_mte3": 0.5150689386045899}}}
-CASE q=32768 kv=32768 cube_cores=28 route=pr42_contiguous
-PASS CANN match q=32768 kv=32768 max_abs=1.65775e-05 rel=0.00033845 limit=0.05
-PASS CANN sampled SDPA q=32768 kv=32768 max_abs=1.0414e-05 rel=0.000381823 limit=0.05
-PASS default sampled SDPA q=32768 kv=32768 max_abs=5.68846e-06 rel=0.000208563 limit=0.05
-TIMING q=32768 kv=32768 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=1846.980 default_us=2394.754 speedup=0.7713x
-PAIR 02 BA cann_us=2377.306 default_us=2342.109 speedup=1.0150x
-PAIR 03 AB cann_us=2431.572 default_us=2437.411 speedup=0.9976x
-PAIR 04 BA cann_us=2428.411 default_us=2400.585 speedup=1.0116x
-PAIR 05 AB cann_us=2347.057 default_us=2416.919 speedup=0.9711x
-PAIR 06 BA cann_us=2467.446 default_us=2459.585 speedup=1.0032x
-PAIR 07 AB cann_us=2417.129 default_us=2418.036 speedup=0.9996x
-PAIR 08 BA cann_us=2471.146 default_us=2449.208 speedup=1.0090x
-SUMMARY pairs=8 baseline_median_us=2422.770 candidate_median_us=2417.478 paired_median_speedup=1.0014x paired_median_latency_reduction_pct=0.14
-DEVICE_PROFILE {"q": 32768, "kv": 32768, "repeat": 10, "cann": {"device_task_sum_median_us": 1686.5279, "pipe_ratio_medians": {"aic_mad": 0.9845431260381071, "aic_scalar": 0.6382433571703865, "aic_mte1": 0.6621773049944077, "aic_mte2": 0.8846878628678552, "aic_fixpipe": 0.9472426317263389, "aiv_vec": 0.85465365613403, "aiv_scalar": 0.48089351459583346, "aiv_mte2": 0.00038127335460831093, "aiv_mte3": 0.4143579356653371}}, "default": {"device_task_sum_median_us": 1719.2838, "pipe_ratio_medians": {"aic_mad": 0.9044219329275716, "aic_scalar": 0.1995668094157733, "aic_mte1": 0.404979891774471, "aic_mte2": 0.728891336200562, "aic_fixpipe": 0.88100318582456, "aiv_vec": 0.9021210988358986, "aiv_scalar": 0.08903116796652963, "aiv_mte2": 0.0018506488031912352, "aiv_mte3": 0.5233103443366962}}}
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_cann.py --profile-stAGES
+usage: compare_mha_cann.py [-h] [--pairs PAIRS] [--warmup WARMUP] [--repeat REPEAT] [--profile-long] [--profile-stages] [--profile-output PROFILE_OUTPUT]
+compare_mha_cann.py: error: unrecognized arguments: --profile-stAGES
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_cann.py --profile-stages
 CASE q=65536 kv=65536 cube_cores=28 route=pr42_contiguous
 PASS CANN match q=65536 kv=65536 max_abs=1.20252e-05 rel=0.000346259 limit=0.05
 PASS CANN sampled SDPA q=65536 kv=65536 max_abs=9.08226e-06 rel=0.000392634 limit=0.05
 PASS default sampled SDPA q=65536 kv=65536 max_abs=4.85894e-06 rel=0.000210056 limit=0.05
 TIMING q=65536 kv=65536 backend=synchronized_host_wall merge=included warmup=10 repeat=50
-PAIR 01 AB cann_us=8829.362 default_us=9619.089 speedup=0.9179x
-PAIR 02 BA cann_us=9148.040 default_us=9678.919 speedup=0.9452x
-PAIR 03 AB cann_us=9211.916 default_us=9713.255 speedup=0.9484x
-PAIR 04 BA cann_us=9228.475 default_us=9732.003 speedup=0.9483x
-PAIR 05 AB cann_us=9254.611 default_us=9792.730 speedup=0.9450x
-PAIR 06 BA cann_us=9318.071 default_us=9809.339 speedup=0.9499x
-PAIR 07 AB cann_us=9265.925 default_us=9803.004 speedup=0.9452x
-PAIR 08 BA cann_us=9278.574 default_us=9881.654 speedup=0.9390x
-SUMMARY pairs=8 baseline_median_us=9241.543 candidate_median_us=9762.366 paired_median_speedup=0.9452x paired_median_latency_reduction_pct=-5.80
-DEVICE_PROFILE {"q": 65536, "kv": 65536, "repeat": 10, "cann": {"device_task_sum_median_us": 6838.87335, "pipe_ratio_medians": {"aic_mad": 0.9890801164545816, "aic_scalar": 0.6413031650511993, "aic_mte1": 0.663226237809995, "aic_mte2": 0.8742547921136485, "aic_fixpipe": 0.9565843871549446, "aiv_vec": 0.8600226891449583, "aiv_scalar": 0.4803008439347293, "aiv_mte2": 9.738013125040493e-05, "aiv_mte3": 0.41512003963617083}}, "default": {"device_task_sum_median_us": 7228.58035, "pipe_ratio_medians": {"aic_mad": 0.9044636006118467, "aic_scalar": 0.19947853566164925, "aic_mte1": 0.4113872375863624, "aic_mte2": 0.7251788284858097, "aic_fixpipe": 0.8816170986366008, "aiv_vec": 0.9077185395802523, "aiv_scalar": 0.08768328201541326, "aiv_mte2": 0.000950411028728003, "aiv_mte3": 0.5241314911725001}}}
+PAIR 01 AB cann_us=8811.206 default_us=9492.779 speedup=0.9282x
+PAIR 02 BA cann_us=9127.602 default_us=9543.092 speedup=0.9565x
+PAIR 03 AB cann_us=9087.019 default_us=9596.640 speedup=0.9469x
+PAIR 04 BA cann_us=9166.138 default_us=9629.896 speedup=0.9518x
+PAIR 05 AB cann_us=9165.148 default_us=9649.484 speedup=0.9498x
+PAIR 06 BA cann_us=9295.880 default_us=9668.015 speedup=0.9615x
+PAIR 07 AB cann_us=9242.506 default_us=9708.344 speedup=0.9520x
+PAIR 08 BA cann_us=9233.450 default_us=9773.460 speedup=0.9447x
+SUMMARY pairs=8 baseline_median_us=9165.643 candidate_median_us=9639.690 paired_median_speedup=0.9508x paired_median_latency_reduction_pct=-5.17
+[2026-12-11 11:32:39] [WARNING] [11193] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-11 11:32:39] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:39] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:39] [INFO] [12043] profiler.py: Start parsing profiling data in sync mode at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/1/cann/ubuntu162_11193_20261211113239089_ascend_pt
+[2026-12-11 11:32:41] [INFO] [12062] profiler.py: CANN profiling data parsed in a total time of 0:00:02.013629
+[2026-12-11 11:32:42] [INFO] [12043] profiler.py: All profiling data parsed in a total time of 0:00:02.895616
+[2026-12-11 11:32:42] [WARNING] [11193] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-11 11:32:42] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:42] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:43] [INFO] [12502] profiler.py: Start parsing profiling data in sync mode at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/1/default/ubuntu162_11193_20261211113242688_ascend_pt
+[2026-12-11 11:32:44] [ERROR] [12502] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/1/default/ubuntu162_11193_20261211113242688_ascend_pt/logs
+[2026-12-11 11:32:45] [INFO] [12521] profiler.py: CANN profiling data parsed in a total time of 0:00:02.013261
+[2026-12-11 11:32:46] [INFO] [12502] profiler.py: All profiling data parsed in a total time of 0:00:02.903889
+[2026-12-11 11:32:46] [WARNING] [11193] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-11 11:32:46] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:46] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:47] [INFO] [12950] profiler.py: Start parsing profiling data in sync mode at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/2/default/ubuntu162_11193_20261211113246390_ascend_pt
+[2026-12-11 11:32:48] [ERROR] [12950] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/2/default/ubuntu162_11193_20261211113246390_ascend_pt/logs
+[2026-12-11 11:32:49] [INFO] [12968] profiler.py: CANN profiling data parsed in a total time of 0:00:02.015419
+[2026-12-11 11:32:49] [INFO] [12950] profiler.py: All profiling data parsed in a total time of 0:00:02.904425
+[2026-12-11 11:32:50] [WARNING] [11193] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-11 11:32:50] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:50] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:50] [INFO] [13401] profiler.py: Start parsing profiling data in sync mode at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/2/cann/ubuntu162_11193_20261211113250081_ascend_pt
+[2026-12-11 11:32:52] [INFO] [13418] profiler.py: CANN profiling data parsed in a total time of 0:00:02.014748
+[2026-12-11 11:32:53] [INFO] [13401] profiler.py: All profiling data parsed in a total time of 0:00:02.891914
+[2026-12-11 11:32:53] [WARNING] [11193] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-11 11:32:53] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:53] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:54] [INFO] [13855] profiler.py: Start parsing profiling data in sync mode at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/3/cann/ubuntu162_11193_20261211113253785_ascend_pt
+[2026-12-11 11:32:56] [INFO] [13874] profiler.py: CANN profiling data parsed in a total time of 0:00:02.012283
+[2026-12-11 11:32:57] [INFO] [13855] profiler.py: All profiling data parsed in a total time of 0:00:02.916297
+[2026-12-11 11:32:57] [WARNING] [11193] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-11 11:32:57] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:57] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:32:58] [INFO] [14297] profiler.py: Start parsing profiling data in sync mode at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/3/default/ubuntu162_11193_20261211113257389_ascend_pt
+[2026-12-11 11:32:59] [ERROR] [14297] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/3/default/ubuntu162_11193_20261211113257389_ascend_pt/logs
+[2026-12-11 11:33:00] [INFO] [14313] profiler.py: CANN profiling data parsed in a total time of 0:00:02.019782
+[2026-12-11 11:33:00] [INFO] [14297] profiler.py: All profiling data parsed in a total time of 0:00:02.915708
+[2026-12-11 11:33:01] [WARNING] [11193] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-11 11:33:01] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:33:01] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:33:01] [INFO] [14749] profiler.py: Start parsing profiling data in sync mode at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/4/default/ubuntu162_11193_20261211113301091_ascend_pt
+[2026-12-11 11:33:03] [ERROR] [14749] profiler.py: Failed to get acl to npu flow events. For details, please check the logs at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/4/default/ubuntu162_11193_20261211113301091_ascend_pt/logs
+[2026-12-11 11:33:03] [INFO] [14766] profiler.py: CANN profiling data parsed in a total time of 0:00:02.014051
+[2026-12-11 11:33:04] [INFO] [14749] profiler.py: All profiling data parsed in a total time of 0:00:02.915517
+[2026-12-11 11:33:04] [WARNING] [11193] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-11 11:33:04] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:33:04] [WARNING] [11193] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-11 11:33:05] [INFO] [15204] profiler.py: Start parsing profiling data in sync mode at: /home/z30086261/ascend950-mha-fp16/local-profile-cann-stages/raw/4/cann/ubuntu162_11193_20261211113304798_ascend_pt
+[2026-12-11 11:33:07] [INFO] [15222] profiler.py: CANN profiling data parsed in a total time of 0:00:02.020219
+[2026-12-11 11:33:08] [INFO] [15204] profiler.py: All profiling data parsed in a total time of 0:00:02.919307
+DEVICE_STAGES {"q": 65536, "kv": 65536, "status": "ok", "stages": {"cann": {"cann": {"tasks_per_capture": [10, 10, 10, 10], "capture_count": 4, "median_task_sum_us_per_call": 6829.41515}}, "default": {"forward": {"tasks_per_capture": [10, 10, 10, 10], "capture_count": 4, "median_task_sum_us_per_call": 7113.88995}, "merge": {"tasks_per_capture": [10, 10, 10, 10], "capture_count": 4, "median_task_sum_us_per_call": 25.21925}}}}
