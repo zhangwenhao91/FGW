@@ -1,1 +1,2 @@
-grep -E '^ValueError:' local-profile-cube-64k/raw/forward/msprof.log | tail -n 1
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# grep -E '^ValueError:' local-profile-cube-64k/raw/forward/msprof.log | tail -n 1
+ValueError: No contiguous Cube dependency waits found for PV
