@@ -1,6 +1,80 @@
-git pull --ff-only
-
-for start in 12 16; do
-  python diagnose_cube_stages.py --summarize-p-producer \
-    "local-profile-64k-p-producer-ring-w${start}-n4"
-done
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# for start in 12 16; do
+>   python diagnose_cube_stages.py --summarize-p-producer \
+>     "local-profile-64k-p-producer-ring-w${start}-n4"
+> done
+{
+  "case": "dynamic_65536_65536_fp16",
+  "measurement": "forward_p_producer_occurrence_window",
+  "first_occurrence": 12,
+  "occurrence_count": 4,
+  "status": "no_complete_p_producer_pairs",
+  "processes_with_regions": 6,
+  "complete_producer_pairs": 0,
+  "regions_seen": {
+    "softmax": 48,
+    "ub_to_l1": 48
+  },
+  "phases": {
+    "qk_ready_to_softmax_done": {
+      "samples": 12,
+      "median_total_us": 0.995152,
+      "max_total_us": 1.893333
+    },
+    "ub_to_l1_start_to_ready": {
+      "samples": 12,
+      "median_total_us": 1.583333,
+      "max_total_us": 1.72303
+    }
+  },
+  "independent_low_reuse": true,
+  "unmatched_complete_softmax_tracks": 12,
+  "track_layouts": {
+    "2 Vector, 2 MTE3": 6
+  },
+  "regions_per_track": {
+    "softmax": {
+      "4": 12
+    },
+    "ub_to_l1": {
+      "4": 12
+    }
+  }
+}
+{
+  "case": "dynamic_65536_65536_fp16",
+  "measurement": "forward_p_producer_occurrence_window",
+  "first_occurrence": 16,
+  "occurrence_count": 4,
+  "status": "no_complete_p_producer_pairs",
+  "processes_with_regions": 6,
+  "complete_producer_pairs": 0,
+  "regions_seen": {
+    "softmax": 48,
+    "ub_to_l1": 48
+  },
+  "phases": {
+    "qk_ready_to_softmax_done": {
+      "samples": 12,
+      "median_total_us": 0.992727,
+      "max_total_us": 1.883636
+    },
+    "ub_to_l1_start_to_ready": {
+      "samples": 12,
+      "median_total_us": 1.605152,
+      "max_total_us": 1.743636
+    }
+  },
+  "independent_low_reuse": true,
+  "unmatched_complete_softmax_tracks": 12,
+  "track_layouts": {
+    "2 Vector, 2 MTE3": 6
+  },
+  "regions_per_track": {
+    "softmax": {
+      "4": 12
+    },
+    "ub_to_l1": {
+      "4": 12
+    }
+  }
+}
