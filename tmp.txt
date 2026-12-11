@@ -1,5 +1,12 @@
-for start in 12 16; do
-  log="local-profile-64k-p-producer-retry-w${start}-n4/raw/forward/msprof.log"
-  printf '\n=== window %s ===\n' "$start"
-  grep -E '^[[:space:]]*(ValueError|StopIteration|KeyError|AssertionError):' "$log" | tail -n 1
-done
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# for start in 12 16; do
+>   log="local-profile-64k-p-producer-retry-w${start}-n4/raw/forward/msprof.log"
+>   printf '\n=== window %s ===\n' "$start"
+>   grep -E '^[[:space:]]*(ValueError|StopIteration|KeyError|AssertionError):' "$log" | tail -n 1
+> done
+
+=== window 12 ===
+ValueError: Expected one P UB-to-L1 copy/ready pair matched by consumer flags, found 2
+
+=== window 16 ===
+ValueError: Expected one P UB-to-L1 copy/ready pair matched by consumer flags, found 2
+(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16#
