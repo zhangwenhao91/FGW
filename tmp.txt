@@ -1,17 +1,16 @@
-(zwh-tl-main) root@ubuntu162:/home/z30086261/ascend950-mha-fp16# python compare_mha_split_pv_head.py --independent-low-reuse --sdpa-only
-PASS baseline sampled SDPA max_abs=4.43496e-06 rel=0.000201419 limit=0.05
-2026-12-11 16:26:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main_with_lse` with `out_idx=None`
-[16:26:26] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage K_shared uses a non-affine loop nest.
-[16:26:26] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage qk_acc_l0c uses a non-affine loop nest.
-[16:26:26] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage P_nz_ub uses a non-affine loop nest.
-[16:26:26] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage V_shared uses a non-affine loop nest.
-[16:26:26] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage pv_a_l0 uses a non-affine loop nest.
-[16:26:26] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage pv_acc_l0c uses a non-affine loop nest.
-[16:26:26] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage alpha_ub uses a non-affine loop nest.
-[16:26:26] /home/z30086261/tilelang-main-WGLFXC/src/src/ascend/transform/prepare_multi_buffer.cc:578: Warning: Iteration buffer versioning for storage O_tmp_ub uses a non-affine loop nest.
-2026-12-11 16:26:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main_with_lse`
-2026-12-11 16:26:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `merge` with `out_idx=None`
-2026-12-11 16:26:57  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `merge`
-PASS independent_low_reuse sampled SDPA max_abs=4.43496e-06 rel=0.000201419 limit=0.05
-AUDIT PASS K=32KiB V_low=16KiB V_high=16KiB
-AUDIT PASS low V release follows low MMAD, low V copy precedes P reuse wait
+for start in 12 16; do
+  cube="local-profile-64k-independent-p-ready-cube-w${start}-n4"
+  mte1="local-profile-64k-independent-p-ready-mte1-w${start}-n4"
+
+  python diagnose_cube_stages.py --long-forward --split-pv-head \
+    --independent-low-reuse --window-start "$start" --window-tiles 4 \
+    --output "$cube"
+
+  python diagnose_cube_stages.py --long-forward --split-pv-head --pv-ready \
+    --independent-low-reuse --window-start "$start" --window-tiles 4 \
+    --output "$mte1"
+
+  cat "$cube/summary.json" "$mte1/summary.json"
+done
+
+python compare_mha_split_pv_head.py --independent-low-reuse
